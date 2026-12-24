@@ -1,21 +1,28 @@
-# SFAAO 2.4.0 — Application Security and Runtime Protection
+# SFAAO 2.4.1 — Application Security and Runtime Protection
 
-**Document version:** 2.4  
-**Language:** EN  
-**Project:** SFAAO — Software Forense para Análise de Assinaturas Offline (Forensic Software for Offline Signature Analysis)  
+**Document version:** 2.4.1  
+**Language:** EN-US  
+**Project:** SFAAO — Forensic System for Offline Signature Analysis  
 **Status:** Official technical specification  
-**Documentation revision:** 2026-10-29  
-**Previous document baseline:** 2026-09-30
+**Reference date:** 2026-12-23
+
+
+[Index](../README.md) · [Installation](INSTALLATION-ENG.md) · [Training](TRAINING-ENG.md) · [Português](../PTBR/SECURITY-PTBR.md)
+
+## In version 2.4.1
+
+Check the installer SHA-256, the installed Linux package with `sfaao --verify`, the internal application manifest and the scientific artifact manifests separately. Record the failing stage. Keep system controls in place and preserve the originals.
+
 
 ---
 
 # 1. Objective
 
-This document defines the canonical SFAAO 2.4.0 application- and runtime-level security policy.
+This document defines the canonical SFAAO 2.4.1 application- and runtime-level security policy.
 
 Its purpose is to preserve confidentiality, integrity, availability, operational authenticity, and traceability of assets processed by the system without conflating security mechanisms with scientific methodology.
 
-[TRACEABILITY-ENG.md](TRACEABILITY-ENG.md) is canonical for provenance and auditability; [LICENSING-ENG.md](LICENSING-ENG.md) for commercial license rules and profiles; [INSTALLATION-ENG.md](INSTALLATION-ENG.md) for deployment.
+`TRACEABILITY-ENG.md` is canonical for provenance and auditability; `LICENSING-ENG.md` for commercial license rules and profiles; `INSTALLATION-ENG.md` for deployment.
 
 ---
 
@@ -92,30 +99,19 @@ This document does not claim absolute resistance against an attacker with comple
 # 5. Defense in depth
 
 
-### Historical protection inventory (not universal across platforms)
+### Linux release integrity
 
-- One documented Linux build used **PyArmor 9.2.6 Pro**; do not infer this version for the Windows or RPM packages;
-- runtime `pyarmor_runtime_015424`;
-- historical Linux payload inventory: 184 files after adding the manifest (verify against the package before citing);
-- historical manifest for that payload: 183 covered files (the manifest itself is excluded);
-- distributed public key at `security/crypto/public_key.pem`;
-- no private key and no `license_generator.py` in the client.
+C08FIX1 includes 181 modules protected with PyArmor Pro. The internal manifest covers 193 entries and excludes itself. Identify the image by its full ID.
 
-Canonical public-key SHA-256:
+**SHA-256** · `security/state/integrity_manifest.json`
 
-```text
-349bcae57cdb6a63f5a5ddbee53962a9b4d03f693995452d91861f7fc3845c5e
-```
+`6b2d786c9c95cceead64f29a712de110bc794b338be620fb4dbcdf526f6451ae`
 
-Historical SHA-256 of the internal Linux payload manifest recorded during build (not the verified release-manifest SHA-256):
+**ID** · `localhost/sfaao-linux:2.4.1-k09-linux-c08fix1`
 
-```text
-f967766e7b84f877ea46942224b8802d8a60afde8eb5257af9cc522d2000772f
-```
+`04989f2c3892607ddcb193f44f229766623983b94e040007fa48669895c64413`
 
-The PyArmor license provides Pro/BCC/RFT capability; documentation does not claim that BCC or RFT are enabled in a payload unless build options explicitly enable and validate them.
-
-**Per-platform record:** the Windows homologation history includes PyArmor Pro 9.2.4 and a 192-entry integrity audit. The inventory above describes a Linux build stage and is not a universal file count. Verified installer hashes are listed in [INSTALLATION-ENG.md](INSTALLATION-ENG.md).
+The distribution includes a public verification key. The private key and issuer remain outside the client. Windows uses a separate protected build and manifest.
 
 SFAAO uses complementary layers:
 
@@ -145,7 +141,7 @@ No individual layer shall be interpreted as complete protection.
 
 # 6. SecurityBootstrap
 
-`SecurityBootstrap` centralizes internal security checks before normal application use. **It runs in the background, with no dedicated screen or user-facing bootstrap window.**
+`SecurityBootstrap` centralizes security checks that precede normal application use.
 
 The validated flow includes:
 
@@ -198,7 +194,7 @@ No default administrative credentials are distributed. On an installation with n
 
 Passwords are not stored in plaintext or reversible form.
 
-The SFAAO 2.4.0 implementation uses:
+The SFAAO 2.4.1 implementation uses:
 
 ```text
 PBKDF2-HMAC-SHA-256
@@ -423,7 +419,7 @@ Initial creation shall use the same password hashing policy as other users.
 
 Disabled accounts shall not authenticate.
 
-Relevant administrative changes shall use authorized flows and remain compatible with [TRACEABILITY-ENG.md](TRACEABILITY-ENG.md).
+Relevant administrative changes shall use authorized flows and remain compatible with `TRACEABILITY-ENG.md`.
 
 Physical deletion of history shall not be used as a substitute for deactivation when dependencies exist.
 
@@ -431,7 +427,7 @@ Physical deletion of history shall not be used as a substitute for deactivation 
 
 # 25. POSIX storage protection
 
-The 2.4.0 runtime applies a restrictive policy on POSIX systems, including:
+The 2.4.1 runtime applies a restrictive policy on POSIX systems, including:
 
 ```text
 umask 077
@@ -517,7 +513,7 @@ A license is a commercial/runtime authorization credential, not a user credentia
 - validating temporal state;
 - exposing features/profiles/limits to the context.
 
-Commercial semantics and license profiles are defined in [LICENSING-ENG.md](LICENSING-ENG.md).
+Commercial semantics and license profiles are defined in `LICENSING-ENG.md`.
 
 ---
 
@@ -534,7 +530,7 @@ The public key may be distributed with the runtime because possession of it does
 
 The issuing private key is a secret and **shall not be distributed in the release**.
 
-Concrete cryptographic implementation and evolution are documented in [LICENSING-ENG.md](LICENSING-ENG.md).
+Concrete cryptographic implementation and evolution are documented in `LICENSING-ENG.md`.
 
 ---
 
@@ -658,7 +654,7 @@ files[]
 
 Its purpose is to detect change and bind integrity to the correct artifact.
 
-Manifest provenance is defined in [TRACEABILITY-ENG.md](TRACEABILITY-ENG.md).
+Manifest provenance is defined in `TRACEABILITY-ENG.md`.
 
 ---
 
@@ -716,7 +712,7 @@ Therefore they shall:
 - preserve database/filesystem consistency;
 - follow institutional retention and disposal policy.
 
-Backup/restore procedures belong to [INSTALLATION-ENG.md](INSTALLATION-ENG.md).
+Backup/restore procedures belong to `INSTALLATION-ENG.md`.
 
 ---
 
@@ -818,9 +814,9 @@ The software cannot guarantee confidentiality against a host administrator with 
 
 ---
 
-# 50. Relationship with TRACEABILITY.md
+# 50. Relationship with TRACEABILITY-ENG.md
 
-[TRACEABILITY-ENG.md](TRACEABILITY-ENG.md) canonically defines:
+`TRACEABILITY-ENG.md` canonically defines:
 
 - provenance;
 - auditability;
@@ -828,13 +824,13 @@ The software cannot guarantee confidentiality against a host administrator with 
 - hashes as integrity evidence;
 - execution reconstruction.
 
-[SECURITY-ENG.md](SECURITY-ENG.md) defines mechanisms that protect the runtime and those records.
+`SECURITY-ENG.md` defines mechanisms that protect the runtime and those records.
 
 ---
 
-# 51. Relationship with LICENSING.md
+# 51. Relationship with LICENSING-ENG.md
 
-[LICENSING-ENG.md](LICENSING-ENG.md) is canonical for:
+`LICENSING-ENG.md` is canonical for:
 
 - license types/profiles;
 - features;
@@ -849,9 +845,9 @@ This document addresses only the security boundary: verification, binding, publi
 
 ---
 
-# 52. Relationship with INSTALLATION.md
+# 52. Relationship with INSTALLATION-ENG.md
 
-[INSTALLATION-ENG.md](INSTALLATION-ENG.md) shall specify:
+`INSTALLATION-ENG.md` shall specify:
 
 - required permissions;
 - first ADMIN creation;
@@ -932,7 +928,7 @@ It shall not duplicate the canonical cryptographic definitions of this document.
 
 # 56. Document stability
 
-This is the canonical application-security definition for SFAAO 2.4.0.
+This is the canonical application-security definition for SFAAO 2.4.1.
 
 Future changes shall explicitly distinguish:
 

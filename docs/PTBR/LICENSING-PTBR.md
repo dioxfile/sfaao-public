@@ -1,23 +1,28 @@
-# SFAAO 2.4.0 — Licenciamento, Perfis Operacionais e Cotas
+# SFAAO 2.4.1 — Licenciamento, Perfis Operacionais e Cotas
 
-**Versão documental:** 2.4  
+**Versão documental:** 2.4.1  
 **Idioma:** PT-BR  
-**Projeto:** SFAAO — Software Forense para Análise de Assinaturas Offline  
+**Projeto:** SFAAO — Sistema Forense de Análise de Assinaturas Offline  
 **Status:** Especificação técnica oficial  
-**Revisão documental:** 29/10/2026  
-**Base documental anterior:** 30/09/2026
+**Data de referência:** 23/12/2026
+
+
+[Índice](../README.md) · [Instalação](INSTALLATION-PTBR.md) · [Treinamento](TRAINING-PTBR.md) · [English](../ENG/LICENSING-ENG.md)
+
+## Na versão 2.4.1
+
+Solicite a licença no sistema de destino. A identidade do Windows pode diferir da identidade Linux na mesma máquina. No Linux, execute os utilitários sem sudo, usando a conta do aplicativo. A solicitação e a instalação podem antecipar a primeira carga da imagem no Podman. No Windows, use os utilitários .cmd instalados. Compartilhe somente o pedido com o emissor autorizado.
+
 
 ---
 
 # 1. Objetivo
 
-Este documento define a arquitetura técnica de licenciamento do SFAAO 2.4.0, os perfis operacionais `TRIAL`, `ACADEMIC` e `FULL`, a semântica de features, protocolos e cotas e as regras de ativação, consumo e persistência.
+Este documento define a arquitetura técnica de licenciamento do SFAAO 2.4.1, os perfis operacionais `TRIAL`, `ACADEMIC` e `FULL`, a semântica de features, protocolos e cotas e as regras de ativação, consumo e persistência.
 
 Este documento **não substitui a licença jurídica de uso/distribuição do software**. Os arquivos legais `LICENSE`, `LICENSE.pt-BR.md` e `LICENSE.en.md`, quando publicados no repositório/release, prevalecem quanto à concessão de direitos e obrigações jurídicas.
 
 ---
-
-**Escopo de versão:** este documento descreve o modelo de licenciamento 2.4.0. Valores concretos de cotas e permissões dependem da licença emitida e devem ser conferidos contra o perfil efetivo no aplicativo homologado; não inferir cotas universais a partir de exemplos. A ferramenta administrativa emissora de licenças e a chave privada não acompanham o cliente.
 
 # 2. Quatro conceitos que não devem ser confundidos
 
@@ -35,9 +40,9 @@ A aquisição do SFAAO não concede automaticamente direitos sobre datasets de t
 # 3. Arquitetura do licenciamento
 
 
-### Fluxo oficial de ativação no release 2.4.0
+### Fluxo oficial de ativação no release 2.4.1
 
-1. `sfaao-license-request` executa o fingerprint da própria imagem 2.4.0 e gera `SFAAO_LICENSE_REQUEST_V1`;
+1. `sfaao-license-request` executa o fingerprint da própria imagem 2.4.1 e gera `SFAAO_LICENSE_REQUEST_V1`;
 2. o fabricante emite a licença assinada fora do ambiente do cliente;
 3. `sfaao-license-install` valida assinatura e vínculo de máquina com a chave pública distribuída e só então instala `license.sfaao` no storage persistente.
 
@@ -67,7 +72,7 @@ LicensePolicy / QuotaManager
 operações autorizadas
 ```
 
-[SECURITY-PTBR.md](SECURITY-PTBR.md) é canônico para mecanismos criptográficos, machine fingerprint, secure time e proteção de chaves.
+`SECURITY-PTBR.md` é canônico para mecanismos criptográficos, machine fingerprint, secure time e proteção de chaves.
 
 ---
 
@@ -171,7 +176,7 @@ scientific → SCIENTIFIC_EXTERNAL
 forensic   → FORENSIC_CASE
 ```
 
-As definições científicas desses protocolos pertencem a [CALIBRATION-PTBR.md](CALIBRATION-PTBR.md). Este documento define somente a autorização de uso.
+As definições científicas desses protocolos pertencem a `CALIBRATION-PTBR.md`. Este documento define somente a autorização de uso.
 
 ---
 
@@ -199,7 +204,7 @@ audit_trail
 
 Isso **não significa** que os demais perfis possam eliminar registros mínimos de proveniência necessários à consistência científica e transacional.
 
-A rastreabilidade científica obrigatória é definida em [TRACEABILITY-PTBR.md](TRACEABILITY-PTBR.md) e permanece distinta da feature comercial `audit_trail`.
+A rastreabilidade científica obrigatória é definida em `TRACEABILITY-PTBR.md` e permanece distinta da feature comercial `audit_trail`.
 
 ---
 
@@ -275,9 +280,9 @@ O perfil `FULL` habilita:
 | Treinamentos | 3 | 100 | ilimitado |
 | Calibrações | 2 | 50 | ilimitado |
 | Datasets disponíveis | 2 | 10 | ilimitado |
-| Modelos cadastrados | 2 | 20 | ilimitado |
+| Modelos cadastrados | 3 | 20 | ilimitado |
 
-Estes valores descrevem o release 2.4.0 documentado em 30/09/2026. Mudanças futuras exigem versionamento e atualização deste documento.
+A matriz apresenta os perfis padrão da versão 2.4.1. Confira a licença emitida antes de planejar o uso.
 
 ---
 
@@ -600,7 +605,7 @@ são de estado atual.
 
 `examiners` representa contas ativas no papel `EXAMINER`.
 
-A política de papéis e autenticação é canônica em [SECURITY-PTBR.md](SECURITY-PTBR.md).
+A política de papéis e autenticação é canônica em `SECURITY-PTBR.md`.
 
 ---
 
@@ -616,7 +621,7 @@ controla o número de datasets disponíveis/cadastrados conforme a regra de esta
 
 Ela não concede qualquer licença jurídica sobre a base.
 
-O usuário continua responsável por obter e utilizar cada dataset legitimamente, conforme [DATASETS-PTBR.md](DATASETS-PTBR.md).
+O usuário continua responsável por obter e utilizar cada dataset legitimamente, conforme `DATASETS-PTBR.md`.
 
 ---
 
@@ -661,7 +666,7 @@ issued_at
 expiration
 ```
 
-A aplicação valida a temporalidade em conjunto com o estado seguro definido em [SECURITY-PTBR.md](SECURITY-PTBR.md).
+A aplicação valida a temporalidade em conjunto com o estado seguro definido em `SECURITY-PTBR.md`.
 
 **Regra:** `TRIAL`, `ACADEMIC` e `FULL` não possuem, por definição deste documento, duração fixa universal.
 
@@ -681,7 +686,7 @@ derivado pela infraestrutura de `MachineFingerprint`.
 
 Esse vínculo reduz reutilização não autorizada da mesma licença em outra instalação.
 
-A definição técnica do fingerprint pertence a [SECURITY-PTBR.md](SECURITY-PTBR.md).
+A definição técnica do fingerprint pertence a `SECURITY-PTBR.md`.
 
 ---
 
@@ -724,7 +729,7 @@ Nunca distribuir:
 
 A chave pública de verificação pode integrar o runtime.
 
-As regras de proteção são canônicas em [SECURITY-PTBR.md](SECURITY-PTBR.md).
+As regras de proteção são canônicas em `SECURITY-PTBR.md`.
 
 ---
 
@@ -748,7 +753,7 @@ SecurityBootstrap
 LicenseContext válido
 ```
 
-Os passos operacionais detalhados pertencem a [INSTALLATION-PTBR.md](INSTALLATION-PTBR.md).
+Os passos operacionais detalhados pertencem a `INSTALLATION-PTBR.md`.
 
 ---
 
@@ -826,7 +831,7 @@ O produto pode fornecer profile/adaptador, mas:
 - não contorna controles de acesso;
 - não substitui autorização do titular.
 
-Ver [DATASETS-PTBR.md](DATASETS-PTBR.md).
+Ver `DATASETS-PTBR.md`.
 
 ---
 
@@ -848,7 +853,7 @@ LICENSE.pt-BR.md
 LICENSE.en.md
 ```
 
-Este [LICENSING-PTBR.md](LICENSING-PTBR.md) documenta **como o subsistema técnico de licenciamento funciona**.
+Este `LICENSING-PTBR.md` documenta **como o subsistema técnico de licenciamento funciona**.
 
 Se houver divergência sobre direitos jurídicos, os termos legais aplicáveis prevalecem.
 
@@ -866,7 +871,7 @@ Backup/restore deve preservar com cuidado:
 
 Copiar indiscriminadamente estado protegido entre máquinas pode invalidar vínculo/fingerprint.
 
-Procedimentos concretos pertencem a [INSTALLATION-PTBR.md](INSTALLATION-PTBR.md).
+Procedimentos concretos pertencem a `INSTALLATION-PTBR.md`.
 
 ---
 
@@ -886,7 +891,7 @@ qual caso?
 quando?
 ```
 
-As definições de proveniência e auditabilidade pertencem a [TRACEABILITY-PTBR.md](TRACEABILITY-PTBR.md).
+As definições de proveniência e auditabilidade pertencem a `TRACEABILITY-PTBR.md`.
 
 ---
 
@@ -955,17 +960,17 @@ Não alterar cotas silenciosamente em patch de manutenção.
 
 [2] NIST, *Secure Hash Standard (SHS)*, FIPS PUB 180-4, 2015. doi: 10.6028/NIST.FIPS.180-4.
 
-[3] SFAAO 2.4.0, [SECURITY-PTBR.md](SECURITY-PTBR.md), especificação canônica de segurança do runtime.
+[3] SFAAO 2.4.1, `SECURITY-PTBR.md`, especificação canônica de segurança do runtime.
 
-[4] SFAAO 2.4.0, [TRACEABILITY-PTBR.md](TRACEABILITY-PTBR.md), especificação canônica de proveniência e auditabilidade.
+[4] SFAAO 2.4.1, `TRACEABILITY-PTBR.md`, especificação canônica de proveniência e auditabilidade.
 
-[5] SFAAO 2.4.0, [DATASETS-PTBR.md](DATASETS-PTBR.md), política de datasets e direitos independentes de terceiros.
+[5] SFAAO 2.4.1, `DATASETS-PTBR.md`, política de datasets e direitos independentes de terceiros.
 
 ---
 
 # 56. Estabilidade documental
 
-Esta é a especificação técnica canônica do subsistema de licenciamento do SFAAO 2.4.0.
+Esta é a especificação técnica canônica do subsistema de licenciamento do SFAAO 2.4.1.
 
 Mudanças futuras em profile, feature, protocolo, quota, assinatura, ativação ou consumo devem ser tratadas como alterações controladas e documentadas.
 

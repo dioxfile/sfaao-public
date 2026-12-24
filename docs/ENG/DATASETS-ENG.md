@@ -1,22 +1,34 @@
-# SFAAO 2.4.0 — Datasets, Profiles, and Data Governance
+# SFAAO 2.4.1 — Datasets, Profiles, and Data Governance
 
-**Document version:** 2.4  
-**Language:** EN  
-**Project:** SFAAO — Software Forense para Análise de Assinaturas Offline (Forensic Software for Offline Signature Analysis)  
+**Document version:** 2.4.1  
+**Language:** EN-US  
+**Project:** SFAAO — Forensic System for Offline Signature Analysis  
 **Status:** Official technical specification  
-**Documentation revision:** 2026-10-29  
-**Previous document baseline:** 2026-09-30
+**Reference date:** 2026-12-23
+
+
+[Index](../README.md) · [Installation](INSTALLATION-ENG.md) · [Training](TRAINING-ENG.md) · [Português](../PTBR/DATASETS-PTBR.md)
+
+## In version 2.4.1
+
+Model import uses the exact case-sensitive registered name. SFAAO-HIPER also requires a compatible profile. A mounted directory may have an unavailable catalog entry. Validate existing entries first to preserve model associations.
+
+| Exact name | Profile | Example container path |
+|---|---|---|
+| BHSig260-B | `bhsig_b` | `/data/datasets/BHSig260-B` |
+| GPDS-Synthetic | `gpds` | `/data/datasets/firmasSINTESISmanuscritas` |
+
+The six available profiles are `bhsig_b`, `bhsig_h`, `cedar`, `gpds`, `mcyt`, `utsig`.
+
 
 ---
 
 # 1. Objective
 
-This document defines the official SFAAO 2.4.0 dataset policy, the **Dataset Profile** abstraction, registration and validation components, sample-composition rules for training and evaluation, and provenance, reproducibility, privacy, and licensing requirements.
+This document defines the official SFAAO 2.4.1 dataset policy, the **Dataset Profile** abstraction, registration and validation components, sample-composition rules for training and evaluation, and provenance, reproducibility, privacy, and licensing requirements.
 
-The platform-wide architecture is defined in [ARCHITECTURE-ENG.md](ARCHITECTURE-ENG.md). Biometric calibration and its protocols are defined in [CALIBRATION-ENG.md](CALIBRATION-ENG.md). This document does not redefine those concepts; it describes exclusively how data and metadata are represented, validated, and exposed to the pipelines.
+The platform-wide architecture is defined in `ARCHITECTURE-ENG.md`. Biometric calibration and its protocols are defined in `CALIBRATION-ENG.md`. This document does not redefine those concepts; it describes exclusively how data and metadata are represented, validated, and exposed to the pipelines.
 
-
-**Release 2.4.0:** the installer does not grant licenses or redistribution rights for third-party datasets. Imports, paths, and profiles must be checked in the installed system and the selected context.
 ---
 
 # 2. Scope
@@ -136,7 +148,7 @@ A profile distributed in the release shall not contain:
 
 # 6. Dataset subsystem components
 
-Confirmed SFAAO 2.4.0 components include:
+Confirmed SFAAO 2.4.1 components include:
 
 | Component | Responsibility |
 |---|---|
@@ -268,7 +280,7 @@ In offline signatures, differences may arise from:
 
 Profile-based architecture does not eliminate dataset shift. It ensures that the **structure and provenance** of the corpus are known and traceable.
 
-Statistical mitigation in the forensic domain, when applicable, belongs to the protocols defined in [CALIBRATION-ENG.md](CALIBRATION-ENG.md).
+Statistical mitigation in the forensic domain, when applicable, belongs to the protocols defined in `CALIBRATION-ENG.md`.
 
 ---
 
@@ -531,7 +543,7 @@ For signature datasets, the following shall be avoided according to the protocol
 - forensic questioned samples used to estimate parameters that are intended to be independent;
 - transformed copies of the same sample crossing splits without control.
 
-The specific separation between scientific calibration and questioned signatures is defined in [CALIBRATION-ENG.md](CALIBRATION-ENG.md).
+The specific separation between scientific calibration and questioned signatures is defined in `CALIBRATION-ENG.md`.
 
 ---
 
@@ -609,9 +621,9 @@ An original dataset resolution does not force the model to operate directly at t
 
 ### External datasets in the LORO domain
 
-Under `SCIENTIFIC_EXTERNAL` 2.4.0, each external query generates A(N−1) folds by excluding each reference in turn, keeping the non-match calibration population in the same statistical domain as inference. Case questioned signatures do not participate in this selection or threshold estimation.
+Under `SCIENTIFIC_EXTERNAL` 2.4.1, each external query generates A(N−1) folds by excluding each reference in turn, keeping the non-match calibration population in the same statistical domain as inference. Case questioned signatures do not participate in this selection or threshold estimation.
 
-External datasets may supply impostor populations to scientific protocols defined in [CALIBRATION-ENG.md](CALIBRATION-ENG.md).
+External datasets may supply impostor populations to scientific protocols defined in `CALIBRATION-ENG.md`.
 
 Data rules:
 
@@ -622,7 +634,7 @@ Data rules:
 5. questioned signatures shall not be reclassified as external samples;
 6. training, biometric calibration, and inference remain distinct stages.
 
-The **Independent External-Impostor Calibration** methodology is described in the calibration document and the SFAAO scientific manuscript revised and resubmitted to IEEE Access after peer review [10].
+The **Independent External-Impostor Calibration** methodology is described in the calibration document and the SFAAO scientific manuscript [10].
 
 ---
 
@@ -706,13 +718,13 @@ training configuration
 platform/version
 ```
 
-When possible, hashes/manifests of local artifacts may complement provenance as defined in [TRACEABILITY-ENG.md](TRACEABILITY-ENG.md).
+When possible, hashes/manifests of local artifacts may complement provenance as defined in `TRACEABILITY-ENG.md`.
 
 ---
 
-# 32. Relationship with TRACEABILITY.md
+# 32. Relationship with TRACEABILITY-ENG.md
 
-[TRACEABILITY-ENG.md](TRACEABILITY-ENG.md) is the canonical definition for SFAAO provenance chains and auditability.
+`TRACEABILITY-ENG.md` is the canonical definition for SFAAO provenance chains and auditability.
 
 This document only establishes which dataset information must be available to that chain.
 
@@ -720,9 +732,9 @@ When concepts overlap, the canonical traceability definition prevails.
 
 ---
 
-# 33. Relationship with CALIBRATION.md
+# 33. Relationship with CALIBRATION-ENG.md
 
-[CALIBRATION-ENG.md](CALIBRATION-ENG.md) defines:
+`CALIBRATION-ENG.md` defines:
 
 - biometric calibration of the decision threshold/operating point;
 - FAR, FRR, and EER;
@@ -730,13 +742,13 @@ When concepts overlap, the canonical traceability definition prevails.
 - Independent External-Impostor Calibration;
 - threshold selection and persistence.
 
-[DATASETS-ENG.md](DATASETS-ENG.md) defines the **origin, interpretation, and governance of data** used by those protocols.
+`DATASETS-ENG.md` defines the **origin, interpretation, and governance of data** used by those protocols.
 
 ---
 
-# 34. Relationship with ARCHITECTURE.md
+# 34. Relationship with ARCHITECTURE-ENG.md
 
-[ARCHITECTURE-ENG.md](ARCHITECTURE-ENG.md) defines:
+`ARCHITECTURE-ENG.md` defines:
 
 - separation of responsibilities;
 - pipelines;
@@ -745,7 +757,7 @@ When concepts overlap, the canonical traceability definition prevails.
 - persistence;
 - architectural rules.
 
-[DATASETS-ENG.md](DATASETS-ENG.md) specializes the `ai/datasets/` subsystem contract without changing the platform-wide architecture.
+`DATASETS-ENG.md` specializes the `ai/datasets/` subsystem contract without changing the platform-wide architecture.
 
 ---
 
@@ -809,13 +821,13 @@ Before a profile is considered ready:
 
 [9] IAPR TC4, “Signature Datasets — MCYT-SignatureOff-75,” International Association for Pattern Recognition Technical Committee 4. Accessed Sep. 30, 2026. https://iapr-tc4.org/signature-datasets/
 
-[10] D. A. M. José, L. de Medeiros Marques, A. Bueno, and R. B. Z. da Silva, “Independent External-Impostor Calibration for Mitigating Dataset Shift in Forensic Offline Signature Verification,” revised manuscript resubmitted to *IEEE Access*, 2026 (editorial decision and final bibliographic metadata pending).
+[10] D. A. M. José, L. de Medeiros Marques, A. Bueno, and R. B. Z. da Silva, “Independent External-Impostor Calibration for Mitigating Dataset Shift in Forensic Offline Signature Verification,” manuscript submitted for consideration in *IEEE Access*, 2026.
 
 ---
 
 # 38. Document stability
 
-This document is part of the official SFAAO 2.4.0 specification.
+This document is part of the official SFAAO 2.4.1 specification.
 
 Future changes shall preserve:
 

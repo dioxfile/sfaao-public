@@ -1,24 +1,31 @@
-# SFAAO 2.4.0 — Rastreabilidade, Proveniência e Auditabilidade
+# SFAAO 2.4.1 — Rastreabilidade, Proveniência e Auditabilidade
 
-**Versão documental:** 2.4  
+**Versão documental:** 2.4.1  
 **Idioma:** PT-BR  
-**Projeto:** SFAAO — Software Forense para Análise de Assinaturas Offline  
+**Projeto:** SFAAO — Sistema Forense de Análise de Assinaturas Offline  
 **Status:** Especificação técnica oficial  
-**Revisão documental:** 29/10/2026  
-**Base documental anterior:** 30/09/2026
+**Data de referência:** 23/12/2026
+
+
+[Índice](../README.md) · [Instalação](INSTALLATION-PTBR.md) · [Treinamento](TRAINING-PTBR.md) · [English](../ENG/TRACEABILITY-ENG.md)
+
+## Na versão 2.4.1
+
+Ao retomar, registre a pasta do experimento, a época do checkpoint, as épocas recuperadas, a primeira época efetivamente executada e o dispositivo. Preserve `configs/`, `checkpoints/`, `metrics/` e `plots/`. As configurações específicas da retomada ficam sob `configs/resume_epoch_…/`. O histórico reapresentado não deve ser contado como novo processamento.
+
+Ao comparar telas e exportações, registre idioma, fuso horário, UID e instante original. O nome da pasta de saída pode diferir do nome exibido no catálogo.
+
 
 ---
 
 # 1. Objetivo
 
-Este documento define o modelo canônico de **rastreabilidade**, **proveniência** e **auditabilidade** do SFAAO 2.4.0.
+Este documento define o modelo canônico de **rastreabilidade**, **proveniência** e **auditabilidade** do SFAAO 2.4.1.
 
 Seu objetivo é garantir que um resultado técnico possa ser relacionado, de forma reconstruível, aos dados, agentes, configurações, modelos, calibrações, execuções e artefatos que o produziram.
 
-A arquitetura é definida em [ARCHITECTURE-PTBR.md](ARCHITECTURE-PTBR.md); datasets em [DATASETS-PTBR.md](DATASETS-PTBR.md); calibração biométrica em [CALIBRATION-PTBR.md](CALIBRATION-PTBR.md); mecanismos criptográficos, secure time, permissões e hardening em [SECURITY-PTBR.md](SECURITY-PTBR.md).
+A arquitetura é definida em `ARCHITECTURE-PTBR.md`; datasets em `DATASETS-PTBR.md`; calibração biométrica em `CALIBRATION-PTBR.md`; mecanismos criptográficos, secure time, permissões e hardening em `SECURITY-PTBR.md`.
 
-
-**Limite de verificação:** nomes de schema, UIDs e fingerprints aqui descritos são contratos documentais; a conformidade de uma migração ou banco específico deve ser verificada na versão e nos registros auditados.
 ---
 
 # 2. Escopo
@@ -133,7 +140,7 @@ hash ≠ proveniência completa
 proveniência ≠ garantia criptográfica de integridade
 ```
 
-Os mecanismos de integridade são detalhados em [SECURITY-PTBR.md](SECURITY-PTBR.md).
+Os mecanismos de integridade são detalhados em `SECURITY-PTBR.md`.
 
 ---
 
@@ -218,7 +225,7 @@ Exemplo: atualizar o schema não significa alterar automaticamente o protocolo d
 
 ### Extensões do schema v6 para LORO
 
-| Estrutura | Campos centrais 2.4.0 |
+| Estrutura | Campos centrais 2.4.1 |
 |---|---|
 | `calibrations` | `decision_statistic`, `aggregation_size`, `fold_strategy`, `reference_count` |
 | `calibration_results` | `threshold_statistic`, `aggregation_size`, `fold_strategy`, `reference_count`, `fold_count` |
@@ -344,13 +351,13 @@ Mudanças de classificação humana das questionadas são eventos relevantes e d
 
 A finalidade é impedir que uma alteração de interpretação humana apague silenciosamente o estado anterior.
 
-A definição das classes periciais utilizadas por protocolos científicos pertence a [CALIBRATION-PTBR.md](CALIBRATION-PTBR.md).
+A definição das classes periciais utilizadas por protocolos científicos pertence a `CALIBRATION-PTBR.md`.
 
 ---
 
 # 17. Proveniência de datasets
 
-A rastreabilidade de dataset deve preservar os elementos definidos canonicamente em [DATASETS-PTBR.md](DATASETS-PTBR.md), incluindo, quando aplicável:
+A rastreabilidade de dataset deve preservar os elementos definidos canonicamente em `DATASETS-PTBR.md`, incluindo, quando aplicável:
 
 ```text
 dataset_name
@@ -415,7 +422,7 @@ is_selected
 timestamps
 ```
 
-Os modos centrais são documentados em [CALIBRATION-PTBR.md](CALIBRATION-PTBR.md).
+Os modos centrais são documentados em `CALIBRATION-PTBR.md`.
 
 ---
 
@@ -439,9 +446,9 @@ paths de métricas e gráficos
 ```
 
 
-### Semântica de `target_far` no SFAAO 2.4.0
+### Semântica de `target_far` no SFAAO 2.4.1
 
-No SFAAO 2.4.0, `target_far` registra o FAR-alvo operacional utilizado pela calibração. Na interface oficial de calibração, esse valor é fixado por `CalibrationWindow.TARGET_FAR = 0.01`, correspondente a **1%**, e não é configurável pelo usuário na GUI.
+No SFAAO 2.4.1, `target_far` registra o FAR-alvo operacional utilizado pela calibração. Na interface oficial de calibração, esse valor é fixado por `CalibrationWindow.TARGET_FAR = 0.01`, correspondente a **1%**, e não é configurável pelo usuário na GUI.
 
 A calibração procura, entre os thresholds avaliados, um limiar que satisfaça empiricamente:
 
@@ -549,7 +556,7 @@ A definição matemática das métricas pertence à documentação científica/a
 
 ### Fingerprint de proveniência de relatório — schema v3
 
-O relatório 2.4.0 utiliza um fingerprint canônico de proveniência com `schema_version = 3`. O material canônico inclui, quando aplicável, domínio decisório, folds, thresholds, `alignment_status`, `stability_status` e identificadores necessários para auditar a decisão. Esse fingerprint identifica o conteúdo científico/operacional que fundamenta o relatório e não substitui o hash do arquivo final.
+O relatório 2.4.1 utiliza um fingerprint canônico de proveniência com `schema_version = 3`. O material canônico inclui, quando aplicável, domínio decisório, folds, thresholds, `alignment_status`, `stability_status` e identificadores necessários para auditar a decisão. Esse fingerprint identifica o conteúdo científico/operacional que fundamenta o relatório e não substitui o hash do arquivo final.
 
 O relatório é um **artefato derivado** de dados e resultados previamente persistidos.
 
@@ -627,7 +634,7 @@ Devem ser usados para ordenar e contextualizar:
 - alteração de papel;
 - seleção de calibração.
 
-A confiança criptográfica/operacional no relógio e o mecanismo de **secure time** pertencem a [SECURITY-PTBR.md](SECURITY-PTBR.md).
+A confiança criptográfica/operacional no relógio e o mecanismo de **secure time** pertencem a `SECURITY-PTBR.md`.
 
 ---
 
@@ -696,7 +703,7 @@ No SFAAO, hashes podem ser utilizados para:
 
 Um hash não prova sozinho autoria, origem ou legitimidade.
 
-Algoritmos permitidos e políticas de integridade são definidos em [SECURITY-PTBR.md](SECURITY-PTBR.md).
+Algoritmos permitidos e políticas de integridade são definidos em `SECURITY-PTBR.md`.
 
 ---
 
@@ -771,7 +778,7 @@ A cadeia deve preferir:
 
 em vez de replicar nomes, e-mails ou informações sensíveis em todos os artifacts.
 
-Regras detalhadas de proteção pertencem a [SECURITY-PTBR.md](SECURITY-PTBR.md).
+Regras detalhadas de proteção pertencem a `SECURITY-PTBR.md`.
 
 ---
 
@@ -844,35 +851,35 @@ A execução anterior deve permanecer distinguível conforme política de reten�
 
 ---
 
-# 39. Relação com ARCHITECTURE.md
+# 39. Relação com ARCHITECTURE-PTBR.md
 
-[ARCHITECTURE-PTBR.md](ARCHITECTURE-PTBR.md) define onde as responsabilidades residem.
+`ARCHITECTURE-PTBR.md` define onde as responsabilidades residem.
 
-[TRACEABILITY-PTBR.md](TRACEABILITY-PTBR.md) define como as entidades dessas camadas se relacionam ao longo do ciclo científico.
+`TRACEABILITY-PTBR.md` define como as entidades dessas camadas se relacionam ao longo do ciclo científico.
 
 Em caso de conflito estrutural, a arquitetura normativa deve ser atualizada junto com este documento e o changelog.
 
 ---
 
-# 40. Relação com DATASETS.md
+# 40. Relação com DATASETS-PTBR.md
 
-[DATASETS-PTBR.md](DATASETS-PTBR.md) define a proveniência mínima de datasets, profiles, splits, writer IDs, sampling e PairRecord.
+`DATASETS-PTBR.md` define a proveniência mínima de datasets, profiles, splits, writer IDs, sampling e PairRecord.
 
 Este documento conecta esses elementos aos modelos, calibrações e resultados posteriores.
 
 ---
 
-# 41. Relação com CALIBRATION.md
+# 41. Relação com CALIBRATION-PTBR.md
 
-[CALIBRATION-PTBR.md](CALIBRATION-PTBR.md) é canônico para protocolos, thresholds, FAR/FRR/EER e Independent External-Impostor Calibration.
+`CALIBRATION-PTBR.md` é canônico para protocolos, thresholds, FAR/FRR/EER e Independent External-Impostor Calibration.
 
 Este documento apenas define como cada execução e seus artifacts devem permanecer ligados ao caso, modelo, amostras e resultados.
 
 ---
 
-# 42. Relação com SECURITY.md
+# 42. Relação com SECURITY-PTBR.md
 
-[SECURITY-PTBR.md](SECURITY-PTBR.md) será canônico para:
+`SECURITY-PTBR.md` será canônico para:
 
 - autenticação;
 - autorização;
@@ -900,7 +907,7 @@ Este documento não duplica essas definições.
 8. Estados de falha devem permanecer distinguíveis.
 9. Foreign keys e políticas de retenção devem proteger dependências históricas.
 10. Hash é evidência de integridade, não proveniência completa.
-11. Timestamps precisam de contexto; secure time é definido em [SECURITY-PTBR.md](SECURITY-PTBR.md).
+11. Timestamps precisam de contexto; secure time é definido em `SECURITY-PTBR.md`.
 12. Recomputation exige nova atividade identificável.
 13. Versionamentos de software, schema, protocolo, dataset e modelo não devem ser confundidos.
 14. Rastreabilidade deve respeitar minimização de dados pessoais.
@@ -915,13 +922,13 @@ Este documento não duplica essas definições.
 
 [3] K. Kent, S. Chevalier, T. Grance, and H. Dang, *Guide to Integrating Forensic Techniques into Incident Response*, NIST Special Publication 800-86, 2006. doi: 10.6028/NIST.SP.800-86.
 
-[4] D. A. M. José, L. de Medeiros Marques, A. Bueno, and R. B. Z. da Silva, “Independent External-Impostor Calibration for Mitigating Dataset Shift in Forensic Offline Signature Verification,” manuscrito revisado e ressubmetido ao *IEEE Access*, 2026 (decisão editorial e dados bibliográficos finais pendentes).
+[4] D. A. M. José, L. de Medeiros Marques, A. Bueno, and R. B. Z. da Silva, “Independent External-Impostor Calibration for Mitigating Dataset Shift in Forensic Offline Signature Verification,” manuscrito submetido para consideração no *IEEE Access*, 2026.
 
 ---
 
 # 45. Estabilidade documental
 
-Esta é a definição canônica de rastreabilidade e proveniência do SFAAO 2.4.0.
+Esta é a definição canônica de rastreabilidade e proveniência do SFAAO 2.4.1.
 
 Mudanças futuras no schema, armazenamento ou pipelines devem manter a capacidade de explicar como cada resultado foi produzido.
 

@@ -1,22 +1,29 @@
-# SFAAO 2.4.0 — Operational Tutorial
+# SFAAO 2.4.1 — Operational Tutorial
 
-**Document version:** 2.4  
-**Language:** EN  
-**Project:** SFAAO — Software Forense para Análise de Assinaturas Offline (Forensic Software for Offline Signature Analysis)  
+**Document version:** 2.4.1  
+**Language:** EN-US  
+**Project:** SFAAO — Forensic System for Offline Signature Analysis  
 **Status:** Official tutorial  
-**Documentation revision:** 2026-10-29  
-**Previous document baseline:** 2026-09-30
+**Reference date:** 2026-12-23
+
+
+[Index](../README.md) · [Installation](INSTALLATION-ENG.md) · [Training](TRAINING-ENG.md) · [Português](../PTBR/TUTORIAL-PTBR.md)
+
+## In version 2.4.1
+
+Use the installation guide for setup and upgrades. For long runs, parameter transfer and resuming across sessions, see the training guide. Interface examples use demonstration data.
+
 
 ---
 
 # 1. Objective
 
 
-### Release 2.4.0 operational rule
+### Release 2.4.1 operational rule
 
 A LORO comparison is valid only when calibration and inference use the same A(N−1) domain. The interface must expose domain, `alignment_status`, reference/fold count, $\tau_{EER}$, and $\tau_{operational}$. `REFERENCE_SENSITIVE` must be treated as `INCONCLUSIVE`; no majority voting is used and A(N) is not classified again.
 
-This tutorial guides an authorized user through the main SFAAO 2.4.0 operational flow:
+This tutorial guides an authorized user through the main SFAAO 2.4.1 operational flow:
 
 ```text
 functional installation
@@ -31,7 +38,7 @@ functional installation
 → report
 ```
 
-The tutorial does not redefine scientific concepts. For formal foundations and rules, see [ARCHITECTURE-ENG.md](ARCHITECTURE-ENG.md), [DATASETS-ENG.md](DATASETS-ENG.md), [CALIBRATION-ENG.md](CALIBRATION-ENG.md), [TRACEABILITY-ENG.md](TRACEABILITY-ENG.md), [SECURITY-ENG.md](SECURITY-ENG.md), and [LICENSING-ENG.md](LICENSING-ENG.md).
+The tutorial does not redefine scientific concepts. For formal foundations and rules, see `ARCHITECTURE-ENG.md`, `DATASETS-ENG.md`, `CALIBRATION-ENG.md`, `TRACEABILITY-ENG.md`, `SECURITY-ENG.md`, and `LICENSING-ENG.md`.
 
 ---
 
@@ -48,7 +55,7 @@ obtain official package
 → create first ADMIN or log in
 ```
 
-Details belong to [INSTALLATION-ENG.md](INSTALLATION-ENG.md), the Manual, and README/Git.
+Details belong to `INSTALLATION-ENG.md`, the Manual, and README/Git.
 
 ---
 
@@ -56,7 +63,7 @@ Details belong to [INSTALLATION-ENG.md](INSTALLATION-ENG.md), the Manual, and RE
 
 Before starting:
 
-- SFAAO installed according to [INSTALLATION-ENG.md](INSTALLATION-ENG.md);
+- SFAAO installed according to `INSTALLATION-ENG.md`;
 - valid `SecurityBootstrap`;
 - active license;
 - authorized user;
@@ -79,7 +86,7 @@ EXAMINER
 
 `EXAMINER` performs permitted forensic operations.
 
-Canonical permissions belong to [SECURITY-ENG.md](SECURITY-ENG.md).
+Canonical permissions belong to `SECURITY-ENG.md`.
 
 ---
 
@@ -101,11 +108,16 @@ ACADEMIC
 → blocks FORENSIC_CASE
 ```
 
-Quotas and other features belong to [LICENSING-ENG.md](LICENSING-ENG.md).
+Quotas and other features belong to `LICENSING-ENG.md`.
 
 ---
 
 # 6. First access
+
+Select the language at sign-in or under **Language**. Restart to apply it. On a clean installation, create the initial account and then sign in.
+
+![Creating the first administrator on an installation with no user accounts.](../MANUAL/ENG/figures/27_first_admin.png)
+
 
 On a clean installation:
 
@@ -216,6 +228,11 @@ directory
 
 # 12. Validate the dataset
 
+Check the name, profile and folder. To restore an unavailable dataset, validate the existing registration before adding another.
+
+![Registering GPDS-Synthetic on Linux. The internal path points to the dataset in the user account.](../MANUAL/ENG/figures/28_dataset_registration.png)
+
+
 After selecting the corpus:
 
 ```text
@@ -285,6 +302,11 @@ A clean release contains no active homologation model.
 ---
 
 # 16. Train a new model
+
+To reuse a JSON profile, select **Import SFAAO-HIPER**. Review the dataset and device. Use **Export SFAAO-HIPER** to save the current settings. [Full procedure](TRAINING-ENG.md)
+
+![A four-epoch PAIR run with ResNet18. The bottom toolbar offers import, export and resume actions.](../MANUAL/ENG/figures/11_training.png)
+
 
 Open the training window and select the dataset.
 
@@ -397,7 +419,7 @@ cosine    → higher is more similar
 euclidean → lower is closer
 ```
 
-Formal rules are in [ARCHITECTURE-ENG.md](ARCHITECTURE-ENG.md)/[CALIBRATION-ENG.md](CALIBRATION-ENG.md).
+Formal rules are in `ARCHITECTURE-ENG.md`/`CALIBRATION-ENG.md`.
 
 ---
 
@@ -444,7 +466,7 @@ forgery_negative_ratio
 seed
 ```
 
-Pair and negative semantics are canonical in [DATASETS-ENG.md](DATASETS-ENG.md).
+Pair and negative semantics are canonical in `DATASETS-ENG.md`.
 
 ---
 
@@ -466,6 +488,11 @@ The best model does not have to be the final epoch.
 
 # 27. Start training
 
+Select the parent folder. Check the proposed destination and let the application create the run folder. If it already exists, choose a new name.
+
+![Optimization, sampling, early stopping, device and output directory settings.](../MANUAL/ENG/figures/20_training_output.png)
+
+
 After reviewing configuration:
 
 ```text
@@ -484,6 +511,11 @@ Do not abruptly close the application while artifacts are being persisted.
 ---
 
 # 28. Monitor training
+
+After canceling, wait for the run to stop. Use **Resume Training** and select the original folder. Verify the checkpoint and next epoch. If you canceled during the fourth epoch and the third was saved, the run resumes at epoch four.
+
+![Resume confirmation. Epoch 3 was saved and epoch 4 is next. The best epoch may precede the checkpoint.](../MANUAL/ENG/figures/22_resume.png)
+
 
 The monitoring window may display:
 
@@ -519,6 +551,11 @@ The package is a scientific artifact and shall remain intact/traceable.
 ---
 
 # 30. Register and activate model
+
+The completed package is registered automatically. Check which model is active before starting a comparison.
+
+![Two registered models, one active. Check the associated dataset and creation date.](../MANUAL/ENG/figures/10_models.png)
+
 
 After training or import:
 
@@ -680,13 +717,18 @@ case
 → review
 ```
 
-The methodology is not repeated here; see [CALIBRATION-ENG.md](CALIBRATION-ENG.md).
+The methodology is not repeated here; see `CALIBRATION-ENG.md`.
 
 `ACADEMIC` blocks this protocol.
 
 ---
 
 # 40. SCIENTIFIC_EXTERNAL
+
+Validate the external source. Record the seed, limit, selection and reference set.
+
+![Scientific protocol with a sample external selection. Check the dataset, limit, seed and selected count.](../MANUAL/ENG/figures/24_scientific.png)
+
 
 Operational flow:
 
@@ -698,7 +740,7 @@ case
 → calibration
 ```
 
-`QUESTIONED` remains reserved for the later inference/evaluation stage as defined in [CALIBRATION-ENG.md](CALIBRATION-ENG.md).
+`QUESTIONED` remains reserved for the later inference/evaluation stage as defined in `CALIBRATION-ENG.md`.
 
 ---
 
@@ -741,18 +783,23 @@ Do not indiscriminately reuse a threshold from another model/case.
 
 ---
 
-# 43. Signature Comparison — Release 2.4.0 Window
+# 43. Open comparison
 
-After selecting the case and **active context** (relevant model, calibration, references, and questioned signatures), open the **Signature Comparison** window. Release 2.4.0 offers **four actions**, rather than the earlier three-action interface:
+In the case:
 
-1. **Individual Comparison (LORO/A4):** compare one questioned signature within the active context and the calibration's A(N−1) domain. With five references, A(N−1) is A4. The selected protocol and reference classification (RC or RO) must match the active context.
-2. **Inspect Pairwise Score:** inspect elementary scores between references and the questioned signature. These scores support analysis and provenance; do not apply an A(N−1) threshold directly to a single A1 pair as a substitute for the LORO decision.
-3. **Batch Comparison:** execute multiple comparisons within the applicable context, authorization, result-recording, and quota constraints. Verify the selected elements before running.
-4. **Refresh Context:** update the window's operational context after relevant changes. Recheck model, calibration, references, and questioned samples before comparing.
+```text
+Compare
+```
 
-**Precondition:** do not make a LORO decision if the calibration and inference domains are misaligned. `REFERENCE_SENSITIVE` remains `INCONCLUSIVE`; A(N) is descriptive and must not be classified a second time. Scores provide technical support, while the final forensic interpretation requires human judgment.
+Choose:
 
-**Data access:** the Linux `/usr/bin/sfaao` launcher provides the `~/SFAAO_Data` shortcut, normally pointing to `~/.local/share/SFAAO/runtime/data/{datasets,images,models}`. The internal `/opt/sfaao/run-sfaao.sh` script used in isolated homologation does not create that shortcut automatically. Do not redirect the production shortcut to test data.
+```text
+RC × QUESTIONED
+or
+RO × QUESTIONED
+```
+
+The application shall use the corresponding model, calibration, and metric orientation.
 
 ---
 
@@ -895,7 +942,7 @@ Generate Report
 → register version
 ```
 
-A complementary format of the same logical report may reuse the same authorization as defined in [LICENSING-ENG.md](LICENSING-ENG.md).
+A complementary format of the same logical report may reuse the same authorization as defined in `LICENSING-ENG.md`.
 
 ---
 
@@ -954,7 +1001,7 @@ hashes/manifests
 audit records
 ```
 
-Canonical provenance policy belongs to [TRACEABILITY-ENG.md](TRACEABILITY-ENG.md).
+Canonical provenance policy belongs to `TRACEABILITY-ENG.md`.
 
 ---
 
@@ -1021,25 +1068,21 @@ The boxes below are completed by the user **for each case**; they are not releas
 
 | Topic | Canonical document |
 |---|---|
-| architecture, factories, modes, metrics | [ARCHITECTURE-ENG.md](ARCHITECTURE-ENG.md) |
-| datasets, profiles, PairRecord | [DATASETS-ENG.md](DATASETS-ENG.md) |
-| thresholds, FAR/FRR/EER, protocols | [CALIBRATION-ENG.md](CALIBRATION-ENG.md) |
-| provenance, UIDs, executions, hashes | [TRACEABILITY-ENG.md](TRACEABILITY-ENG.md) |
-| authentication, RBAC, integrity, secure time | [SECURITY-ENG.md](SECURITY-ENG.md) |
-| profiles, protocol entitlement, quotas | [LICENSING-ENG.md](LICENSING-ENG.md) |
-| distributed-product installation and first startup | [INSTALLATION-ENG.md](INSTALLATION-ENG.md) |
-| short terms | [GLOSSARY-ENG.md](GLOSSARY-ENG.md) |
+| architecture, factories, modes, metrics | `ARCHITECTURE-ENG.md` |
+| datasets, profiles, PairRecord | `DATASETS-ENG.md` |
+| thresholds, FAR/FRR/EER, protocols | `CALIBRATION-ENG.md` |
+| provenance, UIDs, executions, hashes | `TRACEABILITY-ENG.md` |
+| authentication, RBAC, integrity, secure time | `SECURITY-ENG.md` |
+| profiles, protocol entitlement, quotas | `LICENSING-ENG.md` |
+| distributed-product installation and first startup | `INSTALLATION-ENG.md` |
+| short terms | `GLOSSARY-ENG.md` |
 
 ---
 
 # 60. Document stability
 
-This tutorial describes the validated SFAAO 2.4.0 operational flow.
+This tutorial describes the validated SFAAO 2.4.1 operational flow.
 
 Future screens may reorganize visual navigation but shall preserve the logical sequence and canonical technical rules.
 
 The tutorial shall be updated when a UI change alters the actual path of a task.
-
----
-
-**2.4.0 report homologation:** DOCX and PDF report generation have been confirmed under Windows 11, Linux Mint, and Red Hat. PDF and DOCX screenshots represent different formats; the security bootstrap has no dedicated user interface.

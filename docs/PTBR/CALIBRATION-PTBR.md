@@ -1,8 +1,18 @@
-# Calibração Biométrica no SFAAO 2.4.0
+# Calibração Biométrica no SFAAO 2.4.1
+
+[Índice](../README.md) · [Instalação](INSTALLATION-PTBR.md) · [Treinamento](TRAINING-PTBR.md) · [English](../ENG/CALIBRATION-ENG.md)
+
+## Na versão 2.4.1
+
+Ao rever RC e RO, confira a referência, o protocolo e o UID antes de abrir os gráficos. Para cada referência, leia as taxas FAR e FRR observadas no limiar de EER. Os escores discretos podem produzir taxas diferentes no limiar selecionado. O manual apresenta um exemplo com cinco escores de cada grupo na seção 38.1.
+
+Ao mudar de idioma, o programa pode reconstruir gráficos de pacotes históricos compatíveis em área temporária. Preserve os arquivos originais e o manifesto. Em caso de falha de integridade, interrompa a análise do pacote e recupere uma cópia verificada.
+
+
 
 ## 1. Objetivo
 
-Este documento define o conceito de **calibração biométrica do limiar de decisão** e descreve sua aplicação no SFAAO 2.4.0.
+Este documento define o conceito de **calibração biométrica do limiar de decisão** e descreve sua aplicação no SFAAO 2.4.1.
 
 A regra editorial adotada é:
 
@@ -12,8 +22,6 @@ A regra editorial adotada é:
 
 A calibração tratada aqui é, principalmente, **calibração de threshold/ponto operacional**. Ela não deve ser confundida com técnicas de calibração probabilística, como Platt scaling ou temperature scaling, cujo objetivo é transformar saídas de modelos em probabilidades calibradas.
 
-
-**Nota de versão:** o artigo metodológico relacionado passou por avaliação por pares e teve sua versão revisada ressubmetida ao IEEE Access após atendimento às solicitações dos revisores; os parâmetros efetivos de cada calibração, protocolo e métrica continuam dependentes do contexto persistido no SFAAO.
 ---
 
 ## 2. Score biométrico
@@ -179,10 +187,11 @@ O **Equal Error Rate (EER)** é a taxa associada ao ponto em que as taxas de fal
 No SFAAO, o threshold correspondente é estimado por:
 
 $$
-\tau_{\mathrm{EER}} =
-\underset{\tau}{\mathrm{arg\,min}}
+\tau_{EER}
+=
+\arg\min_{\tau}
 \left|
-\mathrm{FAR}(\tau)-\mathrm{FRR}(\tau)
+FAR(\tau)-FRR(\tau)
 \right|
 $$
 
@@ -240,9 +249,9 @@ aplica modelo + calibração
 
 Essa separação é importante porque um threshold obtido durante o desenvolvimento do modelo pode não preservar o mesmo comportamento quando a distribuição operacional muda.
 
-### 9.3 Aplicação no SFAAO 2.4.0 — domínio decisório alinhado
+### 9.3 Aplicação no SFAAO 2.4.1 — domínio decisório alinhado
 
-A calibração 2.4.0 não estima o threshold em um domínio estatístico e o aplica em outro. O domínio decisório é explicitamente registrado.
+A calibração 2.4.1 não estima o threshold em um domínio estatístico e o aplica em outro. O domínio decisório é explicitamente registrado.
 
 #### A1 — `PAIRWISE_SCORE`
 
@@ -268,7 +277,7 @@ A(N) pode ser persistida como descrição, mas **não é classificada novamente*
 
 ### 9.4 Construção LORO das populações
 
-Com cinco referências genuínas não existe uma sexta genuína independente para construir uma unidade genuína A5 sem auto-comparação. O SFAAO 2.4.0 usa **Leave-One-Reference-Out (LORO)**:
+Com cinco referências genuínas não existe uma sexta genuína independente para construir uma unidade genuína A5 sem auto-comparação. O SFAAO 2.4.1 usa **Leave-One-Reference-Out (LORO)**:
 
 - cada referência atua uma vez como pseudo-query;
 - a pseudo-query é comparada com as quatro referências restantes;
@@ -280,7 +289,7 @@ Auto-comparação não é usada para fabricar uma unidade genuína A5.
 
 ### 9.5 Thresholds e FAR-alvo
 
-O release 2.4.0 distingue:
+O release 2.4.1 distingue:
 
 - $\tau_{EER}$ — threshold do ponto EER;
 - $\tau_{forensic}$ — threshold associado ao FAR-alvo operacional (1% na configuração oficial atual);
@@ -298,7 +307,7 @@ $$
 \tau_{operacional}=\min(\tau_{forensic},\tau_{EER}).
 $$
 
-O alias legado `threshold_operational` pode aparecer em artifacts históricos para o threshold calculado a partir do target-FAR. Na documentação 2.4.0 esse valor é denominado canonicamente **$\tau_{forensic}$**, evitando confusão com o threshold final $\tau_{operacional}$.
+O alias legado `threshold_operational` pode aparecer em artifacts históricos para o threshold calculado a partir do target-FAR. Na documentação 2.4.1 esse valor é denominado canonicamente **$\tau_{forensic}$**, evitando confusão com o threshold final $\tau_{operacional}$.
 
 ### 9.6 Política de três zonas
 
@@ -334,7 +343,7 @@ LORO A(N-1) DE CALIBRAÇÃO
 QUESTIONADAS (somente inferência)
 ```
 
-## 12. `FORENSIC_CASE` no release 2.4.0
+## 12. `FORENSIC_CASE` no release 2.4.1
 
 ### 12.1 RC — referências contratuais
 
@@ -388,7 +397,7 @@ Não se deve concluir que:
 
 **JAIN, A. K.; ROSS, A.; PRABHAKAR, S.** An Introduction to Biometric Recognition. *IEEE Transactions on Circuits and Systems for Video Technology*, v. 14, n. 1, p. 4–20, 2004. DOI: 10.1109/TCSVT.2003.818349.
 
-**JOSÉ, D. A. M.; MARQUES, L. de M.; BUENO, A.; SILVA, R. B. Z. da.** Independent External-Impostor Calibration for Mitigating Dataset Shift in Forensic Offline Signature Verification. Manuscrito revisado e ressubmetido ao *IEEE Access* após avaliação por pares, 2026; decisão editorial pendente.
+**JOSÉ, D. A. M.; MARQUES, L. de M.; BUENO, A.; SILVA, R. B. Z. da.** Independent External-Impostor Calibration for Mitigating Dataset Shift in Forensic Offline Signature Verification. Manuscrito submetido para consideração no *IEEE Access*, 2026. Manuscrito ainda não deve ser citado como artigo publicado.
 
 **MORENO-TORRES, J. G.; RAEDER, T.; ALAIZ-RODRÍGUEZ, R.; CHAWLA, N. V.; HERRERA, F.** A Unifying View on Dataset Shift in Classification. *Pattern Recognition*, v. 45, n. 1, p. 521–530, 2012. DOI: 10.1016/j.patcog.2011.06.019.
 

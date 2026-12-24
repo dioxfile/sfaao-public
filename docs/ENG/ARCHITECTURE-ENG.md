@@ -1,17 +1,26 @@
-# SFAAO 2.4.0 — Official Platform Architecture
+# SFAAO 2.4.1 — Official Platform Architecture
 
-**Document:** `ARCHITECTURE-ENG.md`  
-**Documentation version:** 2.4  
-**Documentation revision:** 2026-10-29  
-**Previous document baseline:** 2026-09-30  
-**Project:** SFAAO — Software Forense para Análise de Assinaturas Offline (Forensic Software for Offline Signature Analysis)  
-**Status:** Normative for the SFAAO 2.4.0 release
+**Document:** `docs/ENG/ARCHITECTURE-ENG.md`  
+**Documentation version:** 2.4.1  
+**Reference date:** 2026-12-23  
+**Project:** SFAAO — Forensic System for Offline Signature Analysis  
+**Status:** Normative for the SFAAO 2.4.1 release
+
+
+[Index](../README.md) · [Installation](INSTALLATION-ENG.md) · [Training](TRAINING-ENG.md) · [Português](../PTBR/ARCHITECTURE-PTBR.md)
+
+## In version 2.4.1
+
+Language selection uses QSettings. Interface modules use the PT-BR/EN-US catalog. On restart the application loads the saved preference. Registration and history dates are displayed in local time. Artifact identifiers retain their original meaning.
+
+The training form has three distinct entry points. A new experiment requires an unused destination. A SFAAO-HIPER profile fills in settings. Resuming reads completed epoch state in the original folder. The Linux interface accepts absolute POSIX paths and checks both the catalog and filesystem for conflicts.
+
 
 ---
 
 ## 1. Objective
 
-This document defines the **official software architecture of SFAAO 2.4.0**, including its boundaries, layers, responsibilities, permitted dependencies, and evolution rules.
+This document defines the **official software architecture of SFAAO 2.4.1**, including its boundaries, layers, responsibilities, permitted dependencies, and evolution rules.
 
 Within this document, *software architecture* means the fundamental organization of the system expressed through its elements, relationships, responsibilities, and design principles. The architectural description follows the conceptual guidance of **ISO/IEC/IEEE 42010:2022**, which establishes requirements for architecture descriptions of software and systems [1].
 
@@ -28,13 +37,11 @@ The objective is to preserve:
 
 The architecture described here shall be treated as **normative**. Structural changes should occur only when justified by a concrete technical blocker, critical correction, security requirement, or demonstrated architectural necessity.
 
-
-**Scope note:** internal module names and architecture descriptions must be cross-checked against the canonical 2.4.0 source tree before being presented as an exact executable inventory; the documented scientific rules remain unchanged.
 ---
 
 ## 2. Architectural scope
 
-SFAAO 2.4.0 is a modular computational platform designed to support forensic analysis of offline handwritten signatures. Its architecture integrates:
+SFAAO 2.4.1 is a modular computational platform designed to support forensic analysis of offline handwritten signatures. Its architecture integrates:
 
 1. graphical user interface;
 2. case management and orchestration;
@@ -91,7 +98,7 @@ A technical decision should be linkable, when applicable, to:
 
 `user → case → model → configuration → calibration → execution → result → report → SFAAO version`.
 
-The detailed specification of this chain is canonically defined in [TRACEABILITY-ENG.md](TRACEABILITY-ENG.md).
+The detailed specification of this chain is canonically defined in `TRACEABILITY-ENG.md`.
 
 ### 3.7 Software quality
 
@@ -102,9 +109,9 @@ The architecture promotes characteristics such as maintainability, reliability, 
 ## 4. General layered architecture
 
 
-### Consolidated SFAAO 2.4.0 architecture
+### Consolidated SFAAO 2.4.1 architecture
 
-Release 2.4.0 consolidates an architecture in which **training, calibration, inference, persistence, reporting, licensing, and integrity are separate contracts**, linked through explicit metadata. The central change is that the statistical unit used to calibrate a decision must be the same statistical unit used during inference.
+Release 2.4.1 consolidates an architecture in which **training, calibration, inference, persistence, reporting, licensing, and integrity are separate contracts**, linked through explicit metadata. The central change is that the statistical unit used to calibrate a decision must be the same statistical unit used during inference.
 
 ```text
 PyQt5 GUI
@@ -195,7 +202,7 @@ Lower layers **must not depend on the GUI**.
 
 ## 5. Release root structure
 
-The main operational structure confirmed for the SFAAO 2.4.0 release is:
+The main operational structure confirmed for the SFAAO 2.4.1 release is:
 
 ```text
 SFAAO/
@@ -203,6 +210,7 @@ SFAAO/
 ├── assets/
 ├── controllers/
 ├── database/
+├── i18n/
 ├── models/
 ├── reports/
 ├── scripts/
@@ -229,6 +237,7 @@ SFAAO/
 | `security/` | authentication, authorization, licensing, and protection mechanisms |
 | `storage/` | persistent artifacts associated with operation and cases |
 | `storage_services/` | physical storage operations and related abstractions |
+| `i18n/` | text catalog, active locale and stored language preference |
 | `ui/` | windows, dialogs, widgets, and user interaction |
 | `requirements.txt` | Python dependencies declared for the supported environment |
 
@@ -314,7 +323,7 @@ Persistence may include, according to the release schema:
 
 Large files, images, neural weights, plots, and documents should not be indiscriminately stored as database blobs when the architectural contract defines filesystem persistence.
 
-The detailed definition of provenance and record relationships belongs to [TRACEABILITY-ENG.md](TRACEABILITY-ENG.md).
+The detailed definition of provenance and record relationships belongs to `TRACEABILITY-ENG.md`.
 
 ---
 
@@ -334,7 +343,7 @@ Examples of artifacts include:
 
 The physical structure must preserve case isolation and must not allow user-provided filenames to define arbitrary paths outside authorized areas.
 
-Specific protection, permission, integrity, and licensing rules are defined in [SECURITY-ENG.md](SECURITY-ENG.md).
+Specific protection, permission, integrity, and licensing rules are defined in `SECURITY-ENG.md`.
 
 ---
 
@@ -402,7 +411,7 @@ METRICS AND ARTIFACTS
 MODEL PACKAGE
 ```
 
-Detailed scientific definitions of datasets belong to [DATASETS-ENG.md](DATASETS-ENG.md); definitions of biometric metrics and calibration belong to [CALIBRATION-ENG.md](CALIBRATION-ENG.md).
+Detailed scientific definitions of datasets belong to `DATASETS-ENG.md`; definitions of biometric metrics and calibration belong to `CALIBRATION-ENG.md`.
 
 ---
 
@@ -469,7 +478,7 @@ This rule allows new implementations to be added with minimal impact on upper la
 
 A **backbone** is the feature extractor responsible for transforming a preprocessed image into an intermediate representation. Its selection affects representational capacity, computational cost, memory usage, and training/inference time.
 
-SFAAO 2.4.0 supports:
+SFAAO 2.4.1 supports:
 
 - ResNet18;
 - ResNet34;
@@ -521,7 +530,7 @@ SFAAO supports loss functions such as:
 - Triplet Loss;
 - ArcFace, when used with a compatible mode/configuration.
 
-Canonical mathematical definitions of these losses should remain in the appropriate scientific documentation and in [REFERENCES-ENG.md](REFERENCES-ENG.md), avoiding unnecessary duplication in this architectural document.
+Canonical mathematical definitions of these losses should remain in the appropriate scientific documentation and in `REFERENCES-ENG.md`, avoiding unnecessary duplication in this architectural document.
 
 ### 16.1 Distances and similarities
 
@@ -585,7 +594,7 @@ to samples intended for evaluation/comparison
 
 The expression **“neural network calibration” must not be used as a generic description of SFAAO calibration**.
 
-The canonical definition, `FORENSIC_CASE` and `SCIENTIFIC_EXTERNAL` protocols, FAR, FRR, EER, ROC, threshold, and the Independent External-Impostor Calibration methodology are covered in [CALIBRATION-ENG.md](CALIBRATION-ENG.md).
+The canonical definition, `FORENSIC_CASE` and `SCIENTIFIC_EXTERNAL` protocols, FAR, FRR, EER, ROC, threshold, and the Independent External-Impostor Calibration methodology are covered in `CALIBRATION-ENG.md`.
 
 ### 18.1 Case–model–calibration rule
 
@@ -634,7 +643,7 @@ Homologation/training models are not included in the clean/public release packag
 ## 21. Reports (`reports/`)
 
 
-### Report provenance in release 2.4.0
+### Report provenance in release 2.4.1
 
 DOCX/PDF generation incorporates persisted scientific metadata and a canonical provenance fingerprint **schema v3**. When applicable, the canonical material includes decision domain, folds, thresholds, `alignment_status`, and `stability_status`. Reports materialize persisted results and do not silently recompute scores or decisions.
 
@@ -671,7 +680,7 @@ Principles include:
 - verifiable integrity of the distributed package;
 - logs and auditing consistent with system policies.
 
-The canonical specification is defined in [SECURITY-ENG.md](SECURITY-ENG.md).
+The canonical specification is defined in `SECURITY-ENG.md`.
 
 ---
 
@@ -717,7 +726,7 @@ These restrictions are part of the architectural and security boundary of the di
 
 ## 25. Architectural stability
 
-The SFAAO 2.4.0 base structure is considered frozen for final release documentation.
+The SFAAO 2.4.1 base structure is considered frozen for final release documentation.
 
 New features should **extend existing contracts**, rather than arbitrarily reorganizing directories, dependencies, or responsibilities.
 
@@ -735,14 +744,14 @@ A structural change is justified only when at least one of the following applies
 
 This document defines the architecture. Specialized concepts have their own canonical documents:
 
-- [CALIBRATION-ENG.md](CALIBRATION-ENG.md) — biometric calibration, thresholds, FAR, FRR, EER, ROC, and protocols;
-- [DATASETS-ENG.md](DATASETS-ENG.md) — datasets, profiles, adapters, data organization, and restrictions;
-- [TRACEABILITY-ENG.md](TRACEABILITY-ENG.md) — provenance, traceability chain, and artifact relationships;
-- [SECURITY-ENG.md](SECURITY-ENG.md) — authentication, authorization, integrity, protection, and secure distribution;
-- [INSTALLATION-ENG.md](INSTALLATION-ENG.md) — environment and installation;
-- [TUTORIAL-ENG.md](TUTORIAL-ENG.md) — guided platform operation;
-- [GLOSSARY-ENG.md](GLOSSARY-ENG.md) — canonical terminology;
-- [REFERENCES-ENG.md](REFERENCES-ENG.md) — consolidated scientific and normative bibliography.
+- `CALIBRATION-ENG.md` — biometric calibration, thresholds, FAR, FRR, EER, ROC, and protocols;
+- `DATASETS-ENG.md` — datasets, profiles, adapters, data organization, and restrictions;
+- `TRACEABILITY-ENG.md` — provenance, traceability chain, and artifact relationships;
+- `SECURITY-ENG.md` — authentication, authorization, integrity, protection, and secure distribution;
+- `INSTALLATION-ENG.md` — environment and installation;
+- `TUTORIAL-ENG.md` — guided platform operation;
+- `GLOSSARY-ENG.md` — canonical terminology;
+- `REFERENCES-ENG.md` — consolidated scientific and normative bibliography.
 
 When a concept is canonically defined in another document, this file should record only its architectural role and refer to the appropriate source.
 
@@ -774,11 +783,10 @@ When a concept is canonically defined in another document, this file should reco
 
 ## 28. Final normative statement
 
-This document supersedes previous architectural descriptions that conflict with the structure and contracts of the SFAAO 2.4.0 release defined here.
+This document supersedes previous architectural descriptions that conflict with the structure and contracts of the SFAAO 2.4.1 release defined here.
 
 In the event of a conflict between historical documentation and the frozen release, precedence is given to:
 
 1. the validated operational structure of the release;
 2. the normative contracts defined in this document;
 3. the specialized canonical documents referenced in Section 26.
-

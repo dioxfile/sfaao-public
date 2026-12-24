@@ -1,22 +1,29 @@
-# SFAAO 2.4.0 — Tutorial Operacional
+# SFAAO 2.4.1 — Tutorial Operacional
 
-**Versão documental:** 2.4  
+**Versão documental:** 2.4.1  
 **Idioma:** PT-BR  
-**Projeto:** SFAAO — Software Forense para Análise de Assinaturas Offline  
+**Projeto:** SFAAO — Sistema Forense de Análise de Assinaturas Offline  
 **Status:** Tutorial oficial  
-**Revisão documental:** 29/10/2026  
-**Base documental anterior:** 30/09/2026
+**Data de referência:** 23/12/2026
+
+
+[Índice](../README.md) · [Instalação](INSTALLATION-PTBR.md) · [Treinamento](TRAINING-PTBR.md) · [English](../ENG/TUTORIAL-ENG.md)
+
+## Na versão 2.4.1
+
+Para instalar ou atualizar, use o guia de instalação. Para treino longo, transferência de parâmetros e retomada entre sessões, use o guia de treinamento. Os exemplos de interface utilizam dados demonstrativos.
+
 
 ---
 
 # 1. Objetivo
 
 
-### Regra operacional específica da 2.4.0
+### Regra operacional específica da 2.4.1
 
 Uma comparação LORO é válida somente quando calibração e inferência usam o mesmo domínio A(N−1). A interface deve expor domínio, `alignment_status`, número de referências/folds, $\tau_{EER}$ e $\tau_{operacional}$. `REFERENCE_SENSITIVE` deve ser interpretado como `INCONCLUSIVE`; não se usa votação por maioria e a média A(N) não é classificada novamente.
 
-Este tutorial conduz um usuário autorizado pelo fluxo operacional principal do SFAAO 2.4.0:
+Este tutorial conduz um usuário autorizado pelo fluxo operacional principal do SFAAO 2.4.1:
 
 ```text
 instalação funcional
@@ -31,7 +38,7 @@ instalação funcional
 → relatório
 ```
 
-O tutorial não redefine conceitos científicos. Para fundamentos e regras formais, consulte [ARCHITECTURE-PTBR.md](ARCHITECTURE-PTBR.md), [DATASETS-PTBR.md](DATASETS-PTBR.md), [CALIBRATION-PTBR.md](CALIBRATION-PTBR.md), [TRACEABILITY-PTBR.md](TRACEABILITY-PTBR.md), [SECURITY-PTBR.md](SECURITY-PTBR.md) e [LICENSING-PTBR.md](LICENSING-PTBR.md).
+O tutorial não redefine conceitos científicos. Para fundamentos e regras formais, consulte `ARCHITECTURE-PTBR.md`, `DATASETS-PTBR.md`, `CALIBRATION-PTBR.md`, `TRACEABILITY-PTBR.md`, `SECURITY-PTBR.md` e `LICENSING-PTBR.md`.
 
 ---
 
@@ -48,7 +55,7 @@ obter pacote oficial
 → criar primeiro ADMIN ou efetuar login
 ```
 
-Os detalhes pertencem a [INSTALLATION-PTBR.md](INSTALLATION-PTBR.md), ao Manual e ao README/Git.
+Os detalhes pertencem a `INSTALLATION-PTBR.md`, ao Manual e ao README/Git.
 
 ---
 
@@ -56,7 +63,7 @@ Os detalhes pertencem a [INSTALLATION-PTBR.md](INSTALLATION-PTBR.md), ao Manual 
 
 Antes de iniciar:
 
-- SFAAO instalado conforme [INSTALLATION-PTBR.md](INSTALLATION-PTBR.md);
+- SFAAO instalado conforme `INSTALLATION-PTBR.md`;
 - `SecurityBootstrap` válido;
 - licença ativa;
 - usuário autorizado;
@@ -79,7 +86,7 @@ EXAMINER
 
 `EXAMINER` executa operações periciais permitidas.
 
-As permissões canônicas pertencem a [SECURITY-PTBR.md](SECURITY-PTBR.md).
+As permissões canônicas pertencem a `SECURITY-PTBR.md`.
 
 ---
 
@@ -101,11 +108,16 @@ ACADEMIC
 → bloqueia FORENSIC_CASE
 ```
 
-As cotas e demais features pertencem a [LICENSING-PTBR.md](LICENSING-PTBR.md).
+As cotas e demais features pertencem a `LICENSING-PTBR.md`.
 
 ---
 
 # 6. Primeiro acesso
+
+Escolha o idioma no login ou em **Idioma**. Reinicie para aplicar a preferência. Em uma instalação vazia, crie a conta inicial e depois faça login.
+
+![Criação do primeiro administrador em uma instalação sem usuários.](../MANUAL/PTBR/figures/27_first_admin.png)
+
 
 Em instalação limpa:
 
@@ -216,6 +228,11 @@ diretório
 
 # 12. Validar o dataset
 
+Confirme nome, perfil e pasta. Para recuperar uma base indisponível, valide o cadastro existente antes de adicionar outra entrada.
+
+![Cadastro de GPDS-Synthetic no Linux. O caminho interno aponta para a base disponível na conta do usuário.](../MANUAL/PTBR/figures/28_dataset_registration.png)
+
+
 Após selecionar a base:
 
 ```text
@@ -285,6 +302,11 @@ O release limpo não contém modelo de homologação ativo.
 ---
 
 # 16. Treinar novo modelo
+
+Para reutilizar um JSON, clique em **Importar SFAAO-HIPER**. Confira a base e o dispositivo. Para salvar os parâmetros atuais, clique em **Exportar SFAAO-HIPER**. [Procedimento completo](TRAINING-PTBR.md)
+
+![Parâmetros de um treino PAIR com ResNet18 e quatro épocas. A barra inferior permite importar, exportar ou retomar.](../MANUAL/PTBR/figures/11_training.png)
+
 
 Abra a janela de treinamento e selecione o dataset.
 
@@ -397,7 +419,7 @@ cosine    → maior é mais semelhante
 euclidean → menor é mais próximo
 ```
 
-A regra formal está em [ARCHITECTURE-PTBR.md](ARCHITECTURE-PTBR.md)/[CALIBRATION-PTBR.md](CALIBRATION-PTBR.md).
+A regra formal está em `ARCHITECTURE-PTBR.md`/`CALIBRATION-PTBR.md`.
 
 ---
 
@@ -444,7 +466,7 @@ forgery_negative_ratio
 seed
 ```
 
-A semântica dos pares e negativos é canônica em [DATASETS-PTBR.md](DATASETS-PTBR.md).
+A semântica dos pares e negativos é canônica em `DATASETS-PTBR.md`.
 
 ---
 
@@ -466,6 +488,11 @@ O melhor modelo não precisa ser a última época.
 
 # 27. Iniciar treinamento
 
+Selecione a pasta pai. Confira o destino sugerido e deixe a aplicação criar a pasta do treino. Se já existir, escolha um nome novo.
+
+![Parâmetros de otimização, amostragem, parada antecipada, dispositivo e diretório de saída.](../MANUAL/PTBR/figures/20_training_output.png)
+
+
 Após revisar a configuração:
 
 ```text
@@ -484,6 +511,11 @@ Não fechar a aplicação abruptamente durante persistência de artifacts.
 ---
 
 # 28. Monitorar treinamento
+
+Depois de cancelar e aguardar a parada, use **Retomar Treinamento** e selecione a pasta original. Confira o checkpoint e a próxima época. Se a interrupção ocorreu durante a quarta época e a terceira foi gravada, o treino continua na quarta.
+
+![Confirmação de retomada. A época 3 foi gravada e a próxima é a 4. A melhor época pode ser anterior ao checkpoint.](../MANUAL/PTBR/figures/22_resume.png)
+
 
 A janela de monitoramento pode apresentar:
 
@@ -519,6 +551,11 @@ O package é um artifact científico e deve permanecer íntegro/rastreável.
 ---
 
 # 30. Registrar e ativar modelo
+
+O pacote concluído é cadastrado automaticamente. Confira qual modelo está ativo antes de iniciar uma comparação.
+
+![Catálogo com dois modelos e apenas um ativo. Confira a base associada e a data de cadastro.](../MANUAL/PTBR/figures/10_models.png)
+
 
 Após treinamento ou importação:
 
@@ -678,13 +715,18 @@ caso
 → revisar
 ```
 
-Não reproduzimos aqui a metodologia; consulte [CALIBRATION-PTBR.md](CALIBRATION-PTBR.md).
+Não reproduzimos aqui a metodologia; consulte `CALIBRATION-PTBR.md`.
 
 O perfil `ACADEMIC` bloqueia esse protocolo.
 
 ---
 
 # 40. SCIENTIFIC_EXTERNAL
+
+Valide a origem externa. Registre a semente, o limite, a seleção e o grupo de referência.
+
+![Protocolo científico com seleção externa de demonstração. Confira a base, o limite, a semente e a contagem selecionada.](../MANUAL/PTBR/figures/24_scientific.png)
+
 
 Fluxo operacional:
 
@@ -696,7 +738,7 @@ caso
 → calibração
 ```
 
-As `QUESTIONED` permanecem reservadas à etapa posterior de inferência/avaliação, conforme [CALIBRATION-PTBR.md](CALIBRATION-PTBR.md).
+As `QUESTIONED` permanecem reservadas à etapa posterior de inferência/avaliação, conforme `CALIBRATION-PTBR.md`.
 
 ---
 
@@ -739,18 +781,23 @@ Não reutilize indiscriminadamente threshold de outro modelo/caso.
 
 ---
 
-# 43. Comparação de Assinaturas — janela da versão 2.4.0
+# 43. Abrir comparação
 
-Após selecionar o caso e o **contexto ativo** (modelo, calibração, referências e assinaturas questionadas pertinentes), acesse a janela **Comparação de Assinaturas**. A versão 2.4.0 apresenta **quatro opções**, e não a interface anterior de três ações:
+No caso:
 
-1. **Comparação Individual (LORO/A4):** compara uma assinatura questionada no contexto ativo, respeitando o domínio A(N−1) da calibração. Quando há cinco referências, A(N−1) corresponde a A4. O protocolo e a classificação das referências (RC ou RO) devem corresponder ao contexto selecionado.
-2. **Inspecionar Score Pairwise:** permite examinar os scores elementares entre referências e a assinatura questionada. Esses scores são componentes de análise e proveniência; não substituir a decisão LORO pela aplicação direta do limiar A(N−1) a um par A1.
-3. **Comparar em Lote:** realiza múltiplas comparações sob os controles de contexto, autorização, registro de resultados e cotas aplicáveis. Conferir os elementos selecionados antes da execução.
-4. **Atualizar Contexto:** atualiza o contexto operacional apresentado pela janela após alterações pertinentes. Conferir novamente modelo, calibração, referências e conjunto de questionadas antes de comparar.
+```text
+Comparar
+```
 
-**Pré-condição:** não executar uma decisão LORO quando o domínio da calibração e o domínio de inferência não estiverem alinhados. `REFERENCE_SENSITIVE` deve permanecer `INCONCLUSIVE`; a média A(N) é descritiva, não uma segunda classificação. Os scores são apoio técnico, e a conclusão pericial requer interpretação humana.
+Escolha:
 
-**Acesso aos arquivos:** o inicializador Linux `/usr/bin/sfaao` mantém o atalho `~/SFAAO_Data`, normalmente apontando para `~/.local/share/SFAAO/runtime/data/{datasets,images,models}`. O script interno `/opt/sfaao/run-sfaao.sh`, usado em homologação isolada, não cria esse atalho automaticamente. Não substituir o destino do atalho principal pelos dados de teste.
+```text
+RC × QUESTIONED
+ou
+RO × QUESTIONED
+```
+
+A aplicação deve utilizar o modelo, a calibração e a orientação de métrica correspondentes.
 
 ---
 
@@ -893,7 +940,7 @@ Gerar Laudo
 → registrar versão
 ```
 
-Um formato complementar do mesmo laudo lógico pode reutilizar a mesma autorização, conforme [LICENSING-PTBR.md](LICENSING-PTBR.md).
+Um formato complementar do mesmo laudo lógico pode reutilizar a mesma autorização, conforme `LICENSING-PTBR.md`.
 
 ---
 
@@ -952,7 +999,7 @@ hashes/manifests
 auditoria
 ```
 
-A política canônica de proveniência pertence a [TRACEABILITY-PTBR.md](TRACEABILITY-PTBR.md).
+A política canônica de proveniência pertence a `TRACEABILITY-PTBR.md`.
 
 ---
 
@@ -1019,25 +1066,21 @@ As caixas abaixo devem ser marcadas pelo usuário **durante cada caso**; não re
 
 | Tema | Documento canônico |
 |---|---|
-| arquitetura, factories, modos, métricas | [ARCHITECTURE-PTBR.md](ARCHITECTURE-PTBR.md) |
-| datasets, profiles, PairRecord | [DATASETS-PTBR.md](DATASETS-PTBR.md) |
-| thresholds, FAR/FRR/EER, protocolos | [CALIBRATION-PTBR.md](CALIBRATION-PTBR.md) |
-| proveniência, UIDs, executions, hashes | [TRACEABILITY-PTBR.md](TRACEABILITY-PTBR.md) |
-| autenticação, RBAC, integrity, secure time | [SECURITY-PTBR.md](SECURITY-PTBR.md) |
-| perfis, protocols entitlement, quotas | [LICENSING-PTBR.md](LICENSING-PTBR.md) |
-| instalação do produto distribuído e primeira inicialização | [INSTALLATION-PTBR.md](INSTALLATION-PTBR.md) |
-| termos curtos | [GLOSSARY-PTBR.md](GLOSSARY-PTBR.md) |
+| arquitetura, factories, modos, métricas | `ARCHITECTURE-PTBR.md` |
+| datasets, profiles, PairRecord | `DATASETS-PTBR.md` |
+| thresholds, FAR/FRR/EER, protocolos | `CALIBRATION-PTBR.md` |
+| proveniência, UIDs, executions, hashes | `TRACEABILITY-PTBR.md` |
+| autenticação, RBAC, integrity, secure time | `SECURITY-PTBR.md` |
+| perfis, protocols entitlement, quotas | `LICENSING-PTBR.md` |
+| instalação do produto distribuído e primeira inicialização | `INSTALLATION-PTBR.md` |
+| termos curtos | `GLOSSARY-PTBR.md` |
 
 ---
 
 # 60. Estabilidade documental
 
-Este tutorial descreve o fluxo operacional homologado do SFAAO 2.4.0.
+Este tutorial descreve o fluxo operacional homologado do SFAAO 2.4.1.
 
 Novas telas podem reorganizar a navegação visual, mas devem preservar a sequência lógica e as regras canônicas dos documentos técnicos.
 
 O tutorial deve ser atualizado quando uma mudança de interface alterar o caminho real de uma tarefa.
-
----
-
-**Homologação de laudos 2.4.0:** geração de relatórios DOCX e PDF confirmada nos ambientes Windows 11, Linux Mint e Red Hat. As capturas PDF e DOCX representam formatos diferentes; o bootstrap de segurança não possui tela própria.

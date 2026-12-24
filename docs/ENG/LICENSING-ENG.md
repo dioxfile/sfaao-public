@@ -1,23 +1,28 @@
-# SFAAO 2.4.0 — Licensing, Operational Profiles, and Quotas
+# SFAAO 2.4.1 — Licensing, Operational Profiles, and Quotas
 
-**Document version:** 2.4  
-**Language:** EN  
-**Project:** SFAAO — Software Forense para Análise de Assinaturas Offline (Forensic Software for Offline Signature Analysis)  
+**Document version:** 2.4.1  
+**Language:** EN-US  
+**Project:** SFAAO — Forensic System for Offline Signature Analysis  
 **Status:** Official technical specification  
-**Documentation revision:** 2026-10-29  
-**Previous document baseline:** 2026-09-30
+**Reference date:** 2026-12-23
+
+
+[Index](../README.md) · [Installation](INSTALLATION-ENG.md) · [Training](TRAINING-ENG.md) · [Português](../PTBR/LICENSING-PTBR.md)
+
+## In version 2.4.1
+
+Request a license on the target system. Windows and Linux may produce different machine identities on the same computer. On Linux run the utilities without sudo under the application account. Requesting or installing a license may trigger the first local image load. On Windows use the installed .cmd utilities. Share only the request with the authorized issuer.
+
 
 ---
 
 # 1. Objective
 
-This document defines the SFAAO 2.4.0 technical licensing architecture, the `TRIAL`, `ACADEMIC`, and `FULL` operational profiles, the semantics of features, protocols, and quotas, and activation, consumption, and persistence rules.
+This document defines the SFAAO 2.4.1 technical licensing architecture, the `TRIAL`, `ACADEMIC`, and `FULL` operational profiles, the semantics of features, protocols, and quotas, and activation, consumption, and persistence rules.
 
 This document **does not replace the legal software use/distribution license**. The legal `LICENSE`, `LICENSE.pt-BR.md`, and `LICENSE.en.md` files, when published with the repository/release, prevail regarding legal grants and obligations.
 
 ---
-
-**Release scope:** this document describes the 2.4.0 licensing model. Concrete quotas and permissions depend on the issued license and should be checked against the effective profile in the homologated application; example values are not universal. The manufacturer-side license issuer and private key are not included in the customer package.
 
 # 2. Four concepts that shall not be conflated
 
@@ -35,9 +40,9 @@ Acquiring SFAAO does not automatically grant rights over third-party datasets.
 # 3. Licensing architecture
 
 
-### Official activation flow in release 2.4.0
+### Official activation flow in release 2.4.1
 
-1. `sfaao-license-request` runs the fingerprint algorithm from the 2.4.0 image itself and generates `SFAAO_LICENSE_REQUEST_V1`;
+1. `sfaao-license-request` runs the fingerprint algorithm from the 2.4.1 image itself and generates `SFAAO_LICENSE_REQUEST_V1`;
 2. the manufacturer issues the signed license outside the client environment;
 3. `sfaao-license-install` validates signature and machine binding using the distributed public key and only then installs `license.sfaao` in persistent storage.
 
@@ -67,7 +72,7 @@ LicensePolicy / QuotaManager
 authorized operations
 ```
 
-[SECURITY-ENG.md](SECURITY-ENG.md) is canonical for cryptographic mechanisms, machine fingerprint, secure time, and key protection.
+`SECURITY-ENG.md` is canonical for cryptographic mechanisms, machine fingerprint, secure time, and key protection.
 
 ---
 
@@ -171,7 +176,7 @@ scientific → SCIENTIFIC_EXTERNAL
 forensic   → FORENSIC_CASE
 ```
 
-Scientific definitions of these protocols belong to [CALIBRATION-ENG.md](CALIBRATION-ENG.md). This document defines only usage entitlement.
+Scientific definitions of these protocols belong to `CALIBRATION-ENG.md`. This document defines only usage entitlement.
 
 ---
 
@@ -199,7 +204,7 @@ is enabled in the `FULL` profile.
 
 This **does not mean** other profiles may remove minimum provenance records required for scientific and transactional consistency.
 
-Mandatory scientific traceability is defined in [TRACEABILITY-ENG.md](TRACEABILITY-ENG.md) and remains distinct from the commercial `audit_trail` feature.
+Mandatory scientific traceability is defined in `TRACEABILITY-ENG.md` and remains distinct from the commercial `audit_trail` feature.
 
 ---
 
@@ -275,9 +280,9 @@ Availability of other features shall not bypass this protocol restriction.
 | Training runs | 3 | 100 | unlimited |
 | Calibrations | 2 | 50 | unlimited |
 | Available datasets | 2 | 10 | unlimited |
-| Registered models | 2 | 20 | unlimited |
+| Registered models | 3 | 20 | unlimited |
 
-These values describe the SFAAO 2.4.0 release documented on 2026-09-30. Future changes require versioning and documentation updates.
+The matrix lists the default 2.4.1 profiles. Check the issued license before planning usage.
 
 ---
 
@@ -600,7 +605,7 @@ are current-state quotas.
 
 `examiners` represents active accounts with the `EXAMINER` role.
 
-Role and authentication policy are canonical in [SECURITY-ENG.md](SECURITY-ENG.md).
+Role and authentication policy are canonical in `SECURITY-ENG.md`.
 
 ---
 
@@ -616,7 +621,7 @@ quota controls the number of datasets available/registered under the current-sta
 
 It grants no legal rights over a corpus.
 
-The user remains responsible for obtaining and using each dataset legitimately as defined in [DATASETS-ENG.md](DATASETS-ENG.md).
+The user remains responsible for obtaining and using each dataset legitimately as defined in `DATASETS-ENG.md`.
 
 ---
 
@@ -661,7 +666,7 @@ issued_at
 expiration
 ```
 
-The application validates time together with the secure state defined in [SECURITY-ENG.md](SECURITY-ENG.md).
+The application validates time together with the secure state defined in `SECURITY-ENG.md`.
 
 **Rule:** `TRIAL`, `ACADEMIC`, and `FULL` do not, by definition in this document, have one universal fixed duration.
 
@@ -681,7 +686,7 @@ derived by the `MachineFingerprint` infrastructure.
 
 This binding reduces unauthorized reuse of one license on another installation.
 
-The technical fingerprint definition belongs to [SECURITY-ENG.md](SECURITY-ENG.md).
+The technical fingerprint definition belongs to `SECURITY-ENG.md`.
 
 ---
 
@@ -724,7 +729,7 @@ Never distribute:
 
 The verification public key may be included in the runtime.
 
-Protection rules are canonical in [SECURITY-ENG.md](SECURITY-ENG.md).
+Protection rules are canonical in `SECURITY-ENG.md`.
 
 ---
 
@@ -748,7 +753,7 @@ SecurityBootstrap
 valid LicenseContext
 ```
 
-Detailed operational steps belong to [INSTALLATION-ENG.md](INSTALLATION-ENG.md).
+Detailed operational steps belong to `INSTALLATION-ENG.md`.
 
 ---
 
@@ -826,7 +831,7 @@ The product may provide a profile/adapter but:
 - does not bypass access control;
 - does not replace authorization from the rights holder.
 
-See [DATASETS-ENG.md](DATASETS-ENG.md).
+See `DATASETS-ENG.md`.
 
 ---
 
@@ -848,7 +853,7 @@ LICENSE.pt-BR.md
 LICENSE.en.md
 ```
 
-This [LICENSING-ENG.md](LICENSING-ENG.md) documents **how the technical licensing subsystem works**.
+This `LICENSING-ENG.md` documents **how the technical licensing subsystem works**.
 
 If a disagreement concerns legal rights, the applicable legal terms prevail.
 
@@ -866,7 +871,7 @@ Backup/restore shall carefully preserve:
 
 Blindly copying protected state between machines may invalidate fingerprint/binding.
 
-Concrete procedures belong to [INSTALLATION-ENG.md](INSTALLATION-ENG.md).
+Concrete procedures belong to `INSTALLATION-ENG.md`.
 
 ---
 
@@ -886,7 +891,7 @@ which case?
 when?
 ```
 
-Canonical provenance and auditability definitions belong to [TRACEABILITY-ENG.md](TRACEABILITY-ENG.md).
+Canonical provenance and auditability definitions belong to `TRACEABILITY-ENG.md`.
 
 ---
 
@@ -955,17 +960,17 @@ Do not silently change quotas in a maintenance patch.
 
 [2] NIST, *Secure Hash Standard (SHS)*, FIPS PUB 180-4, 2015. doi: 10.6028/NIST.FIPS.180-4.
 
-[3] SFAAO 2.4.0, [SECURITY-ENG.md](SECURITY-ENG.md), canonical runtime-security specification.
+[3] SFAAO 2.4.1, `SECURITY-ENG.md`, canonical runtime-security specification.
 
-[4] SFAAO 2.4.0, [TRACEABILITY-ENG.md](TRACEABILITY-ENG.md), canonical provenance and auditability specification.
+[4] SFAAO 2.4.1, `TRACEABILITY-ENG.md`, canonical provenance and auditability specification.
 
-[5] SFAAO 2.4.0, [DATASETS-ENG.md](DATASETS-ENG.md), dataset policy and independent third-party rights.
+[5] SFAAO 2.4.1, `DATASETS-ENG.md`, dataset policy and independent third-party rights.
 
 ---
 
 # 56. Document stability
 
-This is the canonical technical specification for the SFAAO 2.4.0 licensing subsystem.
+This is the canonical technical specification for the SFAAO 2.4.1 licensing subsystem.
 
 Future changes to profile, feature, protocol, quota, signature, activation, or consumption shall be controlled and documented changes.
 

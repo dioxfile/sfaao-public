@@ -1,22 +1,34 @@
-# SFAAO 2.4.0 — Datasets, Profiles e Governança de Dados
+# SFAAO 2.4.1 — Datasets, Profiles e Governança de Dados
 
-**Versão documental:** 2.4  
+**Versão documental:** 2.4.1  
 **Idioma:** PT-BR  
-**Projeto:** SFAAO — Software Forense para Análise de Assinaturas Offline  
+**Projeto:** SFAAO — Sistema Forense de Análise de Assinaturas Offline  
 **Status:** Especificação técnica oficial  
-**Revisão documental:** 29/10/2026  
-**Base documental anterior:** 30/09/2026
+**Data de referência:** 23/12/2026
+
+
+[Índice](../README.md) · [Instalação](INSTALLATION-PTBR.md) · [Treinamento](TRAINING-PTBR.md) · [English](../ENG/DATASETS-ENG.md)
+
+## Na versão 2.4.1
+
+A importação de modelos procura o nome cadastrado com correspondência exata, inclusive maiúsculas e minúsculas. Na importação de SFAAO-HIPER também é necessário que o perfil seja compatível. Um diretório montado pode ter cadastro indisponível. Primeiro valide a entrada existente para preservar os vínculos com os modelos.
+
+| Nome exato | Perfil | Caminho de exemplo dentro do contêiner |
+|---|---|---|
+| BHSig260-B | `bhsig_b` | `/data/datasets/BHSig260-B` |
+| GPDS-Synthetic | `gpds` | `/data/datasets/firmasSINTESISmanuscritas` |
+
+Os seis perfis disponíveis são `bhsig_b`, `bhsig_h`, `cedar`, `gpds`, `mcyt`, `utsig`.
+
 
 ---
 
 # 1. Objetivo
 
-Este documento define a política oficial de datasets do SFAAO 2.4.0, a abstração por **Dataset Profiles**, os componentes de cadastro e validação, as regras de composição de amostras para treinamento e avaliação e os requisitos de proveniência, reprodutibilidade, privacidade e licenciamento.
+Este documento define a política oficial de datasets do SFAAO 2.4.1, a abstração por **Dataset Profiles**, os componentes de cadastro e validação, as regras de composição de amostras para treinamento e avaliação e os requisitos de proveniência, reprodutibilidade, privacidade e licenciamento.
 
-A arquitetura geral da plataforma é definida em [ARCHITECTURE-PTBR.md](ARCHITECTURE-PTBR.md). A calibração biométrica e seus protocolos são definidos em [CALIBRATION-PTBR.md](CALIBRATION-PTBR.md). Este documento não redefine esses conceitos; descreve exclusivamente como os dados e seus metadados são representados, validados e disponibilizados aos pipelines.
+A arquitetura geral da plataforma é definida em `ARCHITECTURE-PTBR.md`. A calibração biométrica e seus protocolos são definidos em `CALIBRATION-PTBR.md`. Este documento não redefine esses conceitos; descreve exclusivamente como os dados e seus metadados são representados, validados e disponibilizados aos pipelines.
 
-
-**Distribuição 2.4.0:** o instalador não concede licença nem direito de redistribuição sobre datasets de terceiros. Importação, caminhos e perfis devem ser conferidos na instalação e no contexto efetivamente selecionado.
 ---
 
 # 2. Escopo
@@ -268,7 +280,7 @@ Em assinaturas offline, diferenças podem decorrer de:
 
 A arquitetura por profiles não elimina dataset shift. Ela garante que a **estrutura e a proveniência** da base sejam conhecidas e rastreáveis.
 
-A mitigação estatística no domínio forense, quando aplicável, pertence aos protocolos definidos em [CALIBRATION-PTBR.md](CALIBRATION-PTBR.md).
+A mitigação estatística no domínio forense, quando aplicável, pertence aos protocolos definidos em `CALIBRATION-PTBR.md`.
 
 ---
 
@@ -531,7 +543,7 @@ No contexto de datasets de assinatura, devem ser evitados, conforme o protocolo:
 - questionadas forenses utilizadas para estimar parâmetros que deveriam ser independentes;
 - cópias transformadas da mesma amostra atravessando splits sem controle.
 
-A separação específica entre calibração científica e questionadas é definida em [CALIBRATION-PTBR.md](CALIBRATION-PTBR.md).
+A separação específica entre calibração científica e questionadas é definida em `CALIBRATION-PTBR.md`.
 
 ---
 
@@ -609,9 +621,9 @@ A existência de uma resolução original específica no dataset não obriga o m
 
 ### Datasets externos no domínio LORO
 
-No `SCIENTIFIC_EXTERNAL` 2.4.0, cada query externa gera folds A(N−1) excluindo sucessivamente uma referência, mantendo a população non-match no mesmo domínio estatístico da inferência. Questionadas do caso não participam dessa seleção nem da estimação do threshold.
+No `SCIENTIFIC_EXTERNAL` 2.4.1, cada query externa gera folds A(N−1) excluindo sucessivamente uma referência, mantendo a população non-match no mesmo domínio estatístico da inferência. Questionadas do caso não participam dessa seleção nem da estimação do threshold.
 
-Datasets externos podem fornecer população de impostores para protocolos científicos definidos em [CALIBRATION-PTBR.md](CALIBRATION-PTBR.md).
+Datasets externos podem fornecer população de impostores para protocolos científicos definidos em `CALIBRATION-PTBR.md`.
 
 Regras de dados:
 
@@ -622,7 +634,7 @@ Regras de dados:
 5. as assinaturas questionadas não devem ser reclassificadas como amostras externas;
 6. treinamento, calibração biométrica e inferência permanecem etapas distintas.
 
-A metodologia de **Independent External-Impostor Calibration** é descrita no documento de calibração e no manuscrito científico revisado e ressubmetido ao IEEE Access, associado ao SFAAO [10].
+A metodologia de **Independent External-Impostor Calibration** é descrita no documento de calibração e no manuscrito científico associado ao SFAAO [10].
 
 ---
 
@@ -706,13 +718,13 @@ training configuration
 platform/version
 ```
 
-Quando possível, hashes/manifests dos artefatos locais podem complementar a proveniência, conforme [TRACEABILITY-PTBR.md](TRACEABILITY-PTBR.md).
+Quando possível, hashes/manifests dos artefatos locais podem complementar a proveniência, conforme `TRACEABILITY-PTBR.md`.
 
 ---
 
-# 32. Relação com TRACEABILITY.md
+# 32. Relação com TRACEABILITY-PTBR.md
 
-[TRACEABILITY-PTBR.md](TRACEABILITY-PTBR.md) é a definição canônica para cadeia de proveniência e auditabilidade do SFAAO.
+`TRACEABILITY-PTBR.md` é a definição canônica para cadeia de proveniência e auditabilidade do SFAAO.
 
 Este documento estabelece apenas quais informações de dataset devem estar disponíveis para essa cadeia.
 
@@ -720,9 +732,9 @@ Em caso de repetição, prevalece a definição canônica do documento de rastre
 
 ---
 
-# 33. Relação com CALIBRATION.md
+# 33. Relação com CALIBRATION-PTBR.md
 
-[CALIBRATION-PTBR.md](CALIBRATION-PTBR.md) define:
+`CALIBRATION-PTBR.md` define:
 
 - calibração biométrica do limiar/ponto operacional;
 - FAR, FRR e EER;
@@ -730,13 +742,13 @@ Em caso de repetição, prevalece a definição canônica do documento de rastre
 - Independent External-Impostor Calibration;
 - seleção e persistência dos thresholds.
 
-[DATASETS-PTBR.md](DATASETS-PTBR.md) define a **origem, interpretação e governança dos dados** utilizados por esses protocolos.
+`DATASETS-PTBR.md` define a **origem, interpretação e governança dos dados** utilizados por esses protocolos.
 
 ---
 
-# 34. Relação com ARCHITECTURE.md
+# 34. Relação com ARCHITECTURE-PTBR.md
 
-[ARCHITECTURE-PTBR.md](ARCHITECTURE-PTBR.md) define:
+`ARCHITECTURE-PTBR.md` define:
 
 - separação de responsabilidades;
 - pipelines;
@@ -745,7 +757,7 @@ Em caso de repetição, prevalece a definição canônica do documento de rastre
 - persistência;
 - regras arquiteturais.
 
-[DATASETS-PTBR.md](DATASETS-PTBR.md) especializa o contrato do subsistema `ai/datasets/` sem modificar a arquitetura geral.
+`DATASETS-PTBR.md` especializa o contrato do subsistema `ai/datasets/` sem modificar a arquitetura geral.
 
 ---
 
@@ -809,13 +821,13 @@ Antes de considerar um profile pronto:
 
 [9] IAPR TC4, “Signature Datasets — MCYT-SignatureOff-75,” International Association for Pattern Recognition Technical Committee 4. Acesso em 28 ago. 2026. https://iapr-tc4.org/signature-datasets/
 
-[10] D. A. M. José, L. de Medeiros Marques, A. Bueno, and R. B. Z. da Silva, “Independent External-Impostor Calibration for Mitigating Dataset Shift in Forensic Offline Signature Verification,” manuscrito revisado e ressubmetido ao *IEEE Access*, 2026 (decisão editorial e dados bibliográficos finais pendentes).
+[10] D. A. M. José, L. de Medeiros Marques, A. Bueno, and R. B. Z. da Silva, “Independent External-Impostor Calibration for Mitigating Dataset Shift in Forensic Offline Signature Verification,” manuscrito submetido para consideração no *IEEE Access*, 2026.
 
 ---
 
 # 38. Estabilidade documental
 
-Este documento integra a especificação oficial do SFAAO 2.4.0.
+Este documento integra a especificação oficial do SFAAO 2.4.1.
 
 Alterações futuras devem preservar:
 

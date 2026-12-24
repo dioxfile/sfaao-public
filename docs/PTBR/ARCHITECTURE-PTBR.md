@@ -1,17 +1,26 @@
-# SFAAO 2.4.0 — Arquitetura Oficial da Plataforma
+# SFAAO 2.4.1 — Arquitetura Oficial da Plataforma
 
-**Documento:** `ARCHITECTURE-PTBR.md`  
-**Versão da documentação:** 2.4  
-**Revisão documental:** 29/10/2026  
-**Base documental anterior:** 30/09/2026  
-**Projeto:** SFAAO — Software Forense para Análise de Assinaturas Offline  
-**Status:** Normativo para o release SFAAO 2.4.0
+**Documento:** `docs/PTBR/ARCHITECTURE-PTBR.md`  
+**Versão da documentação:** 2.4.1  
+**Data de referência:** 23/12/2026  
+**Projeto:** SFAAO — Sistema Forense de Análise de Assinaturas Offline  
+**Status:** Normativo para o release SFAAO 2.4.1
+
+
+[Índice](../README.md) · [Instalação](INSTALLATION-PTBR.md) · [Treinamento](TRAINING-PTBR.md) · [English](../ENG/ARCHITECTURE-ENG.md)
+
+## Na versão 2.4.1
+
+A preferência de idioma usa QSettings. Os módulos da interface consultam o catálogo PT-BR/EN-US. Ao reiniciar, a aplicação carrega o idioma salvo. Datas de cadastro e de histórico são apresentadas na hora local. Os identificadores dos artefatos mantêm sua semântica original.
+
+O formulário de treino tem três entradas distintas. Um experimento novo recebe um destino livre. Um perfil SFAAO-HIPER preenche parâmetros. A retomada lê o estado de uma época concluída na pasta original. A interface Linux aceita caminhos POSIX absolutos e verifica conflitos com o catálogo e o sistema de arquivos.
+
 
 ---
 
 ## 1. Objetivo
 
-Este documento define a **arquitetura oficial de software do SFAAO 2.4.0**, seus limites, camadas, responsabilidades, dependências permitidas e regras de evolução.
+Este documento define a **arquitetura oficial de software do SFAAO 2.4.1**, seus limites, camadas, responsabilidades, dependências permitidas e regras de evolução.
 
 No contexto deste documento, *arquitetura de software* corresponde à organização fundamental do sistema, expressa por seus elementos, relações, responsabilidades e princípios de projeto. A descrição arquitetural segue a orientação conceitual da **ISO/IEC/IEEE 42010:2022**, que estabelece requisitos para a descrição de arquiteturas de software e sistemas [1].
 
@@ -28,13 +37,11 @@ O objetivo é preservar:
 
 A arquitetura descrita aqui deve ser tratada como **normativa**. Mudanças estruturais somente devem ocorrer diante de bloqueador técnico concreto, correção crítica, requisito de segurança ou necessidade arquitetural comprovada.
 
-
-**Limite de escopo:** as descrições estruturais e nomes internos devem ser confrontados com a árvore canônica de código 2.4.0 antes de serem apresentados como inventário executável exato; as regras científicas documentadas permanecem preservadas.
 ---
 
 ## 2. Escopo arquitetural
 
-O SFAAO 2.4.0 é uma plataforma computacional modular para apoio à análise forense de assinaturas manuscritas offline. A arquitetura integra:
+O SFAAO 2.4.1 é uma plataforma computacional modular para apoio à análise forense de assinaturas manuscritas offline. A arquitetura integra:
 
 1. interface gráfica;
 2. gerenciamento e orquestração de casos;
@@ -91,7 +98,7 @@ Uma decisão técnica deve poder ser vinculada, quando aplicável, a:
 
 `usuário → caso → modelo → configuração → calibração → execução → resultado → relatório → versão do SFAAO`.
 
-A especificação detalhada dessa cadeia é canonicamente definida em [TRACEABILITY-PTBR.md](TRACEABILITY-PTBR.md).
+A especificação detalhada dessa cadeia é canonicamente definida em `TRACEABILITY-PTBR.md`.
 
 ### 3.7 Qualidade de software
 
@@ -102,9 +109,9 @@ A arquitetura favorece características como manutenibilidade, confiabilidade, s
 ## 4. Arquitetura geral em camadas
 
 
-### Arquitetura consolidada do SFAAO 2.4.0
+### Arquitetura consolidada do SFAAO 2.4.1
 
-O release 2.4.0 consolida uma arquitetura em que **treinamento, calibração, inferência, persistência, relatórios, licenciamento e integridade são contratos separados**, ligados por metadados explícitos. A mudança central é que a unidade estatística usada para calibrar a decisão deve ser a mesma unidade estatística usada durante a inferência.
+O release 2.4.1 consolida uma arquitetura em que **treinamento, calibração, inferência, persistência, relatórios, licenciamento e integridade são contratos separados**, ligados por metadados explícitos. A mudança central é que a unidade estatística usada para calibrar a decisão deve ser a mesma unidade estatística usada durante a inferência.
 
 ```text
 GUI PyQt5
@@ -195,7 +202,7 @@ Camadas inferiores **não devem depender da GUI**.
 
 ## 5. Estrutura raiz do release
 
-A estrutura operacional principal confirmada para o release SFAAO 2.4.0 é:
+A estrutura operacional principal confirmada para o release SFAAO 2.4.1 é:
 
 ```text
 SFAAO/
@@ -203,6 +210,7 @@ SFAAO/
 ├── assets/
 ├── controllers/
 ├── database/
+├── i18n/
 ├── models/
 ├── reports/
 ├── scripts/
@@ -229,6 +237,7 @@ SFAAO/
 | `security/` | autenticação, autorização, licenciamento e mecanismos de proteção |
 | `storage/` | artefatos persistentes vinculados à operação e aos casos |
 | `storage_services/` | operações de armazenamento físico e abstrações associadas |
+| `i18n/` | catálogo de textos, idioma ativo e preferência persistida |
 | `ui/` | janelas, diálogos, widgets e interação com o usuário |
 | `requirements.txt` | dependências Python declaradas para o ambiente suportado |
 
@@ -314,7 +323,7 @@ A persistência pode abranger, conforme o schema do release:
 
 Arquivos grandes, imagens, pesos neurais, gráficos e documentos não devem ser armazenados indiscriminadamente como blobs no banco quando o contrato arquitetural indicar persistência no filesystem.
 
-A definição detalhada de proveniência e vínculos entre registros pertence a [TRACEABILITY-PTBR.md](TRACEABILITY-PTBR.md).
+A definição detalhada de proveniência e vínculos entre registros pertence a `TRACEABILITY-PTBR.md`.
 
 ---
 
@@ -334,7 +343,7 @@ Exemplos de artefatos:
 
 A estrutura física deve preservar isolamento entre casos e não deve permitir que nomes de arquivo fornecidos pelo usuário determinem caminhos arbitrários fora das áreas autorizadas.
 
-Regras específicas de proteção, permissões, integridade e licenciamento são definidas em [SECURITY-PTBR.md](SECURITY-PTBR.md).
+Regras específicas de proteção, permissões, integridade e licenciamento são definidas em `SECURITY-PTBR.md`.
 
 ---
 
@@ -402,7 +411,7 @@ MÉTRICAS E ARTEFATOS
 MODEL PACKAGE
 ```
 
-As definições científicas detalhadas de datasets pertencem a [DATASETS-PTBR.md](DATASETS-PTBR.md); as definições de métricas biométricas e calibração pertencem a [CALIBRATION-PTBR.md](CALIBRATION-PTBR.md).
+As definições científicas detalhadas de datasets pertencem a `DATASETS-PTBR.md`; as definições de métricas biométricas e calibração pertencem a `CALIBRATION-PTBR.md`.
 
 ---
 
@@ -469,7 +478,7 @@ Essa regra permite adicionar novas implementações com impacto mínimo nas cama
 
 Um **backbone** é o extrator de características responsável por transformar a imagem pré-processada em representação intermediária. Sua escolha influencia capacidade representacional, custo computacional, memória e tempo de treinamento/inferência.
 
-O SFAAO 2.4.0 contempla:
+O SFAAO 2.4.1 contempla:
 
 - ResNet18;
 - ResNet34;
@@ -521,7 +530,7 @@ O SFAAO contempla funções de perda como:
 - Triplet Loss;
 - ArcFace, quando usada em modo/configuração compatível.
 
-As definições matemáticas canônicas dessas losses devem permanecer em documentação científica apropriada e em [REFERENCES-PTBR.md](REFERENCES-PTBR.md), evitando duplicação desnecessária neste documento arquitetural.
+As definições matemáticas canônicas dessas losses devem permanecer em documentação científica apropriada e em `REFERENCES-PTBR.md`, evitando duplicação desnecessária neste documento arquitetural.
 
 ### 16.1 Distâncias e similaridades
 
@@ -585,7 +594,7 @@ aplica modelo + métrica + calibração válida
 
 O termo **“calibração da rede neural” não deve ser utilizado como descrição genérica da etapa de calibração do SFAAO**.
 
-A definição canônica, os protocolos `FORENSIC_CASE` e `SCIENTIFIC_EXTERNAL`, FAR, FRR, EER, ROC, threshold e a metodologia Independent External-Impostor Calibration são tratados em [CALIBRATION-PTBR.md](CALIBRATION-PTBR.md).
+A definição canônica, os protocolos `FORENSIC_CASE` e `SCIENTIFIC_EXTERNAL`, FAR, FRR, EER, ROC, threshold e a metodologia Independent External-Impostor Calibration são tratados em `CALIBRATION-PTBR.md`.
 
 ### 18.1 Regra caso–modelo–calibração
 
@@ -634,7 +643,7 @@ Modelos de homologação não fazem parte do pacote público/limpo do release.
 ## 21. Relatórios (`reports/`)
 
 
-### Proveniência dos laudos no release 2.4.0
+### Proveniência dos laudos no release 2.4.1
 
 A geração de DOCX/PDF incorpora metadados científicos persistidos e um fingerprint canônico de proveniência **schema v3**. O material canônico inclui, quando aplicável, domínio decisório, folds, thresholds, `alignment_status` e `stability_status`. O relatório materializa resultados persistidos e não recalcula silenciosamente scores ou decisões.
 
@@ -671,7 +680,7 @@ Princípios:
 - integridade verificável do pacote distribuído;
 - logs e auditoria compatíveis com as políticas do sistema.
 
-A especificação canônica encontra-se em [SECURITY-PTBR.md](SECURITY-PTBR.md).
+A especificação canônica encontra-se em `SECURITY-PTBR.md`.
 
 ---
 
@@ -717,7 +726,7 @@ Essas restrições fazem parte da fronteira arquitetural e de segurança do prod
 
 ## 25. Estabilidade arquitetural
 
-A estrutura base do SFAAO 2.4.0 é considerada congelada para o fechamento documental do release.
+A estrutura base do SFAAO 2.4.1 é considerada congelada para o fechamento documental do release.
 
 Novos recursos devem **estender os contratos existentes**, em vez de reorganizar arbitrariamente diretórios, dependências ou responsabilidades.
 
@@ -735,14 +744,14 @@ Uma mudança estrutural somente é justificável quando houver pelo menos um dos
 
 Este documento define a arquitetura. Conceitos especializados possuem documentos canônicos próprios:
 
-- [CALIBRATION-PTBR.md](CALIBRATION-PTBR.md) — calibração biométrica, thresholds, FAR, FRR, EER, ROC e protocolos;
-- [DATASETS-PTBR.md](DATASETS-PTBR.md) — datasets, profiles, adapters, organização e restrições de dados;
-- [TRACEABILITY-PTBR.md](TRACEABILITY-PTBR.md) — proveniência, cadeia de rastreabilidade e vínculos entre artefatos;
-- [SECURITY-PTBR.md](SECURITY-PTBR.md) — autenticação, autorização, integridade, proteção e distribuição segura;
-- [INSTALLATION-PTBR.md](INSTALLATION-PTBR.md) — ambiente e instalação;
-- [TUTORIAL-PTBR.md](TUTORIAL-PTBR.md) — operação guiada da plataforma;
-- [GLOSSARY-PTBR.md](GLOSSARY-PTBR.md) — terminologia canônica;
-- [REFERENCES-PTBR.md](REFERENCES-PTBR.md) — bibliografia científica e normativa consolidada.
+- `CALIBRATION-PTBR.md` — calibração biométrica, thresholds, FAR, FRR, EER, ROC e protocolos;
+- `DATASETS-PTBR.md` — datasets, profiles, adapters, organização e restrições de dados;
+- `TRACEABILITY-PTBR.md` — proveniência, cadeia de rastreabilidade e vínculos entre artefatos;
+- `SECURITY-PTBR.md` — autenticação, autorização, integridade, proteção e distribuição segura;
+- `INSTALLATION-PTBR.md` — ambiente e instalação;
+- `TUTORIAL-PTBR.md` — operação guiada da plataforma;
+- `GLOSSARY-PTBR.md` — terminologia canônica;
+- `REFERENCES-PTBR.md` — bibliografia científica e normativa consolidada.
 
 Quando um conceito estiver definido canonicamente em outro documento, este arquivo deve apenas registrar sua função arquitetural e referenciar a fonte adequada.
 
@@ -774,11 +783,10 @@ Quando um conceito estiver definido canonicamente em outro documento, este arqui
 
 ## 28. Declaração normativa final
 
-Este documento substitui descrições arquiteturais anteriores que conflitem com a estrutura e os contratos do release SFAAO 2.4.0 aqui definidos.
+Este documento substitui descrições arquiteturais anteriores que conflitem com a estrutura e os contratos do release SFAAO 2.4.1 aqui definidos.
 
 Em caso de divergência entre documentação histórica e o release congelado, prevalecem:
 
 1. a estrutura operacional validada do release;
 2. os contratos normativos definidos neste documento;
 3. os documentos canônicos especializados referenciados na Seção 26.
-

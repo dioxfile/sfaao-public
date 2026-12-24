@@ -1,131 +1,192 @@
-# SFAAO 2.4.0 — Homologated Installation and Distribution
+# Installing and updating SFAAO 2.4.1
 
-**Documentation version:** 2.4  
-**Language:** EN  
-**Project:** SFAAO — Software Forense para Análise de Assinaturas Offline (Forensic Software for Offline Signature Analysis)  
-**Status:** Release 2.4.0 delivery documentation  
-**Documentation revision:** 2026-10-29  
-**Previous document baseline:** 2026-09-30
+**EN-US** · [Português](../PTBR/INSTALLATION-PTBR.md) · [Index](../README.md)
+
+## 1. Choose an installer
+
+Choose **one** installer for your operating system. All three support CPU and CUDA. Hardware testing on Windows used an NVIDIA GeForce RTX 5070. Linux tests for this release used the CPU. Linux validation on an NVIDIA GPU is still pending.
+
+| Package | Bytes | SHA-256 |
+|---|---:|---|
+| `01_DEB/sfaao_2.4.1-3_amd64.deb` | 3371114832 | `53a8df81addb0474b946e2644d1c47695424244361d9c868039877f7e96a6124` |
+| `02_RPM/sfaao-2.4.1-3.x86_64.rpm` | 3371120784 | `64e77f107f6bac982836bde3e8b354de9cb24c7d00a51590d22c6dbe283a1325` |
+| `03_WINDOWS/SFAAO_Setup_2.4.1_Windows_CPU_CUDA.exe` | 1848693570 | `3dcca0fa42c88deede9b7871816f0c50342f2959b6b8ac447567a67f31ef0906` |
+
+SHA-256 · `06_CHECKSUMS/SHA256SUMS.txt`
+
+`9f090c7b60bf26d9843d094fdcaaa826021513191d9143ffe11badd951287e85`
+
+Run the commands below from `SFAAO_DISTRIBUTION_2.4.1_FINAL`. The Linux packages include a local OCI image. Allow space for the package, the installed TAR, the image loaded into the user account and the working data. The TAR alone is 6,666,658,304 bytes. Check both `/` and `/home` with `df -h / "$HOME"`.
+
+## 2. Check the files
+
+Compare the installer SHA-256 digest with a reference obtained through a trusted channel. If it differs, stop and request an intact copy. A hash identifies file contents. Authenticity depends on how you obtained the reference.
+
+**Linux** · To check the entire distribution, run both commands and check all three results.
+
+```bash
+sha256sum 06_CHECKSUMS/SHA256SUMS.txt
+sha256sum -c 06_CHECKSUMS/SHA256SUMS.txt
+```
+
+**Windows** · In PowerShell, compare the Hash field with the EXE reference value.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\03_WINDOWS\SFAAO_Setup_2.4.1_Windows_CPU_CUDA.exe'
+```
+
+## 3. Preserve your data during an update
+
+Complete or cancel training and close the application. Check the latest saved checkpoint. Make a consistent backup of operational storage, including the database and SQLite companion files, cases, models, calibrations, reports, metadata and license. Include external project data. Check that the backup can be restored. Apply the same access controls as for the originals.
+
+Install over the previous version when compatible. Linux upgrade tests covered 2.4.1-2 to 2.4.1-3. Avoid cleanup scripts from earlier releases. After upgrading, confirm the language, license, user account, available datasets and active model before working on cases.
+
+## 4. Windows 11
+
+1. Run the verified EXE. Follow the installer and use the installed shortcut.
+2. If activation is required, use the Windows license request and installation utilities on the target computer. Send only the generated request to the authorized issuer. Install the license returned for that computer.
+3. Create the initial administrator on a system without users. Otherwise, sign in to your existing account.
+4. To use CUDA, check that the GPU is available to the runtime and verify the device recorded for the training run.
+
+The Windows utilities are `sfaao-license-request.cmd` and `sfaao-license-install.cmd`. Check persistent data under `C:\ProgramData\SFAAO`.
+
+## 5. Linux Mint, Debian and Rocky Linux
+
+Use a graphical session with X11 available and a container runtime configured for your account. The tested workflow used rootless Podman. The launcher also supports Docker. Before using Podman, run `podman info` under the account that will launch the application.
+
+Choose the command for your distribution.
+
+**DEB package · amd64**
+
+```bash
+sudo apt install ./01_DEB/sfaao_2.4.1-3_amd64.deb
+```
+
+**RPM package · x86_64**
+
+```bash
+sudo dnf install ./02_RPM/sfaao-2.4.1-3.x86_64.rpm
+```
+
+Run client commands **without sudo**. The optional full verification reads the entire TAR. Preparation loads the local image in advance and can take several minutes on first use.
+
+```bash
+sfaao --verify
+sfaao --prepare
+```
+
+Expect `SFAAO_PACKAGE_VERIFY_OK` and `SFAAO_IMAGE_PREPARED_OK`. With the same storage and image ID, subsequent launches reuse the image. Importing the local TAR and downloading pretrained backbone weights are separate operations.
+
+## 6. Activate and launch on Linux
+
+If a valid license is already installed for this environment, run `sfaao`. If you need a license, generate the request on the target machine.
+
+```bash
+sfaao-license-request "$HOME/SFAAO_LICENSE_REQUEST.json"
+```
+
+Send only this JSON file to the authorized issuer. Once you receive your license, replace the example filename with the actual filename. The licensing tools can also prepare the local image.
+
+```bash
+sfaao-license-install "$HOME/Downloads/license.sfaao"
+sfaao
+```
+
+Linux may reject a Windows license on the same computer. Generate the request on the operating system that will run the application. Signing in is a separate step.
+
+## 7. Locate your data on Linux
+
+The default root is `~/.local/share/SFAAO/runtime/`. If set, `XDG_DATA_HOME` replaces `~/.local/share`. Changing it can also switch the Podman storage location. Check `readlink -f "$HOME/SFAAO_Data"` before copying files. An existing shortcut may point to another installation.
+
+| Folder under the runtime root | Container | Purpose |
+|---|---|---|
+| `storage` | `/opt/sfaao/storage` | Database, license and cases |
+| `security_state` | `/opt/sfaao/security/state` | Security state |
+| `data/datasets` | `/data/datasets` | Datasets |
+| `data/images` | `/data/images` | Input images |
+| `data/models` | `/data/models` | Model packages to import |
+| `models/custom` | `/opt/sfaao/models/custom` | Training runs and imported models |
+| `models/default` | `/opt/sfaao/models/default` | Default models |
+| `home` | `/home/sfaao` | Settings and cache |
+
+Example from the UTSig training run on Rocky Linux under the account `dioxfile`:
+
+```text
+/home/dioxfile/.local/share/SFAAO/runtime/models/custom/SFAAO_UTSig_resnet34_triplet/
+```
+
+The monitor shows the internal path `/opt/sfaao/models/custom/SFAAO_UTSig_resnet34_triplet`. Keep the entire folder to preserve resume capability. The directory name can differ from the name displayed in the Model Manager.
+
+## 8. Troubleshoot startup
+
+| Symptom | What to check |
+|---|---|
+| The image loads on every launch | Check the account, runtime and output of `podman info --format '{{.Store.GraphRoot}}'`. Run `sfaao --prepare` under the same account. |
+| The interface does not open | Run `sfaao` in the graphical session terminal and check `DISPLAY`. Keep X11 authentication and SELinux protections in place. |
+| A dataset folder exists but the dataset is missing | In **AI → Manage Datasets**, check the name, profile, internal path and availability. Validate the dataset in the interface. |
+| A download takes time to start | The first training run with pretrained weights may need internet access. Check the cache and connectivity to both PyTorch domains from inside the container. Revision 3 prefers IPv4 inside the Linux application. |
+| GPU unavailable | Check the driver and NVIDIA runtime integration. To isolate a CPU test, run `SFAAO_GPU_MODE=cpu sfaao` and select CPU for training. |
+
+Check the device actually recorded for the run. See [training and resuming](TRAINING-ENG.md), [licensing](LICENSING-ENG.md) and [security](SECURITY-ENG.md).
+
+## 9. Removal and recovery
+
+Close SFAAO and verify the backup. Use your system package manager or Windows uninstaller to remove the program. Treat persistent data, external files and local images as separate items. In testing, removing the DEB preserved account data. Inspect each installation before cleanup. After restoration, verify database links to files, the license and the active model.
+
+## 10. Verification on the target machine
+
+Use the relevant checklist as a local test record. Check items only after verifying the target machine.
+
+### Windows checklist
+
+
+- [ ] final Windows package built;
+- [ ] no proprietary `.py` source files distributed;
+- [ ] runtime/dependencies encapsulated;
+- [ ] startup independent of development environment;
+- [ ] license validated;
+- [ ] fingerprint validated;
+- [ ] secure time/TimeGuard validated;
+- [ ] integrity check validated;
+- [ ] SQLite validated;
+- [ ] ADMIN/EXAMINER validated;
+- [ ] final ACLs validated;
+- [ ] third-party datasets absent;
+- [ ] homologation models absent;
+- [ ] DOCX/PDF validated;
+- [ ] training validated;
+- [ ] `SCIENTIFIC_EXTERNAL` validated;
+- [ ] `FORENSIC_CASE` validated when allowed;
+- [ ] comparison validated;
+- [ ] clean shutdown validated;
+- [ ] update/uninstall validated;
+- [ ] final hash recorded.
 
 ---
 
-## 1. Purpose and scope
+### Linux checklist
 
-This document covers the **completed, homologated installers** for **Windows 11, Linux Mint, and Red Hat**. SFAAO is distributed as a protected application; customers do not assemble a Python development source tree. The installers are collected under `SFAAO_DISTRIBUTION_2.4.0/` and have been checked using SHA-256. Reported product homologation is not independent certification or proof of performance in every forensic context.
 
-## 2. Distribution artifacts and integrity
+- [ ] final Linux package built;
+- [ ] no proprietary `.py` source files distributed;
+- [ ] runtime/dependencies encapsulated;
+- [ ] startup independent of development environment;
+- [ ] license validated;
+- [ ] fingerprint validated;
+- [ ] secure time/TimeGuard validated;
+- [ ] integrity check validated;
+- [ ] SQLite validated;
+- [ ] ADMIN/EXAMINER validated;
+- [ ] final POSIX permissions validated;
+- [ ] third-party datasets absent;
+- [ ] homologation models absent;
+- [ ] DOCX/PDF validated;
+- [ ] training validated;
+- [ ] `SCIENTIFIC_EXTERNAL` validated;
+- [ ] `FORENSIC_CASE` validated when allowed;
+- [ ] comparison validated;
+- [ ] clean shutdown validated;
+- [ ] update/removal validated;
+- [ ] final hash recorded.
 
-| Platform | File under `SFAAO_DISTRIBUTION_2.4.0/` | SHA-256 |
-|---|---|---|
-| Windows 11 | `03_WINDOWS_EXE/SFAAO_Setup_2.4.0_CPU_FINAL_PRO_LAUNCHER_RC1.exe` | `5de43c5dba6559e55442e4c25c6ba13303c95561aef09d2630059b160f78c66d` |
-| Linux Mint / Debian / Ubuntu (amd64) | `01_DEB/sfaao_2.4.0_amd64.deb` | `5e7c730ed0cdd59426d896f31dc8a277ef897fba104aa38511cec0e3abc522a5` |
-| Red Hat and compatible RPM distributions (x86_64) | `02_RPM/sfaao-2.4.0-1.x86_64.rpm` | `d5ead5e0fe03e2fb10fef602afc93200ff568398cda20745dc237ebfb8de4d4e` |
-
-All three hashes are recorded in the official **`06_CHECKSUMS/SHA256SUMS`** manifest and were verified using `sha256sum -c`. The `RC1` suffix is part of the **actual homologated Windows installer filename** and must not be removed without updating the release records. To verify all packages from the distribution root:
-
-```bash
-sha256sum -c 06_CHECKSUMS/SHA256SUMS
-```
-
-A matching hash confirms byte-for-byte identity with a trusted manifest; it does **not** replace provenance/authenticity verification, code-signing policy, or malware controls.
-
-## 3. Release security contents
-
-Customers receive the launcher, protected application resources, public license-verification components, and the necessary operational structure. Do **not** distribute the manufacturer's private key, administrative license issuer (`license_generator.py`), credentials, real forensic cases, development databases, real signatures, third-party datasets, or internal validation models. `SecurityBootstrap` performs internal security checks **in the background, with no dedicated screen or bootstrap window**. Critical failures block protected operation.
-
-Anti-reverse-engineering protection increases technical effort; it does not make reverse engineering impossible. The operational license is distinct from the legal software license and third-party dataset rights.
-
-## 4. Windows 11 — installation and operation
-
-1. Verify the distributed `.exe` using a trusted SHA-256 tool.
-2. Run `SFAAO_Setup_2.4.0_CPU_FINAL_PRO_LAUNCHER_RC1.exe` in accordance with institutional policies.
-3. Launch SFAAO using the installed shortcut/launcher, not internal development scripts.
-4. Request and install a valid license when prompted using the provided customer utilities.
-5. On first use of an operational installation with no accounts, create the initial administrator. **There are no default administrator credentials.**
-
-Operational storage must remain separate from the protected application base. During updates/uninstallation, preserve forensic data under institutional policy. **DOCX and PDF reporting have been homologated on Windows 11**, as confirmed by the release team.
-
-## 5. Linux Mint / Red Hat — prerequisites
-
-The `.deb` and `.rpm` packages include SFAAO's **protected OCI image**, but still require an operational **Podman or Docker** installation. The current graphical launcher requires an available **X11** session; it forwards `DISPLAY` and the X11 socket according to host policy. A bundled container image does not remove the need for a supported host system, container runtime, or appropriate SELinux/permission configuration where relevant.
-
-The Linux `/usr/bin/sfaao` launcher uses the image `localhost/sfaao-linux:2.4.0-cpu`. The Podman release image inspected during homologation had OCI ID `06fe901499d23db24b4c9027e7feac30531139fd2828db1d013a27cbbe8fc479`. The TAR image embedded in both DEB and RPM has **SHA-256 `e2d04f319fb57ff712af26deb5efe666bb2763d26495f287e53bd9c029dba362`**. **The OCI image ID and TAR-file hash are different identifiers.**
-
-Example installation commands, subject to local administrator and institutional policies:
-
-```bash
-# Debian / Ubuntu / Linux Mint — from the distribution root
-sudo apt install ./01_DEB/sfaao_2.4.0_amd64.deb
-
-# Red Hat — from the distribution root
-sudo dnf install ./02_RPM/sfaao-2.4.0-1.x86_64.rpm
-```
-
-Before running `sfaao`, ensure Podman or Docker is installed/configured for the user. A bundled installation helper may assist with host configuration; inspect it before running. X11 access, DNS, and SELinux labeling are host-specific.
-
-## 6. Linux data directories, licensing, and shortcuts
-
-On Linux Mint, the primary installation's operational data normally live under `~/.local/share/SFAAO/runtime/`:
-
-```text
-runtime/storage              cases, database, operational license
-runtime/models/default       authorized default models
-runtime/models/custom        authorized custom models
-runtime/security_state       operational integrity manifest/security state
-runtime/home                 persistent container-user home
-runtime/data/datasets        user-imported datasets
-runtime/data/images          user-imported images
-runtime/data/models          user-imported models
-```
-
-The **`/usr/bin/sfaao`** launcher creates `~/SFAAO_Data`, pointing to `~/.local/share/SFAAO/runtime/data`, with `datasets`, `images`, and `models`. Direct execution of `/opt/sfaao/run-sfaao.sh` **does not create that shortcut**; this matters during isolated tests. The `SFAAO_ROOT` variable can select a separate test storage location; do not redirect production data shortcuts or copy real evidence into tests without authorization.
-
-Linux customer commands included in the package: `sfaao`, `sfaao-license-request`, and `sfaao-license-install`. The operational license is outside the container image and is checked by the runtime. A valid license does not replace account authentication.
-
-## 7. Startup and security
-
-Conceptual flow:
-
-```text
-launcher → package integrity checks → container runtime (Linux)
-         → internal/background SecurityBootstrap (no screen)
-         → license, machine identity, protected time, integrity checks
-         → first administrator (if no account exists) or login
-```
-
-The exact internal sequence depends on runtime implementation. Do not describe the bootstrap as a graphical interface or a user-click step. A critical check failure may prevent startup.
-
-## 8. Training, comparison, and reports
-
-The product supports training, scientific and forensic calibration, individual LORO/A4 comparison, pairwise-score inspection, batch comparison, and context refresh. Availability depends on authorization, license, appropriate data, selected model, and calibration. Calibration and inference must remain aligned in the A(N−1) domain, as explained in [CALIBRATION-ENG.md](CALIBRATION-ENG.md).
-
-Both report formats, **DOCX and PDF**, have been homologated on **Windows 11, Linux Mint, and Red Hat**, as confirmed by the release owner. A PDF screenshot must not be described as a DOCX screenshot, or vice versa. Issuing a report does not replace review by the responsible handwriting examiner.
-
-## 9. Data protection, backup, and updates
-
-Operational storage must remain separate from protected program files. The installer does not grant redistribution rights over GPDS, CEDAR, BHSig260, MCYT, UTSig, or other third-party datasets. Models must be legitimately obtained, trained, or imported, with provenance recorded.
-
-Before updates, migration, or uninstallation, make **consistent backups** of SQLite databases (considering WAL/SHM files or the Online Backup API), cases, models, calibrations, reports, and relevant metadata. Changing machines may require license re-issuance or rebinding. Do not manually mix protected resources from different versions. **Uninstalling the program does not authorize automatic destruction of forensic evidence or customer data.**
-
-## 10. Homologation record and documentary limitations
-
-| Item | Documented status |
-|---|---|
-| Windows 11 installer | Homologated according to tests reported by the release team |
-| Linux Mint / DEB installer | Homologated according to tests reported by the release team |
-| Red Hat / RPM installer | Homologated according to tests reported by the release team |
-| DOCX / PDF reporting | Homologated on all three platforms |
-| DEB/RPM package structure, TAR image, and SHA-256 | Verified at distribution close-out |
-| Three-installer `SHA256SUMS` manifest | Verified with `OK` for all three artifacts |
-
-This table does not replace an institutional **homologation evidence dossier**. Exact Red Hat version, dates, and individual test records should be archived when required. Do not infer, from overall homologation alone, that a particular scientific experiment, migration, ACL policy, or individual test was executed unless separately documented.
-
-## 11. Related documentation
-
-- [TUTORIAL-ENG.md](TUTORIAL-ENG.md): operations, contexts, and four comparison-window actions.
-- [LICENSING-ENG.md](LICENSING-ENG.md): license requests, installation, profiles, limits.
-- [SECURITY-ENG.md](SECURITY-ENG.md): internal security checks and policies.
-- [DATASETS-ENG.md](DATASETS-ENG.md): profiles and data governance.
-- [TRACEABILITY-ENG.md](TRACEABILITY-ENG.md): provenance and auditability.
-
-**Delivery rule:** the end user receives a homologated installer, not a Python project to compile; the manufacturer's administrative tools and secrets remain outside the customer distribution.
+---

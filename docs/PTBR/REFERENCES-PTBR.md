@@ -1,17 +1,28 @@
-# SFAAO 2.4.0 — Referências Científicas, Normativas e Técnicas
+# SFAAO 2.4.1 — Referências Científicas, Normativas e Técnicas
 
-**Versão documental:** 2.4  
+**Versão documental:** 2.4.1  
 **Idioma:** PT-BR  
-**Projeto:** SFAAO — Software Forense para Análise de Assinaturas Offline  
+**Projeto:** SFAAO — Sistema Forense de Análise de Assinaturas Offline  
 **Status:** Oficial  
-**Revisão documental:** 29/10/2026  
-**Base documental anterior:** 30/09/2026
+**Data de referência:** 23/12/2026
+
+
+[Índice](../README.md) · [Instalação](INSTALLATION-PTBR.md) · [Treinamento](TRAINING-PTBR.md) · [English](../ENG/REFERENCES-ENG.md)
+
+## Na versão 2.4.1
+
+Os itens abaixo complementam as orientações da seção 56.1 do manual sobre suspensão e energia. As datas de acesso das referências anteriores foram mantidas.
+
+- [Microsoft Learn · Powercfg](https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options)
+- [Microsoft Learn · Modern Standby](https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/modern-standby)
+- [GNOME Help · Automatic suspend](https://help.gnome.org/gnome-help/power-autosuspend.html)
+
 
 ---
 
 # 1. Finalidade
 
-Este documento centraliza as referências científicas, normativas e técnicas utilizadas pela documentação oficial do SFAAO 2.4.0.
+Este documento centraliza as referências científicas, normativas e técnicas utilizadas pela documentação oficial do SFAAO 2.4.1.
 
 Ele **não substitui as citações no ponto de definição**. Cada documento técnico deve manter a referência junto ao conceito que fundamenta; este arquivo existe para padronizar metadados, DOI/URLs, status e escopo de uso.
 
@@ -64,7 +75,7 @@ Ele **não substitui as citações no ponto de definição**. Cada documento té
 | **R41** | SQLite. “Online Backup API.” Official SQLite Documentation. | Backup consistente de bancos SQLite em operação. | [official/DOI](https://www.sqlite.org/backup.html) |
 | **R42** | Python Software Foundation. `sqlite3` — DB-API 2.0 interface for SQLite databases. Python 3.10 Documentation. | Interface SQLite utilizada pela aplicação; suporte operacional a backup/conexões. | [official/DOI](https://docs.python.org/3.10/library/sqlite3.html) |
 | **R43** | PyTorch Documentation. Optimizers and learning-rate schedulers (`Adam`, `AdamW`, `StepLR`, `CosineAnnealingLR`, `ReduceLROnPlateau`). | Semântica das implementações de optimizer/scheduler utilizadas pelo SFAAO. | [official/DOI](https://docs.pytorch.org/docs/stable/optim.html) |
-| **R44** | José, D. A. M.; Marques, L. de M.; Bueno, A.; Silva, R. B. Z. da. “Independent External-Impostor Calibration for Mitigating Dataset Shift in Forensic Offline Signature Verification.” Manuscrito revisado e ressubmetido ao IEEE Access após avaliação por pares, 2026 (decisão editorial e metadados finais pendentes). | Metodologia científica SFAAO; Independent External-Impostor Calibration. | Registro interno do projeto |
+| **R44** | José, D. A. M.; Marques, L. de M.; Bueno, A.; Silva, R. B. Z. da. “Independent External-Impostor Calibration for Mitigating Dataset Shift in Forensic Offline Signature Verification.” Manuscript submitted for consideration in IEEE Access, 2026. | Metodologia científica SFAAO; Independent External-Impostor Calibration. | Registro interno do projeto |
 
 ---
 
@@ -83,20 +94,20 @@ A edição de 2012 permanece publicada e, na data de referência, encontra-se em
 
 ## 3.3 NIST SP 800-63B-4
 
-A versão final publicada em **julho de 2025** substitui a edição anterior do NIST SP 800-63B. Ela é a referência contemporânea adotada para recomendações de autenticação. Isso não significa que todos os requisitos nela contidos já estejam implementados pela GUI atual do SFAAO; [SECURITY-PTBR.md](SECURITY-PTBR.md) distingue comportamento validado de hardening futuro.
+A versão final publicada em **julho de 2025** substitui a edição anterior do NIST SP 800-63B. Ela é a referência contemporânea adotada para recomendações de autenticação. Isso não significa que todos os requisitos nela contidos já estejam implementados pela GUI atual do SFAAO; `SECURITY-PTBR.md` distingue comportamento validado de hardening futuro.
 
 ## 3.4 NIST SSDF
 
 A referência normativa consolidada utilizada nesta documentação é **NIST SP 800-218, SSDF Version 1.1 (2022)**. Versões/drafts posteriores só devem substituir esta referência após publicação final e revisão do SFAAO.
 
-## 3.5 Artigo SFAAO revisado e ressubmetido
+## 3.5 Manuscrito SFAAO
 
 
-### Referência metodológica do release 2.4.0
+### Referência metodológica do release 2.4.1
 
-A metodologia de calibração externa independente está associada ao artigo **“Independent External-Impostor Calibration for Mitigating Dataset Shift in Forensic Offline Signature Verification”**, submetido ao *IEEE Access* em 15/07/2026 (manuscript ID `Access-2026-35145`) e cuja versão revisada foi **ressubmetida após atendimento às solicitações dos revisores**. A decisão editorial sobre a aceitação permanece pendente.
+A metodologia de calibração externa independente está associada ao manuscrito **“Independent External-Impostor Calibration for Mitigating Dataset Shift in Forensic Offline Signature Verification”**, submetido ao *IEEE Access* em 15/07/2026 (manuscript ID `Access-2026-35145`). Enquanto não houver decisão editorial final, deve ser identificado como manuscrito submetido, não como artigo publicado.
 
-A referência `[R44]` corresponde a um **manuscrito revisado e ressubmetido**, ainda sem decisão editorial ou metadados bibliográficos finais confirmados nesta documentação. Não atribuir DOI, volume, fascículo ou páginas sem comprovação editorial; registrar esses dados quando disponíveis.
+A referência `[R44]` é um **manuscrito submetido**, não uma publicação aceita. Na data de referência deste documento, não deve receber DOI, volume, issue, páginas ou status de artigo publicado sem evidência documental posterior.
 
 ---
 
@@ -120,7 +131,7 @@ Uma referência bibliográfica **não concede direito de redistribuição**. O f
 # 5. Política de citação nos documentos SFAAO
 
 - A referência deve aparecer no **ponto em que o conceito é definido**, não apenas nesta bibliografia central.
-- [REFERENCES-PTBR.md](REFERENCES-PTBR.md) centraliza metadados e reduz divergências de escrita.
+- `REFERENCES-PTBR.md` centraliza metadados e reduz divergências de escrita.
 - Normas devem ser identificadas por número, edição/ano e título.
 - DOI deve ser preferido quando existir.
 - Página oficial deve ser preferida para normas, datasets e documentação técnica.
@@ -134,15 +145,15 @@ Uma referência bibliográfica **não concede direito de redistribuição**. O f
 
 | Documento | Referências principais |
 |---|---|
-| [ARCHITECTURE-PTBR.md](ARCHITECTURE-PTBR.md) | R01–R17, R43 |
-| [CALIBRATION-PTBR.md](CALIBRATION-PTBR.md) | R18–R21, R44 |
-| [DATASETS-PTBR.md](DATASETS-PTBR.md) | R22–R27 |
-| [TRACEABILITY-PTBR.md](TRACEABILITY-PTBR.md) | R28–R30 |
-| [SECURITY-PTBR.md](SECURITY-PTBR.md) | R29–R40 |
-| [LICENSING-PTBR.md](LICENSING-PTBR.md) | R35–R40 |
-| [INSTALLATION-PTBR.md](INSTALLATION-PTBR.md) | R39, R41–R43 |
-| [TUTORIAL-PTBR.md](TUTORIAL-PTBR.md) | referencia os documentos canônicos; não redefine teoria |
-| [GLOSSARY-PTBR.md](GLOSSARY-PTBR.md) | referencia os documentos canônicos; não substitui as fontes |
+| `ARCHITECTURE-PTBR.md` | R01–R17, R43 |
+| `CALIBRATION-PTBR.md` | R18–R21, R44 |
+| `DATASETS-PTBR.md` | R22–R27 |
+| `TRACEABILITY-PTBR.md` | R28–R30 |
+| `SECURITY-PTBR.md` | R29–R40 |
+| `LICENSING-PTBR.md` | R35–R40 |
+| `INSTALLATION-PTBR.md` | R39, R41–R43 |
+| `TUTORIAL-PTBR.md` | referencia os documentos canônicos; não redefine teoria |
+| `GLOSSARY-PTBR.md` | referencia os documentos canônicos; não substitui as fontes |
 
 
 ---

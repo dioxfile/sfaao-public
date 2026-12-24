@@ -2,7 +2,9 @@
   <img src="media/images/logo/SFAAO.png" alt="SFAAO" width="200">
 </p>
 
-<h1 align="center">SFAAO 2.4.0</h1>
+<h1 align="center">SFAAO 2.4.1</h1>
+
+[Manual em português](docs/MANUAL/PTBR/SFAAO_MANUAL_2.4.1_FINAL_PTBR.pdf) · [English manual](docs/MANUAL/ENG/SFAAO_MANUAL_2.4.1_FINAL_ENG.pdf) · [Documentação / Documentation](docs/README.md)
 
 ---
 
@@ -10,7 +12,7 @@
 # Português — Brasil
 ## Apresentação
 
-O **SFAAO 2.4.0** é uma plataforma computacional especializada no apoio à análise forense e científica de assinaturas manuscritas digitalizadas.
+O **SFAAO 2.4.1** é uma plataforma computacional especializada no apoio à análise forense e científica de assinaturas manuscritas digitalizadas.
 
 Integra técnicas de **Inteligência Artificial, Deep Learning, calibração estatística, comparação quantitativa e rastreabilidade**, oferecendo ferramentas para o exame técnico de assinaturas e a produção de documentação pericial.
 
@@ -23,7 +25,7 @@ O sistema foi desenvolvido para apoiar o trabalho de peritos grafoscopistas, pes
 
 ### O que é o SFAAO?
 
-O **SFAAO — Software Forense para Análise de Assinaturas Offline** é uma plataforma computacional voltada ao apoio técnico e científico na análise comparativa de assinaturas manuscritas digitalizadas.
+O **SFAAO — Sistema Forense de Análise de Assinaturas Offline** é uma plataforma computacional voltada ao apoio técnico e científico na análise comparativa de assinaturas manuscritas digitalizadas.
 
 O sistema foi concebido para auxiliar contextos de **perícia documental, pesquisa científica, validação biométrica e análise de similaridade de assinaturas**, combinando técnicas modernas de Inteligência Artificial com procedimentos de calibração estatística e rastreabilidade dos resultados.
 
@@ -149,30 +151,24 @@ Informações adicionais relacionadas à propriedade intelectual serão divulgad
 ---
 <!-- SFAAO_240_LEGACY_PT_END -->
 
-## Novidades da versão 2.4.0
+## Novidades da versão 2.4.1
 
-Esta versão reúne aperfeiçoamentos nos mecanismos de calibração, comparação de assinaturas, organização dos resultados e geração de laudos.
+- Escolha português ou inglês no primeiro acesso, no login ou na janela principal. Reinicie o aplicativo para aplicar a mudança.
+- Exporte e importe configurações de treinamento com **SFAAO-HIPER**. O arquivo JSON contém os parâmetros. As imagens e os pesos permanecem na máquina de origem.
+- Para continuar um treino interrompido, selecione a pasta do experimento em **Retomar Treinamento**. O programa continua na época seguinte à do último checkpoint válido.
+- Consulte datas e históricos no horário local e confira as taxas de erro no ponto de EER nos gráficos RC e RO.
 
-Entre os principais recursos estão:
-
-- Interface para os **20 critérios grafoscópicos**.
-- Comparação individual consolidada **LORO/A4**.
-- Inspeção quantitativa de scores *pairwise*.
-- Comparação de assinaturas em lote.
-- Atualização do contexto de comparação.
-- Calibração e apresentação de resultados técnicos.
-- Geração de laudos e relatórios em **PDF e DOCX**.
-- Mecanismos de rastreabilidade e verificação de integridade.
-- Distribuições homologadas para Linux e Windows.
-
-[Consulte as notas da versão 2.4.0](docs/RELEASE_2.4.0_PTBR_EN.md).
+[Instalação](docs/PTBR/INSTALLATION-PTBR.md) · [Treinamento e retomada](docs/PTBR/TRAINING-PTBR.md) · [Notas da versão](docs/RELEASE/RELEASE-PTBR.md) · [Histórico da versão 2.4.0](docs/RELEASE_2.4.0_PTBR_EN.md)
 
 ## Interface principal
 
+![Janela principal do SFAAO 2.4.1 em português](docs/MANUAL/PTBR/figures/02_main_admin.png)
+
+[Veja as 30 figuras de cada edição do manual](docs/MANUAL/README.md). As telas usam dados de demonstração.
 
 ## Vinte critérios grafoscópicos
 
-A versão 2.4.0 apresenta uma interface dedicada aos **20 critérios grafoscópicos**, integrando a avaliação especializada ao fluxo de trabalho computacional.
+O SFAAO mantém uma interface dedicada aos **20 critérios grafoscópicos**, integrando a avaliação especializada ao fluxo de trabalho computacional.
 
 Essa funcionalidade reforça a participação do especialista na análise e na documentação dos elementos grafoscópicos.
 
@@ -221,7 +217,7 @@ A rastreabilidade dos procedimentos e das configurações utilizadas é parte im
 
 <!-- SFAAO_240_GALLERY_PT_START -->
 
-### SFAAO 2.4.0 em funcionamento
+### Galeria histórica da versão 2.4.0
 
 As capturas abaixo apresentam o fluxo operacional do **SFAAO 2.4.0**, desde a configuração inicial do ambiente até a análise e geração da documentação pericial.
 
@@ -507,11 +503,7 @@ As ferramentas administrativas de emissão de licenças, chaves privadas e demai
 
 ## Plataformas
 
-A versão 2.4.0 possui distribuições homologadas nos seguintes formatos:
-
-- Linux — pacote DEB.
-- Linux — pacote RPM.
-- Windows — instalador EXE.
+O SFAAO 2.4.1 está disponível para Windows (EXE) e Linux (DEB e RPM). Os três instaladores incluem suporte a CPU e CUDA. No Windows, os testes abrangeram CPU e GPU NVIDIA GeForce RTX 5070. No Linux, os testes foram realizados em CPU. A homologação em GPU NVIDIA física no Linux permanece pendente.
 
 Este repositório apresenta informações institucionais e técnicas. Não distribui o código-fonte proprietário nem os instaladores comerciais.
 
@@ -528,7 +520,7 @@ O software SFAAO possui registro junto ao Instituto Nacional da Propriedade Indu
 # English
 ## Overview
 
-**SFAAO 2.4.0 — Forensic Software for Offline Handwritten Signature Analysis** is a specialized computational platform supporting forensic and scientific examination of digitized handwritten signatures.
+**SFAAO 2.4.1 — Forensic System for Offline Signature Analysis** is a specialized computational platform supporting forensic and scientific examination of digitized handwritten signatures.
 
 It combines **Artificial Intelligence, Deep Learning, statistical calibration, quantitative comparison, and traceability** in a structured analytical workflow.
 
@@ -541,7 +533,7 @@ The platform is designed to assist forensic handwriting examiners, researchers, 
 
 ### What is SFAAO?
 
-**SFAAO — Forensic Software for Offline Handwritten Signature Analysis** is a computational platform designed to support technical and scientific analysis of digitized handwritten signatures.
+**SFAAO — Forensic System for Offline Signature Analysis** is a computational platform designed to support technical and scientific analysis of digitized handwritten signatures.
 
 The system was created to support **forensic document examination, scientific research, biometric validation and signature similarity analysis**, combining modern Artificial Intelligence techniques with statistical calibration and result traceability.
 
@@ -667,26 +659,24 @@ Additional intellectual-property information will be disclosed according to the 
 ---
 <!-- SFAAO_240_LEGACY_EN_END -->
 
-## What's New in Version 2.4.0
+## What's New in Version 2.4.1
 
-- Dedicated interface for **20 graphoscopic criteria**.
-- Consolidated **LORO/A4** individual comparison.
-- Pairwise score inspection.
-- Batch signature comparison.
-- Comparison context refresh.
-- Statistical calibration and technical results.
-- PDF and DOCX report generation.
-- Traceability and integrity verification mechanisms.
-- Validated Linux and Windows distributions.
+- Choose Portuguese or English during initial setup, at sign-in or in the main window. Restart the application to apply the change.
+- Export and import training settings with **SFAAO-HIPER**. The JSON file contains the parameters. Images and weights stay on the original computer.
+- To continue an interrupted run, select the experiment folder in **Resume Training**. Training continues at the epoch after the last valid checkpoint.
+- View timestamps in local time and check error rates at the EER operating point in the RC and RO charts.
 
-[Read the SFAAO 2.4.0 release notes](docs/RELEASE_2.4.0_PTBR_EN.md).
+[Installation](docs/ENG/INSTALLATION-ENG.md) · [Training and resuming](docs/ENG/TRAINING-ENG.md) · [Release notes](docs/RELEASE/RELEASE-ENG.md) · [Version 2.4.0 history](docs/RELEASE_2.4.0_PTBR_EN.md)
 
 ## Main Interface
 
+![SFAAO 2.4.1 main window in English](docs/MANUAL/ENG/figures/02_main_admin.png)
+
+[Browse all 30 figures in each edition of the manual](docs/MANUAL/README.md). The screenshots use demonstration data.
 
 ## Twenty Graphoscopic Criteria
 
-SFAAO 2.4.0 provides a dedicated interface for **20 graphoscopic criteria**, integrating specialist assessment into the computational forensic workflow.
+SFAAO provides a dedicated interface for **20 graphoscopic criteria**, integrating specialist assessment into the computational forensic workflow.
 
 
 ## Artificial Intelligence
@@ -729,7 +719,7 @@ SFAAO supports **PDF and DOCX** technical reporting, helping document analyses, 
 
 <!-- SFAAO_240_GALLERY_EN_START -->
 
-### SFAAO 2.4.0 in Action
+### Version 2.4.0 Screenshot Archive
 
 The screenshots below present the operational workflow of **SFAAO 2.4.0**, from initial environment setup to analysis and generation of forensic documentation.
 
@@ -1019,11 +1009,7 @@ Administrative license-generation tools, private keys, and restricted proprietar
 
 ## Supported Distributions
 
-The SFAAO 2.4.0 release includes validated distributions for:
-
-- Linux DEB.
-- Linux RPM.
-- Windows EXE.
+SFAAO 2.4.1 is available for Windows (EXE) and Linux (DEB and RPM). All three installers include CPU and CUDA support. Windows tests covered CPU execution and an NVIDIA GeForce RTX 5070. Linux tests covered CPU execution. Validation on a physical NVIDIA GPU under Linux is pending.
 
 This repository provides public product documentation and does not distribute proprietary source code or commercial installers.
 
@@ -1035,4 +1021,4 @@ SFAAO software registration documentation is available through the Brazilian Nat
 
 ---
 
-**SFAAO 2.4.0 — Forensic and Scientific Offline Signature Analysis**
+**SFAAO 2.4.1 — Forensic System for Offline Signature Analysis**

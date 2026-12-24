@@ -1,24 +1,31 @@
-# SFAAO 2.4.0 — Traceability, Provenance, and Auditability
+# SFAAO 2.4.1 — Traceability, Provenance, and Auditability
 
-**Document version:** 2.4  
-**Language:** EN  
-**Project:** SFAAO — Software Forense para Análise de Assinaturas Offline (Forensic Software for Offline Signature Analysis)  
+**Document version:** 2.4.1  
+**Language:** EN-US  
+**Project:** SFAAO — Forensic System for Offline Signature Analysis  
 **Status:** Official technical specification  
-**Documentation revision:** 2026-10-29  
-**Previous document baseline:** 2026-09-30
+**Reference date:** 2026-12-23
+
+
+[Index](../README.md) · [Installation](INSTALLATION-ENG.md) · [Training](TRAINING-ENG.md) · [Português](../PTBR/TRACEABILITY-PTBR.md)
+
+## In version 2.4.1
+
+When resuming, record the experiment folder, checkpoint epoch, recovered history, first newly executed epoch and device. Keep `configs/`, `checkpoints/`, `metrics/` and `plots/`. Resume-specific settings are under `configs/resume_epoch_…/`. Count each completed epoch once, even if its history is replayed.
+
+When reconciling screens with exports, record language, time zone, UID and original timestamp. A folder name can differ from the name displayed in the catalog.
+
 
 ---
 
 # 1. Objective
 
-This document defines the canonical **traceability**, **provenance**, and **auditability** model of SFAAO 2.4.0.
+This document defines the canonical **traceability**, **provenance**, and **auditability** model of SFAAO 2.4.1.
 
 Its purpose is to ensure that a technical result can be reconstructably related to the data, agents, configurations, models, calibrations, executions, and artifacts that produced it.
 
-Architecture is defined in [ARCHITECTURE-ENG.md](ARCHITECTURE-ENG.md); datasets in [DATASETS-ENG.md](DATASETS-ENG.md); biometric calibration in [CALIBRATION-ENG.md](CALIBRATION-ENG.md); cryptographic mechanisms, secure time, permissions, and hardening in [SECURITY-ENG.md](SECURITY-ENG.md).
+Architecture is defined in `ARCHITECTURE-ENG.md`; datasets in `DATASETS-ENG.md`; biometric calibration in `CALIBRATION-ENG.md`; cryptographic mechanisms, secure time, permissions, and hardening in `SECURITY-ENG.md`.
 
-
-**Verification scope:** schema names, UIDs, and fingerprints described here are documentary contracts; conformance of any particular database or migration must be verified against the audited version and records.
 ---
 
 # 2. Scope
@@ -133,7 +140,7 @@ hash ≠ complete provenance
 provenance ≠ cryptographic integrity guarantee
 ```
 
-Integrity mechanisms are detailed in [SECURITY-ENG.md](SECURITY-ENG.md).
+Integrity mechanisms are detailed in `SECURITY-ENG.md`.
 
 ---
 
@@ -218,7 +225,7 @@ For example, updating the schema does not automatically change the calibration p
 
 ### Schema v6 extensions for LORO
 
-| Structure | Core 2.4.0 fields |
+| Structure | Core 2.4.1 fields |
 |---|---|
 | `calibrations` | `decision_statistic`, `aggregation_size`, `fold_strategy`, `reference_count` |
 | `calibration_results` | `threshold_statistic`, `aggregation_size`, `fold_strategy`, `reference_count`, `fold_count` |
@@ -344,13 +351,13 @@ Changes to human classification of questioned signatures are relevant events and
 
 The purpose is to prevent a human interpretation change from silently erasing the previous state.
 
-Definitions of forensic classes used by scientific protocols belong to [CALIBRATION-ENG.md](CALIBRATION-ENG.md).
+Definitions of forensic classes used by scientific protocols belong to `CALIBRATION-ENG.md`.
 
 ---
 
 # 17. Dataset provenance
 
-Dataset traceability shall preserve the elements canonically defined in [DATASETS-ENG.md](DATASETS-ENG.md), including, when applicable:
+Dataset traceability shall preserve the elements canonically defined in `DATASETS-ENG.md`, including, when applicable:
 
 ```text
 dataset_name
@@ -415,7 +422,7 @@ is_selected
 timestamps
 ```
 
-The central modes are documented in [CALIBRATION-ENG.md](CALIBRATION-ENG.md).
+The central modes are documented in `CALIBRATION-ENG.md`.
 
 ---
 
@@ -439,9 +446,9 @@ metric/plot paths
 ```
 
 
-### Semantics of `target_far` in SFAAO 2.4.0
+### Semantics of `target_far` in SFAAO 2.4.1
 
-In SFAAO 2.4.0, `target_far` records the operational FAR target used by calibration. In the official calibration interface, this value is fixed by `CalibrationWindow.TARGET_FAR = 0.01`, corresponding to **1%**, and is not user-configurable in the GUI.
+In SFAAO 2.4.1, `target_far` records the operational FAR target used by calibration. In the official calibration interface, this value is fixed by `CalibrationWindow.TARGET_FAR = 0.01`, corresponding to **1%**, and is not user-configurable in the GUI.
 
 Calibration searches among the evaluated thresholds for a threshold empirically satisfying:
 
@@ -549,7 +556,7 @@ Mathematical metric definitions belong to the corresponding scientific/architect
 
 ### Report provenance fingerprint — schema v3
 
-The 2.4.0 report uses a canonical provenance fingerprint with `schema_version = 3`. When applicable, canonical material includes decision domain, folds, thresholds, `alignment_status`, `stability_status`, and identifiers needed to audit the decision. This fingerprint identifies the scientific/operational content underlying the report and does not replace the hash of the final file.
+The 2.4.1 report uses a canonical provenance fingerprint with `schema_version = 3`. When applicable, canonical material includes decision domain, folds, thresholds, `alignment_status`, `stability_status`, and identifiers needed to audit the decision. This fingerprint identifies the scientific/operational content underlying the report and does not replace the hash of the final file.
 
 A report is a **derived artifact** from previously persisted data and results.
 
@@ -627,7 +634,7 @@ They should contextualize:
 - role change;
 - calibration selection.
 
-Cryptographic/operational trust in the clock and **secure time** belong to [SECURITY-ENG.md](SECURITY-ENG.md).
+Cryptographic/operational trust in the clock and **secure time** belong to `SECURITY-ENG.md`.
 
 ---
 
@@ -696,7 +703,7 @@ In SFAAO, hashes may be used to:
 
 A hash alone does not prove authorship, origin, or legitimacy.
 
-Allowed algorithms and integrity policies are defined in [SECURITY-ENG.md](SECURITY-ENG.md).
+Allowed algorithms and integrity policies are defined in `SECURITY-ENG.md`.
 
 ---
 
@@ -771,7 +778,7 @@ The chain should prefer:
 
 instead of copying names, emails, or sensitive information into every artifact.
 
-Detailed protection rules belong to [SECURITY-ENG.md](SECURITY-ENG.md).
+Detailed protection rules belong to `SECURITY-ENG.md`.
 
 ---
 
@@ -844,35 +851,35 @@ The previous execution shall remain distinguishable according to retention polic
 
 ---
 
-# 39. Relationship with ARCHITECTURE.md
+# 39. Relationship with ARCHITECTURE-ENG.md
 
-[ARCHITECTURE-ENG.md](ARCHITECTURE-ENG.md) defines where responsibilities reside.
+`ARCHITECTURE-ENG.md` defines where responsibilities reside.
 
-[TRACEABILITY-ENG.md](TRACEABILITY-ENG.md) defines how entities across those layers relate throughout the scientific lifecycle.
+`TRACEABILITY-ENG.md` defines how entities across those layers relate throughout the scientific lifecycle.
 
 If a structural conflict occurs, the normative architecture, this document, and the changelog shall be updated consistently.
 
 ---
 
-# 40. Relationship with DATASETS.md
+# 40. Relationship with DATASETS-ENG.md
 
-[DATASETS-ENG.md](DATASETS-ENG.md) defines minimum dataset, profile, split, writer-ID, sampling, and PairRecord provenance.
+`DATASETS-ENG.md` defines minimum dataset, profile, split, writer-ID, sampling, and PairRecord provenance.
 
 This document connects those elements to models, calibrations, and later results.
 
 ---
 
-# 41. Relationship with CALIBRATION.md
+# 41. Relationship with CALIBRATION-ENG.md
 
-[CALIBRATION-ENG.md](CALIBRATION-ENG.md) is canonical for protocols, thresholds, FAR/FRR/EER, and Independent External-Impostor Calibration.
+`CALIBRATION-ENG.md` is canonical for protocols, thresholds, FAR/FRR/EER, and Independent External-Impostor Calibration.
 
 This document only defines how each execution and its artifacts remain linked to the case, model, samples, and results.
 
 ---
 
-# 42. Relationship with SECURITY.md
+# 42. Relationship with SECURITY-ENG.md
 
-[SECURITY-ENG.md](SECURITY-ENG.md) is canonical for:
+`SECURITY-ENG.md` is canonical for:
 
 - authentication;
 - authorization;
@@ -900,7 +907,7 @@ This document does not duplicate those definitions.
 8. Failure states shall remain distinguishable.
 9. Foreign keys and retention policies shall protect historical dependencies.
 10. A hash is integrity evidence, not complete provenance.
-11. Timestamps need context; secure time is defined in [SECURITY-ENG.md](SECURITY-ENG.md).
+11. Timestamps need context; secure time is defined in `SECURITY-ENG.md`.
 12. Recomputation requires a new identifiable activity.
 13. Software, schema, protocol, dataset, and model versions shall not be conflated.
 14. Traceability shall respect personal-data minimization.
@@ -915,13 +922,13 @@ This document does not duplicate those definitions.
 
 [3] K. Kent, S. Chevalier, T. Grance, and H. Dang, *Guide to Integrating Forensic Techniques into Incident Response*, NIST Special Publication 800-86, 2006. doi: 10.6028/NIST.SP.800-86.
 
-[4] D. A. M. José, L. de Medeiros Marques, A. Bueno, and R. B. Z. da Silva, “Independent External-Impostor Calibration for Mitigating Dataset Shift in Forensic Offline Signature Verification,” revised manuscript resubmitted to *IEEE Access*, 2026 (editorial decision and final bibliographic metadata pending).
+[4] D. A. M. José, L. de Medeiros Marques, A. Bueno, and R. B. Z. da Silva, “Independent External-Impostor Calibration for Mitigating Dataset Shift in Forensic Offline Signature Verification,” manuscript submitted for consideration in *IEEE Access*, 2026.
 
 ---
 
 # 45. Document stability
 
-This is the canonical traceability and provenance definition for SFAAO 2.4.0.
+This is the canonical traceability and provenance definition for SFAAO 2.4.1.
 
 Future schema, storage, or pipeline changes shall preserve the ability to explain how every result was produced.
 

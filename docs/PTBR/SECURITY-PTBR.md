@@ -1,21 +1,28 @@
-# SFAAO 2.4.0 — Segurança da Aplicação e Proteção do Runtime
+# SFAAO 2.4.1 — Segurança da Aplicação e Proteção do Runtime
 
-**Versão documental:** 2.4  
+**Versão documental:** 2.4.1  
 **Idioma:** PT-BR  
-**Projeto:** SFAAO — Software Forense para Análise de Assinaturas Offline  
+**Projeto:** SFAAO — Sistema Forense de Análise de Assinaturas Offline  
 **Status:** Especificação técnica oficial  
-**Revisão documental:** 29/10/2026  
-**Base documental anterior:** 30/09/2026
+**Data de referência:** 23/12/2026
+
+
+[Índice](../README.md) · [Instalação](INSTALLATION-PTBR.md) · [Treinamento](TRAINING-PTBR.md) · [English](../ENG/SECURITY-ENG.md)
+
+## Na versão 2.4.1
+
+Verifique separadamente o SHA-256 do instalador, a instalação Linux com `sfaao --verify`, o manifesto interno da aplicação e os manifestos dos artefatos científicos. Registre a etapa exata em caso de falha. Mantenha os controles do sistema e preserve as evidências originais.
+
 
 ---
 
 # 1. Objetivo
 
-Este documento define a política canônica de segurança do SFAAO 2.4.0 no nível da aplicação e do runtime.
+Este documento define a política canônica de segurança do SFAAO 2.4.1 no nível da aplicação e do runtime.
 
 Seu objetivo é preservar confidencialidade, integridade, disponibilidade, autenticidade operacional e rastreabilidade dos ativos processados pelo sistema, sem confundir mecanismos de segurança com metodologia científica.
 
-[TRACEABILITY-PTBR.md](TRACEABILITY-PTBR.md) é canônico para proveniência e auditabilidade; [LICENSING-PTBR.md](LICENSING-PTBR.md) para regras comerciais e perfis de licença; [INSTALLATION-PTBR.md](INSTALLATION-PTBR.md) para implantação.
+`TRACEABILITY-PTBR.md` é canônico para proveniência e auditabilidade; `LICENSING-PTBR.md` para regras comerciais e perfis de licença; `INSTALLATION-PTBR.md` para implantação.
 
 ---
 
@@ -92,31 +99,19 @@ Este documento não afirma resistência absoluta contra atacante com controle ad
 # 5. Defesa em profundidade
 
 
-### Inventário histórico de proteção (não universal entre plataformas)
+### Integridade da versão Linux
 
-- Um build Linux documentado utilizou **PyArmor 9.2.6 Pro**; não atribuir automaticamente esta versão aos pacotes Windows ou RPM;
-- runtime `pyarmor_runtime_015424`;
-- inventário histórico do payload Linux: 184 arquivos após inclusão do manifesto (confirmar contra o pacote ao citar este número);
-- manifesto histórico desse payload: 183 arquivos cobertos (o próprio manifesto é excluído da lista);
-- chave pública distribuída em `security/crypto/public_key.pem`;
-- ausência de chave privada e de `license_generator.py` no cliente.
+A imagem C08FIX1 contém 181 módulos protegidos com PyArmor Pro. O manifesto interno cobre 193 entradas e exclui o próprio manifesto. Identifique a imagem pelo ID integral.
 
-SHA-256 canônico da chave pública:
+**SHA-256** · `security/state/integrity_manifest.json`
 
-```text
-349bcae57cdb6a63f5a5ddbee53962a9b4d03f693995452d91861f7fc3845c5e
-```
+`6b2d786c9c95cceead64f29a712de110bc794b338be620fb4dbcdf526f6451ae`
 
-SHA-256 histórico do manifesto interno do payload Linux documentado em etapa de build (não confundir com o SHA-256 validado do manifesto de distribuição):
+**ID** · `localhost/sfaao-linux:2.4.1-k09-linux-c08fix1`
 
-```text
-f967766e7b84f877ea46942224b8802d8a60afde8eb5257af9cc522d2000772f
-```
+`04989f2c3892607ddcb193f44f229766623983b94e040007fa48669895c64413`
 
-A licença PyArmor possui capacidade Pro/BCC/RFT; a documentação não presume que BCC ou RFT estejam habilitados em um payload sem opção explícita de build e validação correspondente.
-
-
-**Registro por plataforma:** o histórico de homologação do Windows contém PyArmor Pro 9.2.4 e auditoria de 192 entradas; o inventário acima descreve uma etapa de build Linux e não deve ser tratado como contagem universal. Os hashes verificáveis dos instaladores encontram-se em [INSTALLATION-PTBR.md](INSTALLATION-PTBR.md).
+A distribuição inclui a chave pública para validação. A chave privada e o emissor permanecem fora do cliente. O Windows possui proteção e manifesto próprios.
 
 O SFAAO adota camadas complementares:
 
@@ -146,7 +141,7 @@ Nenhuma camada isolada deve ser interpretada como proteção total.
 
 # 6. SecurityBootstrap
 
-`SecurityBootstrap` centraliza verificações internas de segurança anteriores ao uso normal da aplicação. **O bootstrap é executado em segundo plano (background), sem tela ou janela específica para o usuário.**
+`SecurityBootstrap` centraliza verificações de segurança anteriores ao uso normal da aplicação.
 
 O fluxo homologado inclui:
 
@@ -199,7 +194,7 @@ Não existem credenciais administrativas padrão distribuídas. Na instalação 
 
 Senhas não são armazenadas em texto claro nem de forma reversível.
 
-A implementação 2.4.0 utiliza:
+A implementação 2.4.1 utiliza:
 
 ```text
 PBKDF2-HMAC-SHA-256
@@ -357,7 +352,7 @@ EXAMINER
 
 O papel `ADMIN` é destinado à governança da aplicação.
 
-Inclui, conforme a operação 2.4.0:
+Inclui, conforme a operação 2.4.1:
 
 - administração de usuários;
 - governança de datasets;
@@ -424,7 +419,7 @@ A criação inicial precisa respeitar a mesma política de hashing usada pelos d
 
 Contas desativadas não devem autenticar.
 
-Mudanças administrativas relevantes devem ser realizadas por fluxo autorizado e permanecer compatíveis com a rastreabilidade definida em [TRACEABILITY-PTBR.md](TRACEABILITY-PTBR.md).
+Mudanças administrativas relevantes devem ser realizadas por fluxo autorizado e permanecer compatíveis com a rastreabilidade definida em `TRACEABILITY-PTBR.md`.
 
 Exclusão física de histórico não deve ser usada como substituto para desativação quando houver dependências.
 
@@ -432,7 +427,7 @@ Exclusão física de histórico não deve ser usada como substituto para desativ
 
 # 25. Proteção do storage em POSIX
 
-O runtime 2.4.0 aplica política restritiva em sistemas POSIX, incluindo:
+O runtime 2.4.1 aplica política restritiva em sistemas POSIX, incluindo:
 
 ```text
 umask 077
@@ -518,7 +513,7 @@ A licença é uma credencial de autorização comercial/runtime, não uma creden
 - validar estado temporal;
 - disponibilizar features/perfis/limites ao contexto.
 
-A semântica comercial e os perfis são definidos em [LICENSING-PTBR.md](LICENSING-PTBR.md).
+A semântica comercial e os perfis são definidos em `LICENSING-PTBR.md`.
 
 ---
 
@@ -535,7 +530,7 @@ A chave pública pode integrar o runtime porque sua posse não permite emitir no
 
 A chave privada de emissão é um segredo e **não pode ser distribuída no release**.
 
-A implementação criptográfica concreta e sua evolução são documentadas em [LICENSING-PTBR.md](LICENSING-PTBR.md).
+A implementação criptográfica concreta e sua evolução são documentadas em `LICENSING-PTBR.md`.
 
 ---
 
@@ -659,7 +654,7 @@ files[]
 
 O objetivo é detectar alteração e ligar integridade ao artifact correto.
 
-A proveniência do manifest é definida em [TRACEABILITY-PTBR.md](TRACEABILITY-PTBR.md).
+A proveniência do manifest é definida em `TRACEABILITY-PTBR.md`.
 
 ---
 
@@ -717,7 +712,7 @@ Portanto:
 - devem preservar consistência banco/filesystem;
 - devem seguir política institucional de retenção e descarte.
 
-Detalhes de procedimento de backup/restore pertencem a [INSTALLATION-PTBR.md](INSTALLATION-PTBR.md).
+Detalhes de procedimento de backup/restore pertencem a `INSTALLATION-PTBR.md`.
 
 ---
 
@@ -819,9 +814,9 @@ O software não pode garantir confidencialidade contra administrador do host que
 
 ---
 
-# 50. Relação com TRACEABILITY.md
+# 50. Relação com TRACEABILITY-PTBR.md
 
-[TRACEABILITY-PTBR.md](TRACEABILITY-PTBR.md) define canonicamente:
+`TRACEABILITY-PTBR.md` define canonicamente:
 
 - proveniência;
 - auditabilidade;
@@ -829,13 +824,13 @@ O software não pode garantir confidencialidade contra administrador do host que
 - hashes como evidência de integridade;
 - reconstrução das execuções.
 
-[SECURITY-PTBR.md](SECURITY-PTBR.md) define os mecanismos que protegem o runtime e esses registros.
+`SECURITY-PTBR.md` define os mecanismos que protegem o runtime e esses registros.
 
 ---
 
-# 51. Relação com LICENSING.md
+# 51. Relação com LICENSING-PTBR.md
 
-[LICENSING-PTBR.md](LICENSING-PTBR.md) será canônico para:
+`LICENSING-PTBR.md` será canônico para:
 
 - tipos/perfis de licença;
 - features;
@@ -850,9 +845,9 @@ Este documento trata apenas da fronteira de segurança: verificação, vínculo,
 
 ---
 
-# 52. Relação com INSTALLATION.md
+# 52. Relação com INSTALLATION-PTBR.md
 
-[INSTALLATION-PTBR.md](INSTALLATION-PTBR.md) deve especificar:
+`INSTALLATION-PTBR.md` deve especificar:
 
 - permissões necessárias;
 - criação do primeiro ADMIN;
@@ -933,7 +928,7 @@ Não deve duplicar as definições criptográficas canônicas deste documento.
 
 # 56. Estabilidade documental
 
-Esta é a definição canônica de segurança da aplicação SFAAO 2.4.0.
+Esta é a definição canônica de segurança da aplicação SFAAO 2.4.1.
 
 Alterações futuras devem distinguir explicitamente:
 

@@ -1,0 +1,19 @@
+# SFAAO 2.4.1 · Notas de versão
+
+**Windows K09 e Linux revisão 3** · 23 de dezembro de 2026
+
+## Mudanças para o usuário
+
+- Selecione português do Brasil ou inglês dos Estados Unidos no primeiro acesso, no login ou na janela principal. Reinicie o programa para aplicar a escolha.
+- Use SFAAO-HIPER para transferir parâmetros por JSON. O cadastro da base deve existir na instalação de destino. Para continuar o mesmo experimento, selecione a pasta original em **Retomar Treinamento**.
+- A seleção de saída verifica destinos ocupados. A versão Linux reconhece caminhos absolutos POSIX. O Gerenciador de Modelos distingue cadastro e ativação.
+- Datas de cadastro e históricos seguem a hora local. Os gráficos RC e RO indicam as taxas observadas no ponto de EER. A revisão de pacotes históricos compatíveis pode gerar visualizações temporárias no idioma escolhido.
+- No Linux, a preparação da imagem pode ocorrer durante o licenciamento ou com `sfaao --prepare`. A auditoria completa usa `sfaao --verify`. A revisão 3 prefere IPv4 dentro do contêiner. Pesos pré-treinados ausentes do cache ainda podem exigir rede.
+
+## O que foi testado
+
+Em Windows 11, houve execução em CPU e em GPU NVIDIA GeForce RTX 5070. Em Linux Mint, Debian e Rocky Linux, os testes em CPU cobriram em conjunto instalação, licenciamento, interface, dados persistentes, treinamento e operação pericial. O teste de retomada da revisão 3 no Debian restaurou três épocas do BHSig260-B e completou a quarta. Os ensaios do Rocky com a imagem C08FIX1 incluíram os protocolos forense e científico.
+
+O suporte CUDA 13.0 está incluído nos pacotes Linux. A homologação em GPU NVIDIA física no Linux segue pendente. Os ensaios de software não estabelecem desempenho biométrico para novos dados.
+
+[Instalação, caminhos e hashes](../PTBR/INSTALLATION-PTBR.md) · [Treinamento](../PTBR/TRAINING-PTBR.md) · [Manual](../MANUAL/PTBR/SFAAO_MANUAL_2.4.1_FINAL_PTBR.pdf)

@@ -1,23 +1,34 @@
-# SFAAO 2.4.0 — Scientific, Normative, and Technical References
+# SFAAO 2.4.1 — Scientific, Normative, and Technical References
 
-**Document version:** 2.4  
-**Language:** EN  
-**Project:** SFAAO — Software Forense para Análise de Assinaturas Offline (Forensic Software for Offline Signature Analysis)  
+**Document version:** 2.4.1  
+**Language:** EN-US  
+**Project:** SFAAO — Forensic System for Offline Signature Analysis  
 **Status:** Official  
-**Documentation revision:** 2026-10-29  
-**Previous document baseline:** 2026-09-30
+**Reference date:** 2026-12-23
+
+
+[Index](../README.md) · [Installation](INSTALLATION-ENG.md) · [Training](TRAINING-ENG.md) · [Português](../PTBR/REFERENCES-PTBR.md)
+
+## In version 2.4.1
+
+The following references support Manual Section 56.1 on power and suspension. Earlier access dates have been retained.
+
+- [Microsoft Learn · Powercfg](https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options)
+- [Microsoft Learn · Modern Standby](https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/modern-standby)
+- [GNOME Help · Automatic suspend](https://help.gnome.org/gnome-help/power-autosuspend.html)
+
 
 ---
 
-# 1. Purpose
+# 1. Finalidade
 
-This document centralizes scientific, normative, and technical references used by the official SFAAO 2.4.0 documentation.
+This document centralizes scientific, normative, and technical references used by the official SFAAO 2.4.1 documentation.
 
 It **does not replace citations at the point of definition**. Each technical document shall keep a reference next to the concept it supports; this file standardizes metadata, DOI/URLs, status, and scope of use.
 
 ---
 
-# 2. Central reference catalog
+# 2. Catálogo central
 
 | ID | Reference | SFAAO use | Source |
 |---|---|---|---|
@@ -64,7 +75,7 @@ It **does not replace citations at the point of definition**. Each technical doc
 | **R41** | SQLite. “Online Backup API.” Official SQLite Documentation. | Consistent backup of active SQLite databases. | [official/DOI](https://www.sqlite.org/backup.html) |
 | **R42** | Python Software Foundation. `sqlite3` — DB-API 2.0 interface for SQLite databases. Python 3.10 Documentation. | SQLite interface used by the application; operational backup/connection support. | [official/DOI](https://docs.python.org/3.10/library/sqlite3.html) |
 | **R43** | PyTorch Documentation. Optimizers and learning-rate schedulers (`Adam`, `AdamW`, `StepLR`, `CosineAnnealingLR`, `ReduceLROnPlateau`). | Semantics of optimizer/scheduler implementations used by SFAAO. | [official/DOI](https://docs.pytorch.org/docs/stable/optim.html) |
-| **R44** | José, D. A. M.; Marques, L. de M.; Bueno, A.; Silva, R. B. Z. da. “Independent External-Impostor Calibration for Mitigating Dataset Shift in Forensic Offline Signature Verification.” Revised manuscript resubmitted to IEEE Access after peer review, 2026 (editorial decision and final bibliographic metadata pending). | SFAAO scientific methodology; Independent External-Impostor Calibration. | Internal project record |
+| **R44** | José, D. A. M.; Marques, L. de M.; Bueno, A.; Silva, R. B. Z. da. “Independent External-Impostor Calibration for Mitigating Dataset Shift in Forensic Offline Signature Verification.” Manuscript submitted for consideration in IEEE Access, 2026. | SFAAO scientific methodology; Independent External-Impostor Calibration. | Internal project record |
 
 ---
 
@@ -83,20 +94,20 @@ The 2012 edition remains published and, as of the reference date, is under revie
 
 ## 3.3 NIST SP 800-63B-4
 
-The final version published in **July 2025** supersedes the earlier NIST SP 800-63B. It is the contemporary authentication reference adopted here. This does not mean every requirement in it is already enforced by the current SFAAO GUI; [SECURITY-ENG.md](SECURITY-ENG.md) distinguishes validated behavior from future hardening.
+The final version published in **July 2025** supersedes the earlier NIST SP 800-63B. It is the contemporary authentication reference adopted here. This does not mean every requirement in it is already enforced by the current SFAAO GUI; `SECURITY-ENG.md` distinguishes validated behavior from future hardening.
 
 ## 3.4 NIST SSDF
 
 The consolidated normative reference used by this documentation is **NIST SP 800-218, SSDF Version 1.1 (2022)**. Later versions/drafts shall replace it only after final publication and SFAAO review.
 
-## 3.5 SFAAO article revised and resubmitted
+## 3.5 SFAAO manuscript
 
 
-### Methodological reference for release 2.4.0
+### Methodological reference for release 2.4.1
 
-The independent external-impostor calibration methodology is associated with the article **“Independent External-Impostor Calibration for Mitigating Dataset Shift in Forensic Offline Signature Verification”**, submitted to *IEEE Access* on 2026-07-15 (manuscript ID `Access-2026-35145`) and **revised and resubmitted after addressing the reviewers' requests**. The editorial acceptance decision remains pending.
+The independent external-impostor calibration methodology is associated with the manuscript **“Independent External-Impostor Calibration for Mitigating Dataset Shift in Forensic Offline Signature Verification”**, submitted to *IEEE Access* on 2026-07-15 (manuscript ID `Access-2026-35145`). Until a final editorial decision exists, it must be identified as a submitted manuscript, not as a published article.
 
-Reference `[R44]` is a **revised and resubmitted manuscript** whose editorial decision and final bibliographic metadata have not yet been confirmed for this documentation. Do not invent a DOI, volume, issue, or page numbers; add these fields only when documented by the publisher.
+Reference `[R44]` is a **submitted manuscript**, not an accepted publication. As of this document's reference date, it shall not be assigned a DOI, volume, issue, pages, or published-article status without later documentary evidence.
 
 ---
 
@@ -120,7 +131,7 @@ A bibliographic reference **does not grant redistribution rights**. A dataset be
 # 5. Citation policy for SFAAO documents
 
 - A reference shall appear at the **point where a concept is defined**, not only in this central bibliography.
-- [REFERENCES-ENG.md](REFERENCES-ENG.md) centralizes metadata and reduces citation inconsistencies.
+- `REFERENCES-ENG.md` centralizes metadata and reduces citation inconsistencies.
 - Standards shall be identified by number, edition/year, and title.
 - DOI shall be preferred when available.
 - Official pages shall be preferred for standards, datasets, and technical documentation.
@@ -134,20 +145,20 @@ A bibliographic reference **does not grant redistribution rights**. A dataset be
 
 | Document | Primary references |
 |---|---|
-| [ARCHITECTURE-ENG.md](ARCHITECTURE-ENG.md) | R01–R17, R43 |
-| [CALIBRATION-ENG.md](CALIBRATION-ENG.md) | R18–R21, R44 |
-| [DATASETS-ENG.md](DATASETS-ENG.md) | R22–R27 |
-| [TRACEABILITY-ENG.md](TRACEABILITY-ENG.md) | R28–R30 |
-| [SECURITY-ENG.md](SECURITY-ENG.md) | R29–R40 |
-| [LICENSING-ENG.md](LICENSING-ENG.md) | R35–R40 |
-| [INSTALLATION-ENG.md](INSTALLATION-ENG.md) | R39, R41–R43 |
-| [TUTORIAL-ENG.md](TUTORIAL-ENG.md) | references canonical documents; does not redefine theory |
-| [GLOSSARY-ENG.md](GLOSSARY-ENG.md) | references canonical documents; does not replace source material |
+| `ARCHITECTURE-ENG.md` | R01–R17, R43 |
+| `CALIBRATION-ENG.md` | R18–R21, R44 |
+| `DATASETS-ENG.md` | R22–R27 |
+| `TRACEABILITY-ENG.md` | R28–R30 |
+| `SECURITY-ENG.md` | R29–R40 |
+| `LICENSING-ENG.md` | R35–R40 |
+| `INSTALLATION-ENG.md` | R39, R41–R43 |
+| `TUTORIAL-ENG.md` | references canonical documents; does not redefine theory |
+| `GLOSSARY-ENG.md` | references canonical documents; does not replace source material |
 
 
 ---
 
-# 7. Maintenance rule
+# 7. Regra de manutenção
 
 When updating a reference:
 
