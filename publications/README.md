@@ -1,53 +1,27 @@
-# Publicações e propriedade intelectual — SFAAO
+# SFAAO 2.4.1 · Publicações e propriedade intelectual / Publications and intellectual property
 
-## Português — Brasil
+## Português
 
-**Versão atualmente documentada: SFAAO 2.4.0.**
+O **Sistema Forense de Análise de Assinaturas Offline (SFAAO)** possui registro de programa de computador no Instituto Nacional da Propriedade Industrial (INPI).
 
-Esta pasta reúne documentos públicos relacionados à propriedade
-intelectual e à divulgação institucional do SFAAO — Software
-Forense para Análise de Assinaturas Offline.
+[Consultar o certificado original de registro](software-registration/SFAAO-REGISTRO.pdf)
 
-### Registro do software no INPI
+O certificado preserva os dados do registro original. A documentação abaixo descreve a versão 2.4.1 do software.
 
-[Consultar o certificado de registro do SFAAO](software-registration/SFAAO-REGISTRO.pdf).
-
-O certificado é preservado em sua forma original. A evolução
-do software para a versão 2.4.0 não exige alterar o documento
-histórico de registro.
-
-O registro de programa de computador não deve ser confundido
-com a concessão de uma patente.
-
-### Documentação técnica da versão 2.4.0
-
-- [README principal](../README.md)
+- [Apresentação do SFAAO](../README.md)
+- [Manual técnico, científico e operacional](../docs/MANUAL/PTBR/SFAAO_MANUAL_2.4.1_FINAL_PTBR.pdf)
 - [Documentação técnica](../docs/README.md)
-- [Notas de lançamento 2.4.0](../docs/RELEASE_2.4.0_PTBR_EN.md)
-
----
+- [Notas de lançamento da versão 2.4.1](../docs/RELEASE/RELEASE-PTBR.md)
 
 ## English
 
-**Currently documented version: SFAAO 2.4.0.**
+The **Forensic System for Offline Signature Analysis (SFAAO)** is registered as a computer program with Brazil’s National Institute of Industrial Property (INPI).
 
-This directory contains public intellectual property and
-institutional documentation for SFAAO — Forensic Software for
-Offline Handwritten Signature Analysis.
+[View the original software registration certificate](software-registration/SFAAO-REGISTRO.pdf)
 
-### Brazilian software registration
+The certificate preserves the original registration details. The following documents describe version 2.4.1.
 
-[View the SFAAO software registration certificate](software-registration/SFAAO-REGISTRO.pdf).
-
-The original registration certificate is preserved unchanged.
-Subsequent software releases, including version 2.4.0,
-do not require rewriting this historical document.
-
-Software registration should not be confused with the grant
-of a patent.
-
-### Version 2.4.0 technical documentation
-
-- [Main README](../README.md)
+- [SFAAO overview](../README.md)
+- [Technical, scientific and operational manual](../docs/MANUAL/ENG/SFAAO_MANUAL_2.4.1_FINAL_ENG.pdf)
 - [Technical documentation](../docs/README.md)
-- [Version 2.4.0 release notes](../docs/RELEASE_2.4.0_PTBR_EN.md)
+- [Version 2.4.1 release notes](../docs/RELEASE/RELEASE-ENG.md)

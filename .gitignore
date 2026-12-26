@@ -65,7 +65,7 @@ Thumbs.db
 
 # SFAAO bilingual manual authoring files
 # Keep LaTeX sources and intermediate artifacts out of the public repository.
-# Official SFAAO_MANUAL_2.4.0_*.pdf documents remain published.
+# Official SFAAO_MANUAL_*.pdf documents remain published.
 /docs/MANUAL/ENG/chapters/
 /docs/MANUAL/PTBR/chapters/
 /docs/MANUAL/ENG/frontmatter.tex
@@ -74,3 +74,12 @@ Thumbs.db
 /docs/MANUAL/PTBR/main.*
 /docs/MANUAL/assets/
 /docs/MANUAL/shared/
+
+# Authoring files stay in the private repository
+*.tex
+*.aux
+*.toc
+*.lof
+*.xdv
+*.synctex.gz
+*.pyz
