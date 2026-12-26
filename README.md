@@ -20,7 +20,7 @@ O sistema foi desenvolvido para apoiar o trabalho de peritos grafoscopistas, pes
 
 **O SFAAO não substitui o perito grafoscopista e não determina, isoladamente, a autenticidade jurídica de uma assinatura.**
 
-<!-- SFAAO_240_LEGACY_PT_START -->
+<!-- SFAAO_241_LEGACY_PT_START -->
 ## Fundamentos, aplicações e pesquisa científica
 
 ### O que é o SFAAO?
@@ -149,7 +149,7 @@ Este repositório é exclusivamente público e informativo.
 Informações adicionais relacionadas à propriedade intelectual serão divulgadas conforme a evolução dos respectivos processos de proteção.
 
 ---
-<!-- SFAAO_240_LEGACY_PT_END -->
+<!-- SFAAO_241_LEGACY_PT_END -->
 
 ## Novidades da versão 2.4.1
 
@@ -215,258 +215,17 @@ O SFAAO permite a elaboração de relatórios técnicos em **PDF e DOCX**, apoia
 
 A rastreabilidade dos procedimentos e das configurações utilizadas é parte importante do fluxo técnico do sistema.
 
-<!-- SFAAO_240_GALLERY_PT_START -->
+### Galeria da versão 2.4.1
 
-<details>
-<summary>Galeria histórica da versão 2.4.0</summary>
+![Configuração do treinamento](docs/MANUAL/PTBR/figures/11_training.png)
 
+![Retomada do treinamento](docs/MANUAL/PTBR/figures/22_resume.png)
 
-As capturas abaixo apresentam o fluxo operacional do **SFAAO 2.4.0**, desde a configuração inicial do ambiente até a análise e geração da documentação pericial.
+![Calibração](docs/MANUAL/PTBR/figures/13_calibration.png)
 
-As imagens são disponibilizadas exclusivamente para demonstração pública da plataforma e não expõem código-fonte proprietário, modelos treinados, chaves, mecanismos internos de segurança ou infraestrutura administrativa.
+[Ver as 30 figuras em português](GALERIA-PTBR.md)
 
-#### Configuração inicial e acesso
-
-**1. Primeiro usuário**
-
-Configuração do primeiro usuário administrativo responsável pelo ambiente do SFAAO.
-
-<p align="center">
-  <img src="media/images/screenshots/first-admin.png" alt="Primeiro usuário" width="1000">
-</p>
-
-**2. Login**
-
-Tela inicial utilizada para autenticação e acesso ao sistema.
-
-<p align="center">
-  <img src="media/images/screenshots/first-login.png" alt="Login" width="1000">
-</p>
-
-#### Interface principal
-
-**3. Janela principal**
-
-Centraliza o acesso às principais funcionalidades operacionais e administrativas do SFAAO.
-
-<p align="center">
-  <img src="media/images/screenshots/main-window.png" alt="Janela principal" width="1000">
-</p>
-
-**4. 20 critérios grafoscópicos**
-
-Interface dedicada à avaliação especializada dos 20 critérios grafoscópicos.
-
-<p align="center">
-  <img src="media/images/screenshots/main-window-criterios-grafos.png" alt="20 critérios grafoscópicos" width="1000">
-</p>
-
-#### Gestão de casos
-
-**5. Novo caso**
-
-Permite cadastrar e identificar de forma estruturada um novo caso pericial.
-
-<p align="center">
-  <img src="media/images/screenshots/create-case.png" alt="Novo caso" width="1000">
-</p>
-
-**6. Lista de casos**
-
-Apresenta os casos cadastrados e permite selecionar o caso que será analisado.
-
-<p align="center">
-  <img src="media/images/screenshots/list-case.png" alt="Lista de casos" width="1000">
-</p>
-
-**7. Caso pericial**
-
-Organiza referências, assinaturas questionadas e demais informações associadas ao caso.
-
-<p align="center">
-  <img src="media/images/screenshots/case-window.png" alt="Caso pericial" width="1000">
-</p>
-
-#### Perfil pericial e usuários
-
-**8. Perfil do perito**
-
-Cadastro dos dados profissionais utilizados na identificação do responsável técnico.
-
-<p align="center">
-  <img src="media/images/screenshots/profile-expert.png" alt="Perfil do perito" width="1000">
-</p>
-
-**9. Gerenciamento de usuários**
-
-Permite administrar os usuários autorizados a utilizar a plataforma.
-
-<p align="center">
-  <img src="media/images/screenshots/manager-users.png" alt="Gerenciamento de usuários" width="1000">
-</p>
-
-#### Datasets e modelos
-
-**10. Gerenciamento de datasets**
-
-Administração dos conjuntos de dados disponíveis para treinamento e experimentação científica.
-
-<p align="center">
-  <img src="media/images/screenshots/manager-datasets.png" alt="Gerenciamento de datasets" width="1000">
-</p>
-
-**11. Adição de dataset**
-
-Interface destinada ao cadastro e à integração controlada de novos conjuntos de assinaturas.
-
-<p align="center">
-  <img src="media/images/screenshots/add-datasets.png" alt="Adição de dataset" width="1000">
-</p>
-
-**12. Validação de dataset**
-
-Verificação da estrutura e compatibilidade do conjunto de dados antes de sua utilização.
-
-<p align="center">
-  <img src="media/images/screenshots/valid-dataset.png" alt="Validação de dataset" width="1000">
-</p>
-
-**13. Adição de modelo**
-
-Permite registrar modelos compatíveis com a infraestrutura de análise e experimentação do SFAAO.
-
-<p align="center">
-  <img src="media/images/screenshots/add-model.png" alt="Adição de modelo" width="1000">
-</p>
-
-#### Treinamento e monitoramento
-
-**14. Configuração de treinamento**
-
-Ambiente parametrizável para configuração das estratégias e parâmetros utilizados no treinamento.
-
-<p align="center">
-  <img src="media/images/screenshots/train-window.png" alt="Configuração de treinamento" width="1000">
-</p>
-
-**15. Monitoramento do treinamento**
-
-Permite acompanhar a execução e a evolução do processo de treinamento.
-
-<p align="center">
-  <img src="media/images/screenshots/train-monitor-window.png" alt="Monitoramento do treinamento" width="1000">
-</p>
-
-#### Operações e calibração
-
-**16. Operações do caso**
-
-Disponibiliza as operações computacionais e periciais aplicáveis ao caso selecionado.
-
-<p align="center">
-  <img src="media/images/screenshots/operation-window.png" alt="Operações do caso" width="1000">
-</p>
-
-**17. Calibração estatística**
-
-Configuração do procedimento de calibração de acordo com o protocolo aplicado. No SFAAO 2.4.0, a calibração estima FAR, FRR e EER e adota, na interface oficial, um **FAR-alvo operacional fixo de 1%**. O EER é calculado independentemente; a condição **FAR ≤ 1%** é uma restrição empírica observada na população de calibração e não uma garantia de desempenho universal.
-
-<p align="center">
-  <img src="media/images/screenshots/calibration-window.png" alt="Calibração estatística" width="1000">
-</p>
-
-**18. Resultado da calibração**
-
-Apresentação dos resultados estatísticos produzidos pelo procedimento de calibração.
-
-<p align="center">
-  <img src="media/images/screenshots/result-calibration-window.png" alt="Resultado da calibração" width="1000">
-</p>
-
-**19. Visualização adicional da calibração**
-
-Apresentação complementar dos resultados da calibração.
-
-<p align="center">
-  <img src="media/images/screenshots/result-calibration-window-2.png" alt="Visualização adicional da calibração" width="1000">
-</p>
-
-#### Comparação e resultados
-
-**20. Comparação de assinaturas**
-
-Executa comparações computacionais entre as referências e as assinaturas questionadas.
-
-<p align="center">
-  <img src="media/images/screenshots/compare-window.png" alt="Comparação de assinaturas" width="1000">
-</p>
-
-**21. Comparação individual LORO/A4**
-
-Decisão técnica consolidada no domínio de calibração aplicável.
-
-<p align="center">
-  <img src="media/images/screenshots/compare-window-loro.png" alt="Comparação individual LORO/A4" width="1000">
-</p>
-
-**22. Inspeção de score pairwise**
-
-Inspeção quantitativa de um par, sem decisão técnica isolada.
-
-<p align="center">
-  <img src="media/images/screenshots/compare-window-pairwise_inspection.png" alt="Inspeção de score pairwise" width="1000">
-</p>
-
-**23. Atualização do contexto**
-
-Atualização do contexto ativo de comparação.
-
-<p align="center">
-  <img src="media/images/screenshots/compare-window-context_refresh.png" alt="Atualização do contexto" width="1000">
-</p>
-
-**24. Resultados em lote**
-
-Organiza os resultados obtidos em múltiplas comparações realizadas dentro do caso.
-
-<p align="center">
-  <img src="media/images/screenshots/batch-result-window.png" alt="Resultados em lote" width="1000">
-</p>
-
-#### Laudos PDF e DOCX
-
-**25. Geração de laudo**
-
-Organiza os dados técnicos utilizados na elaboração da documentação pericial.
-
-<p align="center">
-  <img src="media/images/screenshots/expert-report-window.png" alt="Geração de laudo" width="1000">
-</p>
-
-**26. Laudo PDF**
-
-Apresenta o resultado do processo de geração da documentação estruturada do caso.
-
-<p align="center">
-  <img src="media/images/screenshots/expert-report-result.png" alt="Laudo PDF" width="1000">
-</p>
-
-**27. Laudo DOCX**
-
-Visualização do documento técnico produzido pelo SFAAO 2.4.0.
-
-<p align="center">
-  <img src="media/images/screenshots/expert-report-result-docx.png" alt="Laudo DOCX" width="1000">
-</p>
-
-> **Importante:** o SFAAO é uma ferramenta computacional de apoio. A interpretação e a conclusão pericial dependem do protocolo aplicado e do profissional tecnicamente habilitado.
-
----
-</details>
-
-<!-- SFAAO_240_GALLERY_PT_END -->
-
-<!-- SFAAO_240_INSTITUTIONAL_PT_START -->
+<!-- SFAAO_241_INSTITUTIONAL_PT_START -->
 ## Informações institucionais e contato
 
 ### Vídeos
@@ -497,7 +256,7 @@ O SFAAO é uma ferramenta de apoio computacional.
 Resultados produzidos por sistemas de Inteligência Artificial devem ser interpretados dentro do protocolo aplicado e, em contextos periciais, avaliados por profissionais tecnicamente habilitados.
 
 ---
-<!-- SFAAO_240_INSTITUTIONAL_PT_END -->
+<!-- SFAAO_241_INSTITUTIONAL_PT_END -->
 
 ## Segurança e licenciamento
 
@@ -532,7 +291,7 @@ The platform is designed to assist forensic handwriting examiners, researchers, 
 
 **SFAAO does not replace a qualified forensic examiner and does not independently establish the legal authenticity of a signature.**
 
-<!-- SFAAO_240_LEGACY_EN_START -->
+<!-- SFAAO_241_LEGACY_EN_START -->
 ## Background, Applications and Scientific Research
 
 ### What is SFAAO?
@@ -661,7 +420,7 @@ This repository is exclusively public and informational.
 Additional intellectual-property information will be disclosed according to the progress of the corresponding protection procedures.
 
 ---
-<!-- SFAAO_240_LEGACY_EN_END -->
+<!-- SFAAO_241_LEGACY_EN_END -->
 
 ## What's New in Version 2.4.1
 
@@ -721,258 +480,17 @@ A consolidated LORO/A4 technical result must not be confused with an individual 
 
 SFAAO supports **PDF and DOCX** technical reporting, helping document analyses, configurations, and results.
 
-<!-- SFAAO_240_GALLERY_EN_START -->
+### Version 2.4.1 gallery
 
-<details>
-<summary>Version 2.4.0 Screenshot Archive</summary>
+![Training settings](docs/MANUAL/ENG/figures/11_training.png)
 
+![Resuming a training run](docs/MANUAL/ENG/figures/22_resume.png)
 
-The screenshots below present the operational workflow of **SFAAO 2.4.0**, from initial environment setup to analysis and generation of forensic documentation.
+![Calibration](docs/MANUAL/ENG/figures/13_calibration.png)
 
-The images are provided exclusively as a public demonstration of the platform and do not expose proprietary source code, trained models, keys, internal security mechanisms or administrative infrastructure.
+[Browse all 30 figures in English](GALLERY-ENG.md)
 
-#### Initial setup and access
-
-**1. First user**
-
-Configuration of the first administrative user responsible for the SFAAO environment.
-
-<p align="center">
-  <img src="media/images/screenshots/first-admin.png" alt="First user" width="1000">
-</p>
-
-**2. Login**
-
-Initial screen used for authentication and system access.
-
-<p align="center">
-  <img src="media/images/screenshots/first-login.png" alt="Login" width="1000">
-</p>
-
-#### Main interface
-
-**3. Main window**
-
-Centralizes access to the main operational and administrative functions of SFAAO.
-
-<p align="center">
-  <img src="media/images/screenshots/main-window.png" alt="Main window" width="1000">
-</p>
-
-**4. 20 graphoscopic criteria**
-
-Dedicated interface supporting expert assessment of 20 graphoscopic criteria.
-
-<p align="center">
-  <img src="media/images/screenshots/main-window-criterios-grafos.png" alt="20 graphoscopic criteria" width="1000">
-</p>
-
-#### Case management
-
-**5. New case**
-
-Allows a new forensic case to be registered and identified in a structured manner.
-
-<p align="center">
-  <img src="media/images/screenshots/create-case.png" alt="New case" width="1000">
-</p>
-
-**6. Case list**
-
-Displays registered cases and allows selection of the case to be analyzed.
-
-<p align="center">
-  <img src="media/images/screenshots/list-case.png" alt="Case list" width="1000">
-</p>
-
-**7. Forensic case**
-
-Organizes reference signatures, questioned signatures and other case-related information.
-
-<p align="center">
-  <img src="media/images/screenshots/case-window.png" alt="Forensic case" width="1000">
-</p>
-
-#### Forensic profile and users
-
-**8. Forensic examiner profile**
-
-Professional information used to identify the responsible technical examiner.
-
-<p align="center">
-  <img src="media/images/screenshots/profile-expert.png" alt="Forensic examiner profile" width="1000">
-</p>
-
-**9. User management**
-
-Allows management of users authorized to operate the platform.
-
-<p align="center">
-  <img src="media/images/screenshots/manager-users.png" alt="User management" width="1000">
-</p>
-
-#### Datasets and models
-
-**10. Dataset management**
-
-Management of datasets available for training and scientific experimentation.
-
-<p align="center">
-  <img src="media/images/screenshots/manager-datasets.png" alt="Dataset management" width="1000">
-</p>
-
-**11. Adding a dataset**
-
-Interface for controlled registration and integration of new signature datasets.
-
-<p align="center">
-  <img src="media/images/screenshots/add-datasets.png" alt="Adding a dataset" width="1000">
-</p>
-
-**12. Dataset validation**
-
-Verification of dataset structure and compatibility before use.
-
-<p align="center">
-  <img src="media/images/screenshots/valid-dataset.png" alt="Dataset validation" width="1000">
-</p>
-
-**13. Adding a model**
-
-Allows registration of models compatible with the SFAAO analysis and experimentation infrastructure.
-
-<p align="center">
-  <img src="media/images/screenshots/add-model.png" alt="Adding a model" width="1000">
-</p>
-
-#### Training and monitoring
-
-**14. Training configuration**
-
-Configurable environment for defining training strategies and parameters.
-
-<p align="center">
-  <img src="media/images/screenshots/train-window.png" alt="Training configuration" width="1000">
-</p>
-
-**15. Training monitor**
-
-Allows monitoring of training execution and progress.
-
-<p align="center">
-  <img src="media/images/screenshots/train-monitor-window.png" alt="Training monitor" width="1000">
-</p>
-
-#### Operations and calibration
-
-**16. Case operations**
-
-Provides computational and forensic operations applicable to the selected case.
-
-<p align="center">
-  <img src="media/images/screenshots/operation-window.png" alt="Case operations" width="1000">
-</p>
-
-**17. Statistical calibration**
-
-Configuration of the calibration procedure according to the applied protocol. In SFAAO 2.4.0, calibration estimates FAR, FRR, and EER and adopts, in the official interface, a **fixed operational FAR target of 1%**. EER is computed independently; the **FAR ≤ 1%** condition is an empirical constraint observed in the calibration population and is not a guarantee of universal performance.
-
-<p align="center">
-  <img src="media/images/screenshots/calibration-window.png" alt="Statistical calibration" width="1000">
-</p>
-
-**18. Calibration results**
-
-Presentation of statistical results produced by the calibration procedure.
-
-<p align="center">
-  <img src="media/images/screenshots/result-calibration-window.png" alt="Calibration results" width="1000">
-</p>
-
-**19. Additional calibration results**
-
-Additional view of the calibration results.
-
-<p align="center">
-  <img src="media/images/screenshots/result-calibration-window-2.png" alt="Additional calibration results" width="1000">
-</p>
-
-#### Comparison and results
-
-**20. Signature comparison**
-
-Performs computational comparisons between reference and questioned signatures.
-
-<p align="center">
-  <img src="media/images/screenshots/compare-window.png" alt="Signature comparison" width="1000">
-</p>
-
-**21. Individual LORO/A4 comparison**
-
-Consolidated technical decision in the applicable calibration domain.
-
-<p align="center">
-  <img src="media/images/screenshots/compare-window-loro.png" alt="Individual LORO/A4 comparison" width="1000">
-</p>
-
-**22. Pairwise score inspection**
-
-Single-pair quantitative inspection without an independent technical decision.
-
-<p align="center">
-  <img src="media/images/screenshots/compare-window-pairwise_inspection.png" alt="Pairwise score inspection" width="1000">
-</p>
-
-**23. Context refresh**
-
-Refresh of the active comparison context.
-
-<p align="center">
-  <img src="media/images/screenshots/compare-window-context_refresh.png" alt="Context refresh" width="1000">
-</p>
-
-**24. Batch results**
-
-Organizes results obtained from multiple comparisons performed within a case.
-
-<p align="center">
-  <img src="media/images/screenshots/batch-result-window.png" alt="Batch results" width="1000">
-</p>
-
-#### PDF and DOCX reports
-
-**25. Report generation**
-
-Organizes technical information used in forensic documentation.
-
-<p align="center">
-  <img src="media/images/screenshots/expert-report-window.png" alt="Report generation" width="1000">
-</p>
-
-**26. PDF report**
-
-Presents the result of the structured case-documentation generation process.
-
-<p align="center">
-  <img src="media/images/screenshots/expert-report-result.png" alt="PDF report" width="1000">
-</p>
-
-**27. DOCX report**
-
-Preview of a technical document generated by SFAAO 2.4.0.
-
-<p align="center">
-  <img src="media/images/screenshots/expert-report-result-docx.png" alt="DOCX report" width="1000">
-</p>
-
-> **Important:** SFAAO is a computational support tool. Forensic interpretation and conclusions depend on the applied protocol and a technically qualified professional.
-
----
-</details>
-
-<!-- SFAAO_240_GALLERY_EN_END -->
-
-<!-- SFAAO_240_INSTITUTIONAL_EN_START -->
+<!-- SFAAO_241_INSTITUTIONAL_EN_START -->
 ## Institutional Information and Contact
 
 ### Videos
@@ -1007,7 +525,7 @@ Results produced by Artificial Intelligence systems must be interpreted accordin
 <p align="center">
   <strong>SFAAO — Artificial Intelligence applied to offline handwritten signature analysis.</strong>
 </p>
-<!-- SFAAO_240_INSTITUTIONAL_EN_END -->
+<!-- SFAAO_241_INSTITUTIONAL_EN_END -->
 
 ## Security and Licensing
 
