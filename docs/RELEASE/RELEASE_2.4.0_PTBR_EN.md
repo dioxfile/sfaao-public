@@ -1,5 +1,7 @@
 # SFAAO 2.4.0 — Notas de Lançamento / Release Notes
 
+> **Histórico / Archive** · [SFAAO 2.4.1 · Notas atuais / Current release notes](../RELEASE_2.4.1_PTBR_EN.md)
+
 ## Português — Brasil
 
 ### Visão geral
@@ -91,10 +93,10 @@ and report generation.
 
 **Relatório DOCX / DOCX Report:**
 
-![Relatório DOCX SFAAO 2.4.0](../media/images/screenshots/expert-report-result-docx.png)
+![Relatório DOCX SFAAO 2.4.0](../../media/images/screenshots/expert-report-result-docx.png)
 
 **20 critérios grafoscópicos / 20 graphoscopic criteria:**
 
-![Critérios grafoscópicos](../media/images/screenshots/main-window-criterios-grafos.png)
+![Critérios grafoscópicos](../../media/images/screenshots/main-window-criterios-grafos.png)
 
 <!-- SFAAO_240_PUBLIC_UPDATE_END -->

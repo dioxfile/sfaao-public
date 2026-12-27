@@ -1,5 +1,7 @@
 # SFAAO 2.4.1 · Documentação / Documentation
 
+[Notas bilíngues / Bilingual release notes · 2.4.1](RELEASE_2.4.1_PTBR_EN.md) · [Mídia / Media](../media/README.md)
+
 | PT-BR | EN-US |
 |---|---|
 | [Instalação e atualização](PTBR/INSTALLATION-PTBR.md) | [Installation and upgrades](ENG/INSTALLATION-ENG.md) |
@@ -17,3 +19,7 @@
 | [Notas da versão](RELEASE/RELEASE-PTBR.md) | [Release notes](RELEASE/RELEASE-ENG.md) |
 
 [Figuras / Figures](MANUAL/README.md) · [INPI](../publications/software-registration/SFAAO-REGISTRO.pdf) · [Início / Home](../README.md)
+
+[Histórico / Archive · SFAAO 2.4.0](RELEASE/RELEASE_2.4.0_PTBR_EN.md)
+
+Manuais anteriores / Previous manuals: [2.4.0 PT-BR](MANUAL/PTBR/SFAAO_MANUAL_2.4.0_PTBR.pdf) · [2.4.0 EN-US](MANUAL/ENG/SFAAO_MANUAL_2.4.0_ENG.pdf).

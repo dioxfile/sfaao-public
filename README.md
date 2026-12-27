@@ -4,7 +4,7 @@
 
 <h1 align="center">SFAAO 2.4.1</h1>
 
-[Manual em português](docs/MANUAL/PTBR/SFAAO_MANUAL_2.4.1_FINAL_PTBR.pdf) · [English manual](docs/MANUAL/ENG/SFAAO_MANUAL_2.4.1_FINAL_ENG.pdf) · [Documentação / Documentation](docs/README.md) · [Publicações / Publications](publications/README.md)
+[Manual em português](docs/MANUAL/PTBR/SFAAO_MANUAL_2.4.1_FINAL_PTBR.pdf) · [English manual](docs/MANUAL/ENG/SFAAO_MANUAL_2.4.1_FINAL_ENG.pdf) · [Documentação / Documentation](docs/README.md) · [Mídia / Media](media/README.md) · [Publicações / Publications](publications/README.md) · [Galeria PT-BR](#galeria-ptbr) · [Gallery EN-US](#gallery-eng)
 
 ---
 
@@ -158,13 +158,9 @@ Informações adicionais relacionadas à propriedade intelectual serão divulgad
 - Para continuar um treino interrompido, selecione a pasta do experimento em **Retomar Treinamento**. O programa continua na época seguinte à do último checkpoint válido.
 - Consulte datas e históricos no horário local e confira as taxas de erro no ponto de EER nos gráficos RC e RO.
 
-[Instalação](docs/PTBR/INSTALLATION-PTBR.md) · [Treinamento e retomada](docs/PTBR/TRAINING-PTBR.md) · [Calibração, FAR, FRR e EER](docs/PTBR/CALIBRATION-PTBR.md) · [Notas da versão](docs/RELEASE/RELEASE-PTBR.md) · [Histórico da versão 2.4.0](docs/RELEASE_2.4.0_PTBR_EN.md)
+[Instalação](docs/PTBR/INSTALLATION-PTBR.md) · [Treinamento e retomada](docs/PTBR/TRAINING-PTBR.md) · [Calibração, FAR, FRR e EER](docs/PTBR/CALIBRATION-PTBR.md) · [Notas da versão 2.4.1](docs/RELEASE_2.4.1_PTBR_EN.md#português)
 
-## Interface principal
-
-![Janela principal do SFAAO 2.4.1 em português](docs/MANUAL/PTBR/figures/02_main_admin.png)
-
-[Veja as 30 figuras de cada edição do manual](docs/MANUAL/README.md). As telas usam dados de demonstração.
+[Do primeiro acesso ao laudo](#galeria-ptbr) · [English gallery](#gallery-eng)
 
 ## Vinte critérios grafoscópicos
 
@@ -215,26 +211,362 @@ O SFAAO permite a elaboração de relatórios técnicos em **PDF e DOCX**, apoia
 
 A rastreabilidade dos procedimentos e das configurações utilizadas é parte importante do fluxo técnico do sistema.
 
-### Galeria da versão 2.4.1
+<!-- SFAAO_241_GALLERY_PT_START -->
 
-![Configuração do treinamento](docs/MANUAL/PTBR/figures/11_training.png)
+<a name="galeria-ptbr"></a>
 
-![Retomada do treinamento](docs/MANUAL/PTBR/figures/22_resume.png)
+### SFAAO 2.4.1 em funcionamento
 
-![Calibração](docs/MANUAL/PTBR/figures/13_calibration.png)
+As 27 etapas mostram o fluxo de trabalho do primeiro acesso à geração do laudo. As figuras usam dados de demonstração. As 30 figuras de 2.4.1 são complementadas por 10 capturas históricas em português, identificadas como 2.4.0, para as telas específicas que não constam no conjunto oficial atual.
 
-[Ver as 30 figuras em português](GALERIA-PTBR.md)
+#### Configuração inicial e acesso
+
+**1. Primeiro usuário**
+
+No primeiro acesso, crie a conta do administrador. Essa tela aparece quando ainda não há usuários cadastrados.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/27_first_admin.png" alt="Primeiro administrador" width="1000">
+</p>
+
+**2. Login**
+
+Na tela de login, selecione o idioma e entre com a conta cadastrada.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/01_login.png" alt="Login e idioma" width="1000">
+</p>
+
+#### Interface principal
+
+**3. Janela principal**
+
+Janela principal da conta de demonstração com perfil ADMIN.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/02_main_admin.png" alt="Janela principal" width="1000">
+</p>
+
+Opções do menu Idioma. Os nomes dos dois idiomas aparecem na forma nativa.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/21_language.png" alt="Menu de idioma" width="1000">
+</p>
+
+Confirmação da preferência de idioma. Reabra o aplicativo para aplicá-la.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/30_language_restart.png" alt="Reinicialização após troca de idioma" width="1000">
+</p>
+
+**4. 20 critérios grafoscópicos**
+
+Interface dedicada à avaliação especializada dos 20 critérios grafoscópicos.
+
+*Captura histórica do SFAAO 2.4.0.*
+
+<p align="center">
+  <img src="media/images/screenshots/main-window-criterios-grafos.png" alt="20 critérios grafoscópicos" width="1000">
+</p>
+
+#### Gestão de casos
+
+**5. Novo caso**
+
+Permite cadastrar e identificar de forma estruturada um novo caso pericial.
+
+*Captura histórica do SFAAO 2.4.0.*
+
+<p align="center">
+  <img src="media/images/screenshots/create-case.png" alt="Novo caso" width="1000">
+</p>
+
+**6. Lista de casos**
+
+Seleção do caso pelo número e pelo nome. Confira os dois antes de abrir o registro.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/03_cases.png" alt="Seleção de caso" width="1000">
+</p>
+
+**7. Caso pericial**
+
+Organização das referências RC e RO e das assinaturas questionadas. A marcação pericial fica vinculada ao item selecionado.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/04_case_signatures.png" alt="Assinaturas do caso" width="1000">
+</p>
+
+#### Perfil pericial e usuários
+
+**8. Perfil do perito**
+
+Campos de identificação profissional e rodapé do laudo.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/07_expert_profile.png" alt="Identificação do perito" width="1000">
+</p>
+
+**9. Gerenciamento de usuários**
+
+Administração de contas, papéis e bloqueios de acesso.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/08_users.png" alt="Contas de usuários" width="1000">
+</p>
+
+Verificações de inicialização agrupadas por função.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/19_security_bootstrap.png" alt="Verificações de inicialização" width="1000">
+</p>
+
+#### Datasets e modelos
+
+**10. Gerenciamento de datasets**
+
+Nomes de cadastro, perfis e diretórios internos no Linux. O nome da base pode diferir do nome da pasta.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/09_datasets.png" alt="Bases de dados e perfis" width="1000">
+</p>
+
+**11. Adição de dataset**
+
+Cadastro de GPDS-Synthetic no Linux. O caminho interno aponta para a base disponível na conta do usuário.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/28_dataset_registration.png" alt="Cadastro da base GPDS-Synthetic" width="1000">
+</p>
+
+**12. Validação de dataset**
+
+Verificação da estrutura e compatibilidade do conjunto de dados antes de sua utilização.
+
+*Captura histórica do SFAAO 2.4.0.*
+
+<p align="center">
+  <img src="media/images/screenshots/valid-dataset.png" alt="Validação de dataset" width="1000">
+</p>
+
+**13. Adição de modelo**
+
+Permite registrar modelos compatíveis com a infraestrutura de análise e experimentação do SFAAO.
+
+*Captura histórica do SFAAO 2.4.0.*
+
+<p align="center">
+  <img src="media/images/screenshots/add-model.png" alt="Adição de modelo" width="1000">
+</p>
+
+Catálogo com dois modelos e apenas um ativo. Confira a base associada e a data de cadastro.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/10_models.png" alt="Catálogo de modelos" width="1000">
+</p>
+
+Exemplo de esgotamento da cota de modelos. Verifique o uso atual, o limite e a quantidade solicitada.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/18_quota_dialog.png" alt="Cota de modelos" width="1000">
+</p>
+
+#### Treinamento e monitoramento
+
+**14. Configuração de treinamento**
+
+Parâmetros de um treino PAIR com ResNet18 e quatro épocas. A barra inferior permite importar, exportar ou retomar.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/11_training.png" alt="Configuração do treinamento" width="1000">
+</p>
+
+Parâmetros de otimização, amostragem, parada antecipada, dispositivo e diretório de saída.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/20_training_output.png" alt="Otimização e saída do treino" width="1000">
+</p>
+
+Confirmação de importação dos parâmetros. Revise os campos antes de iniciar uma nova execução.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/23_hiper.png" alt="Importação de parâmetros SFAAO-HIPER" width="1000">
+</p>
+
+Exemplo de importação com dataset pendente. Confira nome, perfil e disponibilidade na instalação de destino.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/29_hiper_dataset.png" alt="Importação com base pendente" width="1000">
+</p>
+
+**15. Monitoramento do treinamento**
+
+Monitor na terceira época concluída. Os valores reproduzem o ensaio BHSig260-B no Debian com nome de demonstração.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/12_training_monitor.png" alt="Monitor de treinamento" width="1000">
+</p>
+
+Confirmação de retomada. A época 3 foi gravada e a próxima é a 4. A melhor época pode ser anterior ao checkpoint.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/22_resume.png" alt="Retomada do treinamento" width="1000">
+</p>
+
+#### Operações e calibração
+
+**16. Operações do caso**
+
+Operações do caso com o modelo ativo identificado no cabeçalho.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/05_case_operations.png" alt="Operações do caso" width="1000">
+</p>
+
+**17. Calibração estatística**
+
+O FAR-alvo operacional é de 1%. O EER é calculado separadamente. Consulte o [guia de calibração](docs/PTBR/CALIBRATION-PTBR.md) para interpretar as taxas observadas.
+
+Protocolo forense antes da classificação das questionadas. Confira as marcações antes de calibrar RC ou RO.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/13_calibration.png" alt="Calibração forense" width="1000">
+</p>
+
+Protocolo científico com seleção externa de demonstração. Confira a base, o limite, a semente e a contagem selecionada.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/24_scientific.png" alt="Calibração científica" width="1000">
+</p>
+
+**18. Resultado da calibração**
+
+Leitura do resumo de uma calibração RC simulada. Confira o protocolo, o operador, o domínio e a finalidade de cada limiar.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/14_calibration_results.png" alt="Resultado da calibração" width="1000">
+</p>
+
+Cinco escores em cada grupo. A linha tracejada marca um limiar de similaridade de 0,77.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/26_scores.png" alt="Escores e limiar de similaridade" width="1000">
+</p>
+
+Taxas empíricas de erro por limiar para dez escores didáticos. A faixa sombreada destaca a separação nesta amostra.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/25_rates.png" alt="Taxas de erro por limiar" width="1000">
+</p>
+
+**19. Visualização adicional da calibração**
+
+Apresentação complementar dos resultados da calibração.
+
+*Captura histórica do SFAAO 2.4.0.*
+
+<p align="center">
+  <img src="media/images/screenshots/result-calibration-window-2.png" alt="Visualização adicional da calibração" width="1000">
+</p>
+
+Histórico de calibração por caso e referência. Confira o UID e a seleção ativa antes de reutilizar o resultado.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/15_calibration_history.png" alt="Histórico de calibração" width="1000">
+</p>
+
+#### Comparação e resultados
+
+**20. Comparação de assinaturas**
+
+Seleção da referência e da questionada para comparação. A visualização inicia sem assinatura selecionada.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/16_compare.png" alt="Comparação individual" width="1000">
+</p>
+
+**21. Comparação individual LORO/A4**
+
+Decisão técnica consolidada no domínio de calibração aplicável.
+
+*Captura histórica do SFAAO 2.4.0.*
+
+<p align="center">
+  <img src="media/images/screenshots/compare-window-loro.png" alt="Comparação individual LORO/A4" width="1000">
+</p>
+
+**22. Inspeção de score pairwise**
+
+Inspeção quantitativa de um par, sem decisão técnica isolada.
+
+*Captura histórica do SFAAO 2.4.0.*
+
+<p align="center">
+  <img src="media/images/screenshots/compare-window-pairwise_inspection.png" alt="Inspeção de score pairwise" width="1000">
+</p>
+
+**23. Atualização do contexto**
+
+Atualização do contexto ativo de comparação.
+
+*Captura histórica do SFAAO 2.4.0.*
+
+<p align="center">
+  <img src="media/images/screenshots/compare-window-context_refresh.png" alt="Atualização do contexto" width="1000">
+</p>
+
+**24. Resultados em lote**
+
+Resultado didático em lote. A média A(5) descreve os pares. A decisão usa os cinco folds no domínio A(4).
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/17_batch_results.png" alt="Comparação em lote" width="1000">
+</p>
+
+#### Laudos PDF e DOCX
+
+**25. Geração de laudo**
+
+Dados do laudo. A conclusão pericial é preenchida pelo profissional responsável.
+
+<p align="center">
+  <img src="docs/MANUAL/PTBR/figures/06_report_metadata.png" alt="Dados do laudo" width="1000">
+</p>
+
+**26. Laudo PDF**
+
+Apresenta o resultado do processo de geração da documentação estruturada do caso.
+
+*Captura histórica do SFAAO 2.4.0.*
+
+<p align="center">
+  <img src="media/images/screenshots/expert-report-result.png" alt="Laudo PDF" width="1000">
+</p>
+
+**27. Laudo DOCX**
+
+Visualização do documento técnico produzido pelo SFAAO 2.4.0.
+
+*Captura histórica do SFAAO 2.4.0.*
+
+<p align="center">
+  <img src="media/images/screenshots/expert-report-result-docx.png" alt="Laudo DOCX" width="1000">
+</p>
+
+A interpretação dos resultados e a conclusão pericial cabem ao profissional responsável.
+
+[Figuras na ordem do manual](GALERIA-PTBR.md) · [Arquivo das 27 telas anteriores](media/images/screenshots/README.md#arquivo) · [Voltar ao início](#português--brasil)
+
+---
+
+<!-- SFAAO_241_GALLERY_PT_END -->
 
 <!-- SFAAO_241_INSTITUTIONAL_PT_START -->
 ## Informações institucionais e contato
 
-### Vídeos
+### Imagens e vídeos
 
-Demonstrações em vídeo serão adicionadas futuramente em:
-
-`media/videos/`
-
-Os vídeos poderão apresentar fluxos operacionais do sistema sem exposição de código-fonte ou componentes proprietários.
+[Compare as telas em português e inglês](media/images/screenshots/README.md) ou [consulte os tutoriais disponíveis](media/videos/README.md). As demonstrações em vídeo ainda não foram publicadas.
 
 ---
 
@@ -429,13 +761,9 @@ Additional intellectual-property information will be disclosed according to the 
 - To continue an interrupted run, select the experiment folder in **Resume Training**. Training continues at the epoch after the last valid checkpoint.
 - View timestamps in local time and check error rates at the EER operating point in the RC and RO charts.
 
-[Installation](docs/ENG/INSTALLATION-ENG.md) · [Training and resuming](docs/ENG/TRAINING-ENG.md) · [Calibration, FAR, FRR and EER](docs/ENG/CALIBRATION-ENG.md) · [Release notes](docs/RELEASE/RELEASE-ENG.md) · [Version 2.4.0 history](docs/RELEASE_2.4.0_PTBR_EN.md)
+[Installation](docs/ENG/INSTALLATION-ENG.md) · [Training and resuming](docs/ENG/TRAINING-ENG.md) · [Calibration, FAR, FRR and EER](docs/ENG/CALIBRATION-ENG.md) · [2.4.1 release notes](docs/RELEASE_2.4.1_PTBR_EN.md#english)
 
-## Main Interface
-
-![SFAAO 2.4.1 main window in English](docs/MANUAL/ENG/figures/02_main_admin.png)
-
-[Browse all 30 figures in each edition of the manual](docs/MANUAL/README.md). The screenshots use demonstration data.
+[From first sign-in to the final report](#gallery-eng) · [Galeria em português](#galeria-ptbr)
 
 ## Twenty Graphoscopic Criteria
 
@@ -480,26 +808,362 @@ A consolidated LORO/A4 technical result must not be confused with an individual 
 
 SFAAO supports **PDF and DOCX** technical reporting, helping document analyses, configurations, and results.
 
-### Version 2.4.1 gallery
+<!-- SFAAO_241_GALLERY_EN_START -->
 
-![Training settings](docs/MANUAL/ENG/figures/11_training.png)
+<a name="gallery-eng"></a>
 
-![Resuming a training run](docs/MANUAL/ENG/figures/22_resume.png)
+### SFAAO 2.4.1 in Action
 
-![Calibration](docs/MANUAL/ENG/figures/13_calibration.png)
+These 27 steps follow the workflow from first sign-in to the final report. The figures use demonstration data. The 30 version-2.4.1 figures are supplemented by 10 historical screenshots in Portuguese, marked as version 2.4.0, for specific screens not included in the current official set.
 
-[Browse all 30 figures in English](GALLERY-ENG.md)
+#### Initial setup and access
+
+**1. First user**
+
+On first use, create the administrator account. This screen appears when there are no registered users.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/27_first_admin.png" alt="First administrator" width="1000">
+</p>
+
+**2. Login**
+
+On the sign-in screen, select the language and sign in with the registered account.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/01_login.png" alt="Sign-in and language" width="1000">
+</p>
+
+#### Main interface
+
+**3. Main window**
+
+Main window for a demonstration account with the ADMIN role.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/02_main_admin.png" alt="Main window" width="1000">
+</p>
+
+Language menu. Both language names appear in their native form.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/21_language.png" alt="Language menu" width="1000">
+</p>
+
+Language preference confirmation. Restart the application to apply the change.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/30_language_restart.png" alt="Restart after a language change" width="1000">
+</p>
+
+**4. 20 graphoscopic criteria**
+
+Dedicated interface supporting expert assessment of 20 graphoscopic criteria.
+
+*Historical SFAAO 2.4.0 screenshot in Portuguese.*
+
+<p align="center">
+  <img src="media/images/screenshots/main-window-criterios-grafos.png" alt="20 graphoscopic criteria" width="1000">
+</p>
+
+#### Case management
+
+**5. New case**
+
+Allows a new forensic case to be registered and identified in a structured manner.
+
+*Historical SFAAO 2.4.0 screenshot in Portuguese.*
+
+<p align="center">
+  <img src="media/images/screenshots/create-case.png" alt="New case" width="1000">
+</p>
+
+**6. Case list**
+
+Select a case by its number and name. Check both before opening the record.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/03_cases.png" alt="Case selection" width="1000">
+</p>
+
+**7. Forensic case**
+
+RC and RO references and questioned signatures. Examiner labels apply to the selected item.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/04_case_signatures.png" alt="Case signatures" width="1000">
+</p>
+
+#### Forensic profile and users
+
+**8. Forensic examiner profile**
+
+Examiner credentials and report footer.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/07_expert_profile.png" alt="Examiner profile" width="1000">
+</p>
+
+**9. User management**
+
+Account administration, roles and lockouts.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/08_users.png" alt="User accounts" width="1000">
+</p>
+
+Startup checks grouped by purpose.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/19_security_bootstrap.png" alt="Startup checks" width="1000">
+</p>
+
+#### Datasets and models
+
+**10. Dataset management**
+
+Registered names, profiles and internal Linux paths. Dataset names may differ from folder names.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/09_datasets.png" alt="Datasets and profiles" width="1000">
+</p>
+
+**11. Adding a dataset**
+
+Registering GPDS-Synthetic on Linux. The internal path points to the dataset in the user account.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/28_dataset_registration.png" alt="GPDS-Synthetic registration" width="1000">
+</p>
+
+**12. Dataset validation**
+
+Verification of dataset structure and compatibility before use.
+
+*Historical SFAAO 2.4.0 screenshot in Portuguese.*
+
+<p align="center">
+  <img src="media/images/screenshots/valid-dataset.png" alt="Dataset validation" width="1000">
+</p>
+
+**13. Adding a model**
+
+Allows registration of models compatible with the SFAAO analysis and experimentation infrastructure.
+
+*Historical SFAAO 2.4.0 screenshot in Portuguese.*
+
+<p align="center">
+  <img src="media/images/screenshots/add-model.png" alt="Adding a model" width="1000">
+</p>
+
+Two registered models, one active. Check the associated dataset and creation date.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/10_models.png" alt="Model catalog" width="1000">
+</p>
+
+Example of a model quota being reached. Check usage, the limit and the requested quantity.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/18_quota_dialog.png" alt="Model quota" width="1000">
+</p>
+
+#### Training and monitoring
+
+**14. Training configuration**
+
+A four-epoch PAIR run with ResNet18. The bottom toolbar offers import, export and resume actions.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/11_training.png" alt="Training setup" width="1000">
+</p>
+
+Optimization, sampling, early stopping, device and output directory settings.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/20_training_output.png" alt="Optimization and training output" width="1000">
+</p>
+
+Confirmation that the settings were imported. Review the fields before starting a new run.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/23_hiper.png" alt="Importing SFAAO-HIPER settings" width="1000">
+</p>
+
+Import with a pending dataset. Check its name, profile and availability on the target installation.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/29_hiper_dataset.png" alt="Import with a missing dataset" width="1000">
+</p>
+
+**15. Training monitor**
+
+Monitor after three completed epochs. Values come from the Debian BHSig260-B run under a demonstration name.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/12_training_monitor.png" alt="Training monitor" width="1000">
+</p>
+
+Resume confirmation. Epoch 3 was saved and epoch 4 is next. The best epoch may precede the checkpoint.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/22_resume.png" alt="Resuming training" width="1000">
+</p>
+
+#### Operations and calibration
+
+**16. Case operations**
+
+Case operations with the active model identified at the top.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/05_case_operations.png" alt="Case operations" width="1000">
+</p>
+
+**17. Statistical calibration**
+
+The operational target FAR is 1%. EER is calculated separately. See the [calibration guide](docs/ENG/CALIBRATION-ENG.md) to interpret the observed rates.
+
+Forensic protocol before questioned signatures are labeled. Check the examiner labels before calibrating RC or RO.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/13_calibration.png" alt="Forensic calibration" width="1000">
+</p>
+
+Scientific protocol with a sample external selection. Check the dataset, limit, seed and selected count.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/24_scientific.png" alt="Scientific calibration" width="1000">
+</p>
+
+**18. Calibration results**
+
+Reading a simulated RC calibration summary. Check the protocol, operator, domain and purpose of each threshold.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/14_calibration_results.png" alt="Calibration results" width="1000">
+</p>
+
+Five scores in each group. The dashed line marks a similarity threshold of 0.77.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/26_scores.png" alt="Scores and similarity threshold" width="1000">
+</p>
+
+Empirical error rates by threshold for ten illustrative scores. Shading marks separation in this sample.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/25_rates.png" alt="Error rates by threshold" width="1000">
+</p>
+
+**19. Additional calibration results**
+
+Additional view of the calibration results.
+
+*Historical SFAAO 2.4.0 screenshot in Portuguese.*
+
+<p align="center">
+  <img src="media/images/screenshots/result-calibration-window-2.png" alt="Additional calibration results" width="1000">
+</p>
+
+Calibration history by case and reference type. Verify the UID and active selection before reusing a result.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/15_calibration_history.png" alt="Calibration history" width="1000">
+</p>
+
+#### Comparison and results
+
+**20. Signature comparison**
+
+Select a reference and a questioned signature. The viewer starts with no signature selected.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/16_compare.png" alt="Individual comparison" width="1000">
+</p>
+
+**21. Individual LORO/A4 comparison**
+
+Consolidated technical decision in the applicable calibration domain.
+
+*Historical SFAAO 2.4.0 screenshot in Portuguese.*
+
+<p align="center">
+  <img src="media/images/screenshots/compare-window-loro.png" alt="Individual LORO/A4 comparison" width="1000">
+</p>
+
+**22. Pairwise score inspection**
+
+Single-pair quantitative inspection without an independent technical decision.
+
+*Historical SFAAO 2.4.0 screenshot in Portuguese.*
+
+<p align="center">
+  <img src="media/images/screenshots/compare-window-pairwise_inspection.png" alt="Pairwise score inspection" width="1000">
+</p>
+
+**23. Context refresh**
+
+Refresh of the active comparison context.
+
+*Historical SFAAO 2.4.0 screenshot in Portuguese.*
+
+<p align="center">
+  <img src="media/images/screenshots/compare-window-context_refresh.png" alt="Context refresh" width="1000">
+</p>
+
+**24. Batch results**
+
+Illustrative batch result. The A(5) mean describes the pairs. The decision uses five folds in the A(4) domain.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/17_batch_results.png" alt="Batch comparison" width="1000">
+</p>
+
+#### PDF and DOCX reports
+
+**25. Report generation**
+
+Report details. The examiner in charge enters the expert conclusion.
+
+<p align="center">
+  <img src="docs/MANUAL/ENG/figures/06_report_metadata.png" alt="Report details" width="1000">
+</p>
+
+**26. PDF report**
+
+Presents the result of the structured case-documentation generation process.
+
+*Historical SFAAO 2.4.0 screenshot in Portuguese.*
+
+<p align="center">
+  <img src="media/images/screenshots/expert-report-result.png" alt="PDF report" width="1000">
+</p>
+
+**27. DOCX report**
+
+Preview of a technical document generated by SFAAO 2.4.0.
+
+*Historical SFAAO 2.4.0 screenshot in Portuguese.*
+
+<p align="center">
+  <img src="media/images/screenshots/expert-report-result-docx.png" alt="DOCX report" width="1000">
+</p>
+
+The examiner in charge interprets the results and draws the forensic conclusion.
+
+[Figures in manual order](GALLERY-ENG.md) · [Archive of all 27 earlier screens](media/images/screenshots/README.md#arquivo) · [Back to top](#english)
+
+---
+
+<!-- SFAAO_241_GALLERY_EN_END -->
 
 <!-- SFAAO_241_INSTITUTIONAL_EN_START -->
 ## Institutional Information and Contact
 
-### Videos
+### Images and videos
 
-Demonstration videos will be progressively added under:
-
-`media/videos/`
-
-Videos may present operational workflows without exposing source code or proprietary components.
+[Compare the Portuguese and English screens](media/images/screenshots/README.md) or [browse the available tutorials](media/videos/README.md). Video demonstrations have not yet been published.
 
 ---
 

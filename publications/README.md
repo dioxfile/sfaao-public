@@ -11,7 +11,7 @@ O certificado preserva os dados do registro original. A documentação abaixo de
 - [Apresentação do SFAAO](../README.md)
 - [Manual técnico, científico e operacional](../docs/MANUAL/PTBR/SFAAO_MANUAL_2.4.1_FINAL_PTBR.pdf)
 - [Documentação técnica](../docs/README.md)
-- [Notas de lançamento da versão 2.4.1](../docs/RELEASE/RELEASE-PTBR.md)
+- [Notas de lançamento da versão 2.4.1](../docs/RELEASE_2.4.1_PTBR_EN.md#português)
 
 ## English
 
@@ -24,4 +24,6 @@ The certificate preserves the original registration details. The following docum
 - [SFAAO overview](../README.md)
 - [Technical, scientific and operational manual](../docs/MANUAL/ENG/SFAAO_MANUAL_2.4.1_FINAL_ENG.pdf)
 - [Technical documentation](../docs/README.md)
-- [Version 2.4.1 release notes](../docs/RELEASE/RELEASE-ENG.md)
+- [Version 2.4.1 release notes](../docs/RELEASE_2.4.1_PTBR_EN.md#english)
+
+[Mídia / Media](../media/README.md) · [Documentação / Documentation](../docs/README.md)
