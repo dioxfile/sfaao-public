@@ -187,12 +187,7 @@ O **Equal Error Rate (EER)** é a taxa associada ao ponto em que as taxas de fal
 No SFAAO, o threshold correspondente é estimado por:
 
 $$
-\tau_{EER}
-=
-\arg\min_{\tau}
-\left|
-FAR(\tau)-FRR(\tau)
-\right|
+\tau_{EER} = \arg\min_{\tau} \left| FAR(\tau)-FRR(\tau) \right|
 $$
 
 ### 8.2 Finalidade e interpretação

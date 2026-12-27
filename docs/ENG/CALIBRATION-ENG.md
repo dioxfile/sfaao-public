@@ -187,12 +187,7 @@ The **Equal Error Rate (EER)** is the error rate associated with the operating p
 In SFAAO, the corresponding threshold is estimated as:
 
 $$
-\tau_{EER}
-=
-\arg\min_{\tau}
-\left|
-FAR(\tau)-FRR(\tau)
-\right|
+\tau_{EER} = \arg\min_{\tau} \left| FAR(\tau)-FRR(\tau) \right|
 $$
 
 ### 8.2 Purpose and interpretation
