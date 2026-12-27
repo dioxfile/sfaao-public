@@ -158,7 +158,7 @@ Informações adicionais relacionadas à propriedade intelectual serão divulgad
 - Para continuar um treino interrompido, selecione a pasta do experimento em **Retomar Treinamento**. O programa continua na época seguinte à do último checkpoint válido.
 - Consulte datas e históricos no horário local e confira as taxas de erro no ponto de EER nos gráficos RC e RO.
 
-[Instalação](docs/PTBR/INSTALLATION-PTBR.md) · [Treinamento e retomada](docs/PTBR/TRAINING-PTBR.md) · [Notas da versão](docs/RELEASE/RELEASE-PTBR.md) · [Histórico da versão 2.4.0](docs/RELEASE_2.4.0_PTBR_EN.md)
+[Instalação](docs/PTBR/INSTALLATION-PTBR.md) · [Treinamento e retomada](docs/PTBR/TRAINING-PTBR.md) · [Calibração, FAR, FRR e EER](docs/PTBR/CALIBRATION-PTBR.md) · [Notas da versão](docs/RELEASE/RELEASE-PTBR.md) · [Histórico da versão 2.4.0](docs/RELEASE_2.4.0_PTBR_EN.md)
 
 ## Interface principal
 
@@ -429,7 +429,7 @@ Additional intellectual-property information will be disclosed according to the 
 - To continue an interrupted run, select the experiment folder in **Resume Training**. Training continues at the epoch after the last valid checkpoint.
 - View timestamps in local time and check error rates at the EER operating point in the RC and RO charts.
 
-[Installation](docs/ENG/INSTALLATION-ENG.md) · [Training and resuming](docs/ENG/TRAINING-ENG.md) · [Release notes](docs/RELEASE/RELEASE-ENG.md) · [Version 2.4.0 history](docs/RELEASE_2.4.0_PTBR_EN.md)
+[Installation](docs/ENG/INSTALLATION-ENG.md) · [Training and resuming](docs/ENG/TRAINING-ENG.md) · [Calibration, FAR, FRR and EER](docs/ENG/CALIBRATION-ENG.md) · [Release notes](docs/RELEASE/RELEASE-ENG.md) · [Version 2.4.0 history](docs/RELEASE_2.4.0_PTBR_EN.md)
 
 ## Main Interface
 
